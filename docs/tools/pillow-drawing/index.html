@@ -6,12 +6,12 @@
 <title>슬립부스터 · 베개 도면 스튜디오</title>
 <meta name="description" content="베개 2종의 임시 3D 형태를 회전하고 선 두께를 조절해 SVG 벡터 도면으로 저장하세요.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7900'/%3E%3Cpath d='M13 21 35 13 53 27 31 36Z M13 21v21l18 9 22-12V27 M31 36v15' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=2"></script>
 </head>
 <body>
 <header class="app-header">
   <a class="brand" href="./" aria-label="슬립부스터 도면 스튜디오 홈"><img src="./brand.png" alt="SLEEP BOOSTER"><span class="brand-divider"></span><span>DRAWING STUDIO</span></a>
-  <div class="header-right"><span class="draft-badge">CONCEPT MODELS</span><button id="export" class="button primary"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5zM12 2.5v4h3M8 10h4M8 13h4"/></svg>SVG 저장</button></div>
+  <div class="header-right"><span class="draft-badge">CAD SOURCE UPDATE</span><button id="export" class="button primary"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5zM12 2.5v4h3M8 10h4M8 13h4"/></svg>SVG 저장</button></div>
 </header>
 <main class="workspace">
 <section class="drawing-column">
@@ -20,10 +20,10 @@
     <div class="drawing-toolbar"><div id="presets" class="presets" aria-label="시점 선택">
       <button data-preset="iso" class="active">입체</button><button data-preset="front">정면</button><button data-preset="side">측면</button><button data-preset="top">위</button><button data-preset="bottom">아래</button>
     </div><div class="view-switch" aria-label="표시할 제품"><button data-view="both" class="active">2종 함께</button><button data-view="single">선택 제품</button></div></div>
-    <div id="stage" class="stage" tabindex="0" role="group" aria-label="드래그하여 베개 회전, 휠로 확대. Shift 드래그로 이동."><div id="svg-holder"></div><div class="stage-corner"><span class="axis-dot"></span>ORTHOGRAPHIC</div><div class="stage-models" id="stage-models"><button data-model="flat"><span class="model-label">FLAT</span>평판형</button><button data-model="contour"><span class="model-label">CONTOUR</span>굴곡형 <small>임시</small></button></div></div>
+    <div id="stage" class="stage" tabindex="0" role="group" aria-label="드래그하여 베개 회전, 휠로 확대. Shift 드래그로 이동."><div id="svg-holder"></div><div class="stage-corner"><span class="axis-dot"></span>ORTHOGRAPHIC</div><div class="stage-models" id="stage-models"><button data-model="flat"><span class="model-label">FLAT</span>사각 베개</button><button data-model="contour"><span class="model-label">CONTOUR</span>경추 베개 <small>임시</small></button></div></div>
     <div class="drawing-footer"><div class="gesture-hints"><span class="drag-icon">✥</span><span>드래그 회전</span><span class="hint-divider"></span><span>휠 확대</span><span class="hint-extra">· Shift 드래그 이동</span></div><div class="zoom-control"><button id="zoom-out" aria-label="축소">−</button><button id="fit" title="화면에 맞추기 (F)">100%</button><button id="zoom-in" aria-label="확대">+</button></div></div>
   </section>
-  <div class="drawing-note"><span class="note-icon">i</span><p>더미 그래픽용 임시 모델입니다. 굴곡형은 예시 형태이며, 크기와 굴곡 수치로 조정할 수 있습니다.</p></div>
+  <div class="drawing-note"><span class="note-icon">i</span><p>사각 베개는 실제 DWG의 외곽과 측면 곡선을 반영했습니다. 경추 베개는 STEP 원본 적용 전 임시 형태입니다.</p></div>
   <div class="quick-info"><div><span class="info-mark">SVG</span><span>Illustrator · Figma에서 선과 두께를 다시 편집할 수 있어요.</span></div><span>설정은 이 브라우저에 자동 저장됩니다.</span></div>
 </section>
 <aside class="controls" aria-label="도면 편집 설정">
@@ -31,11 +31,12 @@
   <div class="control-scroll">
     <section class="control-section"><div class="section-title"><h3>제품 선택</h3></div>
       <div class="model-select">
-        <button data-model="flat" class="active"><svg viewBox="0 0 70 44" aria-hidden="true"><path d="m8 17 30-11 24 15-30 13Z M8 17v9l24 13 30-11v-7 M32 34v5 M13 21l23 12M18 19l23 12"/></svg><span>평판형</span><small>FLAT PILLOW</small></button>
-        <button data-model="contour"><svg viewBox="0 0 70 44" aria-hidden="true"><path d="M8 18Q14 10 24 16T44 12Q50 6 62 20l-29 14Q21 22 8 27Z M8 27v5l25 9 29-13v-8 M33 34v7"/></svg><span>굴곡형</span><small>CONTOUR PILLOW</small></button>
+        <button data-model="flat" class="active"><svg viewBox="0 0 70 44" aria-hidden="true"><path d="m8 17 30-11 24 15-30 13Z M8 17v9l24 13 30-11v-7 M32 34v5 M13 21l23 12M18 19l23 12"/></svg><span>사각 베개</span><small>RECTANGULAR PILLOW</small></button>
+        <button data-model="contour"><svg viewBox="0 0 70 44" aria-hidden="true"><path d="M8 18Q14 10 24 16T44 12Q50 6 62 20l-29 14Q21 22 8 27Z M8 27v5l25 9 29-13v-8 M33 34v7"/></svg><span>경추 베개</span><small>CONTOUR PILLOW</small></button>
       </div>
-      <div class="dimensions"><label>가로 <span>mm</span><input id="length" type="number" min="300" max="800" step="5" value="600"></label><label>세로 <span>mm</span><input id="width" type="number" min="200" max="550" step="5" value="360"></label><label>높이 <span>mm</span><input id="height" type="number" min="30" max="180" step="5" value="70"></label></div>
+      <div class="dimensions"><label>가로 <span>mm</span><input id="length" type="number" min="300" max="800" step="5" value="600"></label><label>세로 <span>mm</span><input id="width" type="number" min="200" max="550" step="5" value="300"></label><label>높이 <span>mm</span><input id="height" type="number" min="30" max="180" step="5" value="50"></label></div>
       <div id="contour-controls" hidden><label class="range-label" for="curve">경추 굴곡 높이 <output id="curve-value">34 mm</output></label><input id="curve" type="range" min="0" max="65" step="1" value="34"><label class="range-label" for="dip">중앙 파임 <output id="dip-value">20 mm</output></label><input id="dip" type="range" min="0" max="50" step="1" value="20"></div>
+      <p id="source-label" class="cad-source">실제 DWG · 600 × 300 × 50 mm</p>
       <button id="reset-model" class="text-button">선택 제품 형태 초기화</button>
     </section>
     <section class="control-section"><div class="section-title"><h3>선 스타일</h3><span>두 제품에 적용</span></div>
@@ -43,9 +44,9 @@
       <div class="color-row"><span>선 색상</span><div class="swatches"><button data-color="#20252b" class="active" style="--swatch:#20252b" aria-label="검정"></button><button data-color="#66717d" style="--swatch:#66717d" aria-label="회색"></button><button data-color="#245474" style="--swatch:#245474" aria-label="파랑"></button><input id="color" type="color" value="#20252b" aria-label="사용자 지정 선 색상"></div></div>
       <label class="toggle-row"><span>숨은 선 표시<small>뒤쪽 선을 점선으로 표시</small></span><input id="hidden-lines" type="checkbox" role="switch"><i></i></label>
     </section>
-    <section class="control-section"><div class="section-title"><h3>제품 디테일</h3><span id="detail-model-label">평판형에 적용</span></div>
-      <label class="toggle-row"><span>옆면 봉제선</span><input id="seam" type="checkbox" checked role="switch"><i></i></label>
-      <label class="toggle-row"><span>목 쪽 스티치</span><input id="stitch" type="checkbox" checked role="switch"><i></i></label>
+    <section class="control-section"><div class="section-title"><h3>제품 디테일</h3><span id="detail-model-label">사각 베개에 적용</span></div>
+      <label class="toggle-row"><span id="seam-label">도면의 측면 곡선</span><input id="seam" type="checkbox" checked role="switch"><i></i></label>
+      <label class="toggle-row"><span>목 쪽 스티치</span><input id="stitch" type="checkbox" role="switch"><i></i></label>
       <label class="toggle-row"><span>곡면 보조선</span><input id="guides" type="checkbox" role="switch"><i></i></label>
       <label class="toggle-row"><span>우측 라벨 윤곽</span><input id="tag" type="checkbox" role="switch"><i></i></label>
     </section>

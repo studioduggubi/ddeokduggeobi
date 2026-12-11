@@ -14,3 +14,5 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .range-label,.toggle-row,.color-row,.export-size,.dimensions label{font-size:14px}.section-title h3{font-size:15px}.section-title>span{font-size:12px}.presets button{font-size:14px}.model-select button>span{font-size:14px}.stage-models button{font-size:14px}.view-switch button{font-size:13px}.range-label output{font-size:13px}.text-button{font-size:12px}.toggle-row small,.export-section p{font-size:12px}.drawing-note p{font-size:13px}
 
+
+.cad-source{font-size:11px;line-height:1.6;color:var(--muted,#687381);margin:9px 0 0;}

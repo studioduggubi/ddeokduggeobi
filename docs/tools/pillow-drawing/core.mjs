@@ -1,5 +1,6 @@
+import {FLAT_CAD} from './flat-cad.mjs';
 export const DEFAULT_MODELS = {
-  flat: { length: 600, width: 360, height: 70, curve: 0, dip: 0, stitch: true, seam: true, guides: false, tag: false },
+  flat: { length: 600, width: 300, height: 50, curve: 0, dip: 0, stitch: false, seam: true, guides: false, tag: false },
   contour: { length: 580, width: 360, height: 80, curve: 34, dip: 20, stitch: false, seam: true, guides: true, tag: false }
 };
 export const DEFAULT_POSE = { yaw: 34, pitch: 31, roll: 0, zoom: 1, panX: 0, panY: 0 };
@@ -21,6 +22,7 @@ export function cleanModel(type, input={}) {
 }
 export function makeModel(type, input={}) {
   const m=cleanModel(type,input), a=m.length/2, b=m.width/2;
+  if(type==='flat')return makeFlatCAD(m);
   const radius=Math.min(32,a*.12,b*.18), edge=Math.min(15,m.height*.22);
   const halfWidth=y => {
     const q=Math.max(0,Math.abs(y)-(b-radius));
@@ -104,6 +106,36 @@ export function makeModel(type, input={}) {
   }));
   return {type,params:m,vertices,faces,edges:[...edgeMap.values()],curves,heights,halfWidth};
 }
+
+function makeFlatCAD(m) {
+  const a=m.length/2,b=m.width/2,h=m.height/2;
+  const vertices=[[-a,-b,-h],[a,-b,-h],[a,b,-h],[-a,b,-h],[-a,-b,h],[a,-b,h],[a,b,h],[-a,b,h]];
+  const triangles=[[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]];
+  const curves=[];
+  if(m.seam)for(const x of [-a,a])curves.push({kind:'rim',points:FLAT_CAD.profile.map(([y,z])=>[x,y*m.width/300,z*m.height/50])});
+  if(m.stitch)for(let k=0;k<7;k++){
+    const y=-b+8+k*Math.min(70,m.width*.21)/7;
+    curves.push({kind:'stitch',points:[[-a,y,h+.15],[a,y,h+.15]]});
+  }
+  if(m.guides)for(const u of [-.5,0,.5])curves.push({kind:'guide',points:[[a*u,-b,h+.15],[a*u,b,h+.15]]});
+  if(m.tag){
+    const y=-b+30,z=-h*.2,start=vertices.length;
+    const pts=[[a,y,z],[a+38,y,z],[a+38,y+17,z],[a,y+17,z]];
+    vertices.push(...pts);triangles.push([start,start+1,start+2],[start,start+2,start+3]);
+    curves.push({kind:'tag',points:[...pts,pts[0]]});
+  }
+  const faces=triangles.map(ids=>({ids,normal:unit(cross(sub(vertices[ids[1]],vertices[ids[0]]),sub(vertices[ids[2]],vertices[ids[0]])))}));
+  const edgeMap=new Map();
+  faces.forEach((f,fi)=>f.ids.forEach((a,i)=>{
+    const b=f.ids[(i+1)%3],key=a<b?a+':'+b:b+':'+a;
+    if(!edgeMap.has(key))edgeMap.set(key,{a,b,faces:[]});
+    edgeMap.get(key).faces.push(fi);
+  }));
+  // The DWG shows a rectangular exterior and an internal curve on each end.
+  // Preserve those lines; do not turn the internal curve into an invented exterior.
+  return {type:'flat',source:FLAT_CAD.source,params:m,vertices,faces,edges:[...edgeMap.values()],curves,heights:()=>[h,-h],halfWidth:()=>a};
+}
+
 export function basis(pose) {
   const yaw=rad(pose.yaw),pitch=rad(pose.pitch),roll=rad(pose.roll);
   const direction=[Math.sin(yaw)*Math.cos(pitch),-Math.cos(yaw)*Math.cos(pitch),Math.sin(pitch)];
@@ -218,6 +250,13 @@ export function drawingSVG({models,pose=DEFAULT_POSE,style={},width=1200,height=
       if(silhouette)silhouetteEdges.push(e);
     }
     const candidates=outlineChains(silhouetteEdges,projected);
+    if(model.source){
+      const creases=model.edges.filter(e=>e.faces.length===2
+        && dot(model.faces[e.faces[0]].normal,model.faces[e.faces[1]].normal)<.95
+        && (style.hidden||facing[e.faces[0]]||facing[e.faces[1]])
+        && !silhouetteEdges.includes(e));
+      candidates.push(...outlineChains(creases,projected).map(c=>({...c,kind:'rim'})));
+    }
     for(const c of model.curves)candidates.push({kind:c.kind,points:c.points.map(project)});
     const paths={outline:[],rim:[],seam:[],stitch:[],guide:[],tag:[],hidden:[]};
     for(const c of candidates)for(const run of visibleRuns(c.points,buffer,tolerance,Boolean(style.hidden))){
@@ -236,6 +275,6 @@ export function drawingSVG({models,pose=DEFAULT_POSE,style={},width=1200,height=
     markup+='</g>';groups.push(markup);
   }
   const bg=background?'<rect width="100%" height="100%" fill="#fff"/>':'';
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+fmt(width)+'" height="'+fmt(height)+'" viewBox="0 0 '+fmt(width)+' '+fmt(height)+'" role="img" aria-label="베개 3D 선 도면"><title>Sleep Booster · Pillow drawings</title><desc>Editable vector paths. Temporary concept models, not manufacturing drawings.</desc>'+bg+groups.join('')+'</svg>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+fmt(width)+'" height="'+fmt(height)+'" viewBox="0 0 '+fmt(width)+' '+fmt(height)+'" role="img" aria-label="베개 3D 선 도면"><title>Sleep Booster · Pillow drawings</title><desc>Editable vector paths. Rectangular pillow reconstructed from source DWG, contour pillow remains a concept until STEP import. SVG graphic, not a manufacturing CAD file.</desc>'+bg+groups.join('')+'</svg>';
 }
 
