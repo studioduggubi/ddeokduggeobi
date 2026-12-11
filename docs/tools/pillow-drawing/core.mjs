@@ -1,7 +1,8 @@
+import {CONTOUR_CAD} from './contour-cad.mjs';
 import {FLAT_CAD} from './flat-cad.mjs';
 export const DEFAULT_MODELS = {
-  flat: { length: 600, width: 300, height: 50, curve: 0, dip: 0, stitch: false, seam: true, guides: false, tag: false },
-  contour: { length: 580, width: 360, height: 80, curve: 34, dip: 20, stitch: false, seam: true, guides: true, tag: false }
+  flat: { detail: 2, length: 600, width: 300, height: 50, curve: 0, dip: 0, stitch: true, seam: true, guides: false, tag: false },
+  contour: { detail: 2, length: CONTOUR_CAD.dimensions[0], width: CONTOUR_CAD.dimensions[1], height: CONTOUR_CAD.dimensions[2], curve: 0, dip: 0, stitch: false, seam: true, guides: false, tag: false }
 };
 export const DEFAULT_POSE = { yaw: 34, pitch: 31, roll: 0, zoom: 1, panX: 0, panY: 0 };
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -17,123 +18,82 @@ export function cleanModel(type, input={}) {
   for (const [key,min,max] of [['length',300,800],['width',200,550],['height',30,180],['curve',0,65],['dip',0,50]]) {
     const value=Number(m[key]); m[key]=Number.isFinite(value)?clamp(value,min,max):d[key];
   }
+  m.detail=[1,2,3].includes(Number(m.detail))?Number(m.detail):d.detail;
   for(const key of ['stitch','seam','guides','tag']) m[key]=Boolean(m[key]);
   return m;
 }
-export function makeModel(type, input={}) {
-  const m=cleanModel(type,input), a=m.length/2, b=m.width/2;
-  if(type==='flat')return makeFlatCAD(m);
-  const radius=Math.min(32,a*.12,b*.18), edge=Math.min(15,m.height*.22);
-  const halfWidth=y => {
-    const q=Math.max(0,Math.abs(y)-(b-radius));
-    return a-radius+Math.sqrt(Math.max(0,radius*radius-q*q));
-  };
-  const distance=(x,y) => {
-    const qx=Math.abs(x)-(a-radius), qy=Math.abs(y)-(b-radius);
-    return -(Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-radius);
-  };
-  const heights=(x,y) => {
-    const t=clamp(distance(x,y)/edge,0,1);
-    const rounding=edge*(1-Math.sqrt(Math.max(0,1-(1-t)*(1-t))));
-    let wave=0;
-    if(type==='contour') {
-      const v=y/b;
-      wave=m.curve*(Math.exp(-(((v+.63)/.29)**2))+.68*Math.exp(-(((v-.65)/.32)**2)))
-        -m.dip*Math.exp(-((v/.44)**2))*(1+.2*Math.exp(-((x/(a*.6))**2)));
-    }
-    const bottom=-m.height/2+rounding;
-    const top=Math.max(bottom+8,m.height/2+wave-rounding);
-    return [top,bottom];
-  };
-  const nx=48,ny=48,vertices=[],triangles=[],at=(i,j)=>j*(nx+1)+i;
-  for(let layer=0;layer<2;layer++) for(let j=0;j<=ny;j++) {
-    const y=b*Math.sin((j/ny-.5)*Math.PI), w=halfWidth(y);
-    for(let i=0;i<=nx;i++) { const x=w*Math.sin((i/nx-.5)*Math.PI);vertices.push([x,y,heights(x,y)[layer]]); }
-  }
-  const offset=(nx+1)*(ny+1);
-  for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){
-    const p=at(i,j),q=at(i+1,j),r=at(i+1,j+1),s=at(i,j+1);
-    triangles.push([p,q,r],[p,r,s],[offset+p,offset+r,offset+q],[offset+p,offset+s,offset+r]);
-  }
-  const ring=[];
-  for(let i=0;i<=nx;i++)ring.push(at(i,0));
-  for(let j=1;j<=ny;j++)ring.push(at(nx,j));
-  for(let i=nx-1;i>=0;i--)ring.push(at(i,ny));
-  for(let j=ny-1;j>0;j--)ring.push(at(0,j));
-  for(let i=0;i<ring.length;i++){
-    const p=ring[i],q=ring[(i+1)%ring.length];
-    triangles.push([p,p+offset,q],[p+offset,q+offset,q]);
-  }
-  const curves=[];
-  const add=(kind,points)=>curves.push({kind,points});
-  const sample=(start,end,n,fn)=>Array.from({length:n+1},(_,i)=>fn(start+(end-start)*i/n));
-  if(m.seam) {
-    const pts=ring.map(idx=>{const p=vertices[idx],top=p[2],bottom=vertices[idx+offset][2];return [p[0]*1.001,p[1]*1.001,bottom+(top-bottom)*.3];});
-    pts.push(pts[0]);add('seam',pts);
-  }
-  if(m.stitch) {
-    const strip=Math.min(70,m.width*.21);
-    for(let k=0;k<7;k++){
-      const y=-b+8+k*strip/7,w=halfWidth(y)-2;
-      add('stitch',sample(-w,w,64,x=>[x,y,heights(x,y)[0]+.3]));
-    }
-  }
-  if(m.guides) {
-    for(const u of [-.7,-.35,0,.35,.7]) {
-      const x=a*u;
-      add('guide',sample(-b+2,b-2,80,y=>[x,y,heights(x,y)[0]+.35]));
-    }
-    for(const v of [-.45,.2,.65]) {
-      const y=b*v,w=halfWidth(y)-2;
-      add('guide',sample(-w,w,64,x=>[x,y,heights(x,y)[0]+.35]));
-    }
-  }
-  if(m.tag) {
-    const y=-b+38, x=halfWidth(y)-1, z=-m.height*.12;
-    const p=[[x,y,z],[x+38,y,z],[x+38,y+17,z],[x,y+17,z]];
-    const start=vertices.length;vertices.push(...p);
-    triangles.push([start,start+1,start+2],[start,start+2,start+3]);
-    add('tag',[...p,p[0]]);
-    add('guide',[[x+7,y+6,z+.3],[x+31,y+6,z+.3]]);
-    add('guide',[[x+7,y+11,z+.3],[x+24,y+11,z+.3]]);
-  }
-  const faces=triangles.map(ids=>({ids,normal:unit(cross(sub(vertices[ids[1]],vertices[ids[0]]),sub(vertices[ids[2]],vertices[ids[0]])))}));
-  const edgeMap=new Map();
-  faces.forEach((face,fi)=>face.ids.forEach((p,i)=>{
-    const q=face.ids[(i+1)%3],key=p<q?p+':'+q:q+':'+p;
-    if(!edgeMap.has(key))edgeMap.set(key,{a:p,b:q,faces:[]});
-    edgeMap.get(key).faces.push(fi);
-  }));
-  return {type,params:m,vertices,faces,edges:[...edgeMap.values()],curves,heights,halfWidth};
+export function applyDetail(type,input,level) {
+  const detail=[1,2,3].includes(Number(level))?Number(level):2;
+  return cleanModel(type,{...input,detail,seam:detail>=2,guides:type==='contour'&&detail>=3,stitch:type==='flat'});
 }
-
-function makeFlatCAD(m) {
-  const a=m.length/2,b=m.width/2,h=m.height/2;
-  const vertices=[[-a,-b,-h],[a,-b,-h],[a,b,-h],[-a,b,-h],[-a,-b,h],[a,-b,h],[a,b,h],[-a,b,h]];
-  const triangles=[[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]];
+export function makeModel(type,input={}) {
+  const params=cleanModel(type,input);
+  return type==='contour'?makeContourCAD(params):makeFlatCAD(params);
+}
+function makeContourCAD(m) {
+  const scale=[m.length,m.width,m.height].map((v,i)=>v/CONTOUR_CAD.dimensions[i]);
+  const transform=p=>p.map((v,i)=>v*scale[i]);
+  const vertices=CONTOUR_CAD.vertices.map(transform),triangles=CONTOUR_CAD.triangles.map(t=>[...t]);
   const curves=[];
-  if(m.seam)for(const x of [-a,a])curves.push({kind:'rim',points:FLAT_CAD.profile.map(([y,z])=>[x,y*m.width/300,z*m.height/50])});
-  if(m.stitch)for(let k=0;k<7;k++){
-    const y=-b+8+k*Math.min(70,m.width*.21)/7;
-    curves.push({kind:'stitch',points:[[-a,y,h+.15],[a,y,h+.15]]});
+  const ribIndices=m.guides?[0,1,2,3,4,5,6]:(m.detail===1?[1,3,5]:[0,1,3,5,6]);
+  for(const curve of CONTOUR_CAD.curves){
+    if(curve.kind==='rib'&&ribIndices.includes(curve.index))curves.push({kind:'guide',points:curve.points.map(transform)});
+    if(curve.kind==='seam'&&m.seam)curves.push({kind:'seam',points:curve.points.map(transform)});
   }
-  if(m.guides)for(const u of [-.5,0,.5])curves.push({kind:'guide',points:[[a*u,-b,h+.15],[a*u,b,h+.15]]});
   if(m.tag){
-    const y=-b+30,z=-h*.2,start=vertices.length;
-    const pts=[[a,y,z],[a+38,y,z],[a+38,y+17,z],[a,y+17,z]];
-    vertices.push(...pts);triangles.push([start,start+1,start+2],[start,start+2,start+3]);
-    curves.push({kind:'tag',points:[...pts,pts[0]]});
+    const a=m.length/2,b=m.width/2,y=-b+40,z=-m.height*.12;
+    const near=vertices.filter(p=>Math.abs(p[1]-y)<12);const x=near.length?Math.max(...near.map(p=>p[0])):a;
+    const points=[[x,y,z],[x+38,y,z],[x+38,y+17,z],[x,y+17,z]],start=vertices.length;
+    vertices.push(...points);triangles.push([start,start+1,start+2],[start,start+2,start+3]);curves.push({kind:'tag',points:[...points,points[0]]});
   }
   const faces=triangles.map(ids=>({ids,normal:unit(cross(sub(vertices[ids[1]],vertices[ids[0]]),sub(vertices[ids[2]],vertices[ids[0]])))}));
   const edgeMap=new Map();
   faces.forEach((f,fi)=>f.ids.forEach((a,i)=>{
     const b=f.ids[(i+1)%3],key=a<b?a+':'+b:b+':'+a;
-    if(!edgeMap.has(key))edgeMap.set(key,{a,b,faces:[]});
-    edgeMap.get(key).faces.push(fi);
+    if(!edgeMap.has(key))edgeMap.set(key,{a,b,faces:[]});edgeMap.get(key).faces.push(fi);
   }));
-  // The DWG shows a rectangular exterior and an internal curve on each end.
-  // Preserve those lines; do not turn the internal curve into an invented exterior.
-  return {type:'flat',source:FLAT_CAD.source,params:m,vertices,faces,edges:[...edgeMap.values()],curves,heights:()=>[h,-h],halfWidth:()=>a};
+  return {type:'contour',source:CONTOUR_CAD.source,solidName:CONTOUR_CAD.solidName,params:m,vertices,faces,edges:[...edgeMap.values()],curves};
+}
+
+function makeFlatCAD(m) {
+  const a=m.length/2,b=m.width/2,radius=Math.min(28,b*.2),edge=Math.min(12,m.height*.24);
+  const halfWidth=y=>{const q=Math.max(0,Math.abs(y)-(b-radius));return a-radius+Math.sqrt(Math.max(0,radius*radius-q*q));};
+  const heights=(x,y)=>{
+    const qx=Math.abs(x)-(a-radius),qy=Math.abs(y)-(b-radius);
+    const distance=-(Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-radius);
+    const t=clamp(distance/edge,0,1),rounding=edge*(1-Math.sqrt(Math.max(0,1-(1-t)*(1-t))));
+    return [m.height/2-rounding,-m.height/2+rounding];
+  };
+  const n=48,vertices=[],triangles=[],at=(i,j)=>j*(n+1)+i;
+  for(let layer=0;layer<2;layer++)for(let j=0;j<=n;j++){
+    const y=b*Math.sin((j/n-.5)*Math.PI),w=halfWidth(y);
+    for(let i=0;i<=n;i++){const x=w*Math.sin((i/n-.5)*Math.PI);vertices.push([x,y,heights(x,y)[layer]]);}
+  }
+  const offset=(n+1)*(n+1);
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+    const p=at(i,j),q=at(i+1,j),r=at(i+1,j+1),t=at(i,j+1);
+    triangles.push([p,q,r],[p,r,t],[offset+p,offset+r,offset+q],[offset+p,offset+t,offset+r]);
+  }
+  const ring=[];for(let i=0;i<=n;i++)ring.push(at(i,0));for(let j=1;j<=n;j++)ring.push(at(n,j));for(let i=n-1;i>=0;i--)ring.push(at(i,n));for(let j=n-1;j>0;j--)ring.push(at(0,j));
+  for(let i=0;i<ring.length;i++){const p=ring[i],q=ring[(i+1)%ring.length];triangles.push([p,p+offset,q],[p+offset,q+offset,q]);}
+  const curves=[];
+  if(m.seam){const points=ring.map(i=>{const p=vertices[i];return [p[0]*1.001,p[1]*1.001,vertices[i+offset][2]+(p[2]-vertices[i+offset][2])*.32];});curves.push({kind:'seam',points:[...points,points[0]]});}
+  if(m.stitch){
+    const count=m.detail===1?3:(m.detail===2?5:7),band=Math.min(60,m.width*.21);
+    for(let k=0;k<count;k++){
+      const y=-b+13+k*band/(count-1),w=halfWidth(y)-3;
+      const points=Array.from({length:81},(_,i)=>{const x=-w+2*w*i/80;return [x,y,heights(x,y)[0]+.25];});curves.push({kind:'stitch',points});
+    }
+  }
+  if(m.guides)for(const sign of [-1,1])curves.push({kind:'rim',points:FLAT_CAD.profile.map(([y,z])=>{y*=m.width/300;return [sign*(halfWidth(y)-.3),y,z*m.height/50];})});
+  if(m.tag){
+    const y=-b+38,x=halfWidth(y)-1,z=-m.height*.12,start=vertices.length;
+    const points=[[x,y,z],[x+38,y,z],[x+38,y+17,z],[x,y+17,z]];
+    vertices.push(...points);triangles.push([start,start+1,start+2],[start,start+2,start+3]);curves.push({kind:'tag',points:[...points,points[0]]});
+  }
+  const faces=triangles.map(ids=>({ids,normal:unit(cross(sub(vertices[ids[1]],vertices[ids[0]]),sub(vertices[ids[2]],vertices[ids[0]])))}));
+  const edgeMap=new Map();faces.forEach((f,fi)=>f.ids.forEach((a,i)=>{const b=f.ids[(i+1)%3],key=a<b?a+':'+b:b+':'+a;if(!edgeMap.has(key))edgeMap.set(key,{a,b,faces:[]});edgeMap.get(key).faces.push(fi);}));
+  return {type:'flat',source:FLAT_CAD.source,smooth:true,params:m,vertices,faces,edges:[...edgeMap.values()],curves,heights,halfWidth};
 }
 
 export function basis(pose) {
@@ -176,7 +136,7 @@ function simplify(points,tol=.18) {
   if(max<=tol)return [a,b];
   return [...simplify(points.slice(0,index+1),tol).slice(0,-1),...simplify(points.slice(index),tol)];
 }
-function visibleRuns(points,buffer,tolerance,showHidden) {
+function visibleRuns(points,buffer,tolerance,showHidden,outerOnly=false,insideOnly=false) {
   const runs=[],{depth,width,height,factor}=buffer;
   let current=[],lastVisible=null;
   const flush=()=>{if(current.length>1)runs.push({visible:lastVisible,points:simplify(current)});current=[];};
@@ -191,6 +151,8 @@ function visibleRuns(points,buffer,tolerance,showHidden) {
         const sample=sx<0||sy<0||sx>=width||sy>=height?-Infinity:depth[sy*width+sx];
         z=Math.min(z,sample);
       }
+      const centerDepth=x<0||y<0||x>=width||y>=height?-Infinity:depth[y*width+x];
+      if((outerOnly&&z!==-Infinity)||(insideOnly&&centerDepth===-Infinity)){flush();lastVisible=null;continue;}
       const visible=p[2]>=z-tolerance;
       if(lastVisible!==null&&visible!==lastVisible){
         const last=current.at(-1);flush();if(last)current=[last];
@@ -250,7 +212,7 @@ export function drawingSVG({models,pose=DEFAULT_POSE,style={},width=1200,height=
       if(silhouette)silhouetteEdges.push(e);
     }
     const candidates=outlineChains(silhouetteEdges,projected);
-    if(model.source){
+    if(model.type==='flat'&&!model.smooth){
       const creases=model.edges.filter(e=>e.faces.length===2
         && dot(model.faces[e.faces[0]].normal,model.faces[e.faces[1]].normal)<.95
         && (style.hidden||facing[e.faces[0]]||facing[e.faces[1]])
@@ -259,15 +221,15 @@ export function drawingSVG({models,pose=DEFAULT_POSE,style={},width=1200,height=
     }
     for(const c of model.curves)candidates.push({kind:c.kind,points:c.points.map(project)});
     const paths={outline:[],rim:[],seam:[],stitch:[],guide:[],tag:[],hidden:[]};
-    for(const c of candidates)for(const run of visibleRuns(c.points,buffer,tolerance,Boolean(style.hidden))){
+    for(const c of candidates)for(const run of visibleRuns(c.points,buffer,c.kind==='guide'&&model.type==='contour'?tolerance+9:tolerance,Boolean(style.hidden),(model.type==='contour'||model.params.detail===1)&&c.kind==='outline',model.type==='contour'&&c.kind==='guide')){
       if(run.points.length<2)continue;
       const runLength=run.points.reduce((sum,p,i)=>i?sum+Math.hypot(p[0]-run.points[i-1][0],p[1]-run.points[i-1][1]):0,0);
       if(runLength<(c.kind==='outline'?2.5:4))continue;
       const target=run.visible?c.kind:'hidden';
       paths[target].push(pathString(run.points));
     }
-    const weights={outline:1.25,rim:.85,seam:.7,stitch:.7,guide:.6,tag:.85,hidden:.6};
-    let markup='<g id="pillow-'+keys[k]+'" data-model="'+keys[k]+'" fill="none" stroke="'+color+'" stroke-linecap="round" stroke-linejoin="round">';
+    const weights={outline:1.25,rim:.85,seam:.7,stitch:.7,guide:.75,tag:.85,hidden:.6};
+    let markup='<g id="pillow-'+keys[k]+'" data-model="'+keys[k]+'" data-detail="'+model.params.detail+'" fill="none" stroke="'+color+'" stroke-linecap="round" stroke-linejoin="round">';
     for(const kind of ['hidden','guide','seam','stitch','rim','tag','outline']){
       if(!paths[kind].length)continue;
       markup+='<path data-line="'+kind+'" d="'+paths[kind].join('')+'" stroke-width="'+fmt(line*weights[kind])+'"'+(kind==='hidden'?' stroke-dasharray="4 5" opacity=".28"':'')+'/>';
@@ -275,6 +237,6 @@ export function drawingSVG({models,pose=DEFAULT_POSE,style={},width=1200,height=
     markup+='</g>';groups.push(markup);
   }
   const bg=background?'<rect width="100%" height="100%" fill="#fff"/>':'';
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+fmt(width)+'" height="'+fmt(height)+'" viewBox="0 0 '+fmt(width)+' '+fmt(height)+'" role="img" aria-label="베개 3D 선 도면"><title>Sleep Booster · Pillow drawings</title><desc>Editable vector paths. Rectangular pillow reconstructed from source DWG, contour pillow remains a concept until STEP import. SVG graphic, not a manufacturing CAD file.</desc>'+bg+groups.join('')+'</svg>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+fmt(width)+'" height="'+fmt(height)+'" viewBox="0 0 '+fmt(width)+' '+fmt(height)+'" role="img" aria-label="베개 3D 선 도면"><title>Sleep Booster · Pillow drawings</title><desc>Editable vector paths. Packaging graphics refined from source DWG and the named 10 mm reduced STEP solid. Soft exterior and simplified channel curves. Editable vector paths.</desc>'+bg+groups.join('')+'</svg>';
 }
 

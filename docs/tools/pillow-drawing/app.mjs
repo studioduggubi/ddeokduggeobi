@@ -1,11 +1,11 @@
-import {DEFAULT_MODELS,DEFAULT_POSE,makeModel,drawingSVG,cleanModel,clamp} from './core.mjs?v=2';
+import {DEFAULT_MODELS,DEFAULT_POSE,makeModel,drawingSVG,cleanModel,clamp,applyDetail} from './core.mjs?v=4';
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
-const STORE='sleepbooster-drawing-studio-v2';
-let state={version:2,models:structuredClone(DEFAULT_MODELS),pose:{...DEFAULT_POSE},selected:'flat',view:'both',style:{line:.9,color:'#20252b',hidden:false},transparent:true,exportWidth:2000};
+const STORE='sleepbooster-drawing-studio-v4';
+let state={version:4,models:structuredClone(DEFAULT_MODELS),pose:{...DEFAULT_POSE},selected:'flat',view:'both',style:{line:.9,color:'#20252b',hidden:false},transparent:true,exportWidth:2000};
 try {
-  const saved=JSON.parse(localStorage.getItem(STORE)||localStorage.getItem('sleepbooster-drawing-studio-v1'));
-  if(saved?.version===1||saved?.version===2){
-    state={...state,...saved,version:2,models:{flat:cleanModel('flat',saved.version===2?saved.models?.flat:undefined),contour:cleanModel('contour',saved.version===2?saved.models?.contour:undefined)},pose:{...DEFAULT_POSE,...saved.pose},style:{...state.style,...saved.style}};
+  const saved=JSON.parse(localStorage.getItem(STORE)||localStorage.getItem('sleepbooster-drawing-studio-v2')||localStorage.getItem('sleepbooster-drawing-studio-v1'));
+  if([1,2,3,4].includes(saved?.version)){
+    state={...state,...saved,version:4,models:{flat:cleanModel('flat',saved.version===4?saved.models?.flat:undefined),contour:cleanModel('contour',saved.version===4?saved.models?.contour:undefined)},pose:{...DEFAULT_POSE,...saved.pose},style:{...state.style,...saved.style}};
     state.selected=['flat','contour'].includes(state.selected)?state.selected:'flat';
     state.view=['both','single'].includes(state.view)?state.view:'both';
     for(const key of ['yaw','pitch','roll','zoom','panX','panY']) if(!Number.isFinite(Number(state.pose[key])))state.pose[key]=DEFAULT_POSE[key];
@@ -28,10 +28,12 @@ function sync(){
     $(key).value=state.pose[key];$(key+'-value').textContent=Math.round(state.pose[key])+'°';
   }
   $('curve-value').textContent=m.curve+' mm';$('dip-value').textContent=m.dip+' mm';
-  $('contour-controls').hidden=state.selected!=='contour';
+  $('contour-controls').hidden=true;
   $('detail-model-label').textContent=(state.selected==='flat'?'사각 베개':'경추 베개')+'에 적용';
-  $('seam-label').textContent=state.selected==='flat'?'도면의 측면 곡선':'옆면 봉제선';
-  $('source-label').textContent=state.selected==='flat'?'실제 DWG · 600 × 300 × 50 mm':'STEP 적용 대기 · 현재 임시 형태';
+  $('seam-label').textContent='옆면 봉제선';
+  $('stitch-row').hidden=state.selected==='contour';
+  all('[data-detail]').filter(b=>b.tagName==='BUTTON').forEach(b=>{const active=Number(b.dataset.detail)===m.detail;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+  $('source-label').textContent=state.selected==='flat'?'DWG 기준 · 소프트 외곽 + 목 스티치':'높이 10mm 축소 STEP · 곡면선 정리';
   $('line').value=state.style.line;$('line-value').textContent=Number(state.style.line).toFixed(2)+' px';
   $('color').value=state.style.color;$('hidden-lines').checked=state.style.hidden;
   $('transparent').checked=state.transparent;$('export-size').value=state.exportWidth;
@@ -55,6 +57,7 @@ function update({geometry=false,key=state.selected}={}){
 }
 function resetView(){state.pose={...DEFAULT_POSE};preset='iso';update();}
 all('[data-model]').forEach(b=>b.addEventListener('click',()=>{state.selected=b.dataset.model;update();}));
+all('button[data-detail]').forEach(b=>b.addEventListener('click',()=>{state.models[state.selected]=applyDetail(state.selected,state.models[state.selected],Number(b.dataset.detail));update({geometry:true});}));
 all('[data-view]').forEach(b=>b.addEventListener('click',()=>{state.view=b.dataset.view;state.pose.panX=0;state.pose.panY=0;update();}));
 all('[data-preset]').forEach(b=>b.addEventListener('click',()=>{
   const poses={iso:{yaw:34,pitch:31},front:{yaw:0,pitch:0},side:{yaw:90,pitch:0},top:{yaw:0,pitch:90},bottom:{yaw:0,pitch:-90}};
@@ -67,7 +70,9 @@ for(const key of ['length','width','height']){
   });
 }
 for(const key of ['curve','dip'])$(key).addEventListener('input',()=>{state.models[state.selected][key]=Number($(key).value);update({geometry:true});});
-for(const key of ['seam','stitch','guides','tag'])$(key).addEventListener('change',()=>{state.models[state.selected][key]=$(key).checked;update({geometry:true});});
+for(const key of ['seam','stitch','guides','tag'])$(key).addEventListener('change',()=>{state.models[state.selected][key]=$(key).checked;
+  if(key!=='tag'){const m=state.models[state.selected];m.detail=m.guides?3:(m.seam||m.stitch?2:1);}
+  update({geometry:true});});
 $('reset-model').addEventListener('click',()=>{state.models[state.selected]=structuredClone(DEFAULT_MODELS[state.selected]);update({geometry:true});notify('선택한 제품의 형태를 초기화했습니다.');});
 for(const key of ['yaw','pitch','roll'])$(key).addEventListener('input',()=>{state.pose[key]=Number($(key).value);preset='';update();});
 $('line').addEventListener('input',()=>{state.style.line=Number($('line').value);update();});

@@ -16,3 +16,5 @@
 
 
 .cad-source{font-size:11px;line-height:1.6;color:var(--muted,#687381);margin:9px 0 0;}
+
+.detail-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:19px}.detail-presets button{border:1px solid #e1e5eb;border-radius:8px;background:#fff;padding:11px 3px;display:flex;align-items:center;flex-direction:column;gap:5px;color:#76818c}.detail-presets strong{font-size:20px;line-height:1.1;font-weight:550}.detail-presets span{font-size:13px;font-weight:600}.detail-presets small{font-size:10px;letter-spacing:-.2px;color:#9ba4ae}.detail-presets button.active{border-color:#e9ad80;background:#fff7ef;color:#ae6228}.detail-presets button:hover{border-color:#f57513}.detail-presets button:focus-visible{outline:2px solid #f57513;outline-offset:2px}
