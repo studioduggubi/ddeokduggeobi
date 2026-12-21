@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f5f7fc">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oiv5dcDp1kHwht24ITCxJfN4JVazm7t9Fsi095uR1OA='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8W3cCCKgOCWlXv/fbXaGFlCbrRmqHQ6N+5Ujh/X3XTE='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>수유일지</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgZmlsbD0ibm9uZSI+CjxnIHRyYW5zZm9ybT0icm90YXRlKDIyIDMwIDMwKSIgc3Ryb2tlPSIjMzczMjZjIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPHBhdGggZD0iTTIwIDE1UTIwIDExIDI1IDEwQzI1IDEgMzUgMSAzNSAxMFE0MCAxMSA0MCAxNSIgZmlsbD0iI2ZmY2Y4OSIvPgo8cmVjdCB4PSIxNSIgeT0iMTkiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgcng9IjkiIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTE2LjQgMzdRMjMgMzMgMzAgMzdUNDMuNiAzN1Y0NlE0My42IDUzLjYgMzYgNTMuNkgyNFExNi40IDUzLjYgMTYuNCA0NloiIGZpbGw9IiNlNWU2ZmYiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMTYgMjhoNm0tNiA1aDMiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjE1IiB5PSIxNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjkiIHJ4PSI0IiBmaWxsPSIjODE3NmZmIi8+CjxwYXRoIGQ9Ik0yNCA0MHYxbTEyLTF2MW0tOSAycTMgNCA2IDAiLz4KPHBhdGggZD0iTTIwIDQ0aDJtMTYgMGgyIiBzdHJva2U9IiNmZmFmOTIiLz4KPC9nPjxwYXRoIGQ9Ik0xMSAxMHY5bS00LjUtNC41aDlNNDcgMzl2N20tMy41LTMuNWg3IiBzdHJva2U9IiM4MTc2ZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==">
 <style>*{box-sizing:border-box}
@@ -320,6 +320,236 @@ tr[data-date]:hover{background:#f4f5ff}
 }
 @media(max-width:362px){.stats small{display:block;font-size:.74rem}.stats>div{padding-inline:4px}}
 @media(min-width:551px){.calDay strong{letter-spacing:.005em}}
+
+main.wrap{padding-top:21px}
+.mainSwitch{width:fit-content;margin:0 0 19px;background:#e8ebf5}
+.mainSwitch button{font-size:.98rem;min-height:39px;padding-inline:23px;color:#535976;white-space:nowrap}
+.modebar{justify-content:flex-end;padding-block:13px}
+.modebar:before{content:"수유량 집계 기준";margin-right:auto;color:var(--muted);font-size:.9rem}
+#reportView{--slate:#616982;--tint:#f0efff;font-variant-numeric:tabular-nums;word-break:keep-all}
+#reportView select{font:inherit;font-size:.9rem;font-weight:620;color:#36385a;border:1px solid #d8dcec;border-radius:10px;cursor:pointer;background:#fff;min-height:36px;padding:4px 8px}
+#reportView select:focus-visible{outline:2px solid var(--main)}
+#reportView .switch button{min-height:32px}
+.rrHead,.rrTools,.rrDates,.rrLower,.curveKey,.rrKey,.rrValue,.gapLine{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rrHead h3{font-size:1.21rem;letter-spacing:-.045em;margin:0;line-height:1.35}
+.rrSmall,.rrMethods,.gapLine small{font-size:.855rem;color:var(--slate,var(--muted));line-height:1.58}
+.rollCard{display:grid;grid-template-columns:minmax(350px,.8fr) 1.2fr;align-items:center;padding:26px 32px;gap:5%;overflow:hidden;position:relative;background:linear-gradient(116deg,#fdfdff,#fff 54%)}
+.rollCopy .rrHead{justify-content:flex-start;margin-bottom:5px}
+#reportView #cutDay{color:#5047c1;border:none;background:#f0efff;min-height:31px;padding:2px 7px}
+.rrValue{justify-content:flex-start;margin:12px 0 3px;line-height:1.15;flex-wrap:wrap;gap:13px}
+.rrValue strong{font-size:clamp(2rem,3.45vw,2.75rem);letter-spacing:-.065em;color:#242344}
+.rrValue small{font-size:1.3rem;letter-spacing:-.035em;font-weight:550}
+.rrValue span{background:var(--tint);color:#5145ba;font-size:.9rem;font-weight:650;padding:7px 11px;border-radius:9px}
+.rrPairs,.gapFocus{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rrPairs{margin:18px 0 11px;border-top:1px solid var(--line);padding-top:14px}
+.rrPairs>div,.rrCounts>div,.gapFocus>div{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.rrPairs div+div,.rrCounts>div+div{border-left:1px solid var(--line);padding-left:24px}
+.rrPairs span,.rrCounts span,.gapFocus span,.rrPairs em,.rrPairs small,.rrCounts small{font-size:.86rem;color:var(--slate);font-weight:500;font-style:normal}
+.rrPairs b,.gapFocus b,.rrCounts b{font-size:1.35rem;letter-spacing:-.04em}
+.rrPairs b small{font-size:1rem}
+.rrPairs em,.rrCounts small,.rrPairs small{font-size:.815rem}
+#seeWindow,#quickDose,#printReport{min-height:32px;font-size:.9rem;color:var(--main);font-weight:650}
+#seeWindow:hover,#quickDose:hover,#printReport:hover{text-decoration:underline}
+.rrCurve{min-width:0;padding:0 10px 0 0}
+.curveKey,.rrKey{font-size:.85rem;color:var(--slate);justify-content:flex-start;gap:17px}
+.curveKey strong{font-weight:550;margin-right:auto}
+.curveKey span:before{content:"";display:inline-block;vertical-align:middle;width:19px;border-top:3px solid var(--main);margin-right:5px}
+.curveKey .past:before{border-top:2px dashed #8895b3}
+.curvePane{margin:29px 0 33px 46px;position:relative;height:172px}
+.curvePane>div{position:absolute;width:100%;border-top:1px dashed #e2e5f2;height:0;line-height:0}
+.curvePane>div span{position:absolute;right:calc(100% + 9px);font-size:.79rem;color:#6c7590}
+.curvePane svg{position:absolute;inset:0;height:100%;width:100%;overflow:visible}
+.curvePane p{position:absolute;top:calc(100% + 9px);font-size:.79rem;color:#626b86;left:0;right:0;display:flex;justify-content:space-between}
+.curvePane p span{width:0;display:flex;justify-content:center}
+.curvePane p span:last-child{justify-content:flex-end}
+.rrPeriod{margin:31px 2px 14px}
+.rrTools .switch{background:#e8ebf5}
+.rrCounts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:20px 27px}
+.rrCounts>div{gap:3px}
+.rrCounts b{font-size:1.54rem}
+.rrCounts>div:last-child b{color:var(--main)}
+.rrColumns{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);align-items:stretch;gap:18px;margin:18px 0}
+.rrBox{padding:23px 26px}
+.rrDistribution .rrHead{margin-bottom:6px}
+#reportView #dose{color:var(--main);font-size:.88rem}
+#quickDose{margin-right:12px;min-height:36px}
+.omit{display:inline-flex;align-items:center;font-size:.83rem;color:var(--slate);gap:6px;cursor:pointer;min-height:34px}
+.omit input{margin:0;width:16px;height:16px;accent-color:var(--main)}
+.gapFocus{grid-template-columns:1fr 1.6fr;margin:12px 0 15px;background:#f4f4ff;border-radius:14px;padding:14px 16px;align-items:baseline}
+.gapFocus b{font-size:1.12rem;margin-top:4px;line-height:1.4}
+.gapFocus>div:first-child b{color:var(--main)}
+.rrSentence{font-size:.96rem;line-height:1.55}
+.rrSentence b{color:var(--main)}
+.rrBars{margin:8px 0}
+.binRow,.mapLine{display:grid;align-items:center;width:100%;font-size:.885rem;gap:10px;min-height:41px;text-align:left}
+.binRow{grid-template-columns:94px minmax(0,1fr) 38px 49px}
+.binRow:enabled:hover,.rrScroll .mapLine:hover{background:#f4f5ff}
+.binRow:disabled{cursor:default}
+.binRow b,.binRow span:last-child,.mapLine b,.mapAxis span:last-child{text-align:right}
+.binRow span:last-child{color:var(--slate);font-size:.84rem}
+.rrTrack{background:#f0f2f9;display:block;height:13px;border-radius:4px;overflow:hidden}
+.rrTrack i{display:block;background:var(--f);height:100%;border-radius:4px}
+.rrCalcs{color:#4d536c;font-size:.88rem;margin-top:16px}
+.rrDistribution .rrPairs{margin-top:14px}
+.rrDistribution .rrPairs b{font-size:1.16rem}
+.rrKey{margin:16px 0 14px}
+.mixed{background:linear-gradient(90deg,var(--f) 50%,var(--m) 50%)}
+.mid{background:#21867e}
+.spread,.spreadBar{background:#a4e2d8}
+.mapLine{grid-template-columns:60px minmax(0,1fr) 60px;gap:13px}
+.rrScroll{max-height:489px;overflow:auto;scrollbar-width:thin;padding:0 3px}
+.mapAxis{color:var(--slate);font-size:.8rem;min-height:28px;padding:0 3px}
+.mapAxis span:nth-child(2){display:flex;justify-content:space-between}
+.mapAxis span:nth-child(2)>span{width:0;display:flex;justify-content:center}
+.rrScroll .mapLine{border-top:1px solid #f0f1f8;border-radius:0;color:#414865}
+.rrScroll .mapLine:focus-visible{outline-offset:-2px}
+.rrPlot{position:relative;display:flex;align-items:center;height:100%;min-height:40px;background:linear-gradient(to right,#e5e7f3 1px,transparent 1px) 0 0/25% 100%;border-right:1px solid #e5e7f3}
+.rrDot,.spreadBar{position:absolute;top:50%;display:block}
+.rrDot{border-radius:50%;width:10px;height:10px;transform:translate(-50%,-50%);box-shadow:0 0 0 1px white}
+.rrDot.open:before{content:"";position:absolute;inset:2.5px;border-radius:50%;background:white}
+.spreadBar{height:10px;transform:translateY(-50%);border-radius:5px}
+.rrStack{display:flex;border-radius:4px;height:13px;overflow:hidden}
+.rrMap .rrSmall{margin-top:12px}
+.rrMap .rrSmall+.rrSmall{margin-top:4px}
+.rrLower{align-items:baseline;margin:0 4px}
+.rrMethods{max-width:780px}
+.rrMethods summary{font-weight:600;cursor:pointer;padding:10px 0}
+.rrMethods p{margin:8px 0}
+#printReport{flex:none}
+.gapLine{padding:14px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.gapLine small{display:block;margin-top:2px}
+.gapLine b{white-space:nowrap}
+.event .elapsed{color:#5751b8;font-weight:600}
+.noData{margin:32px 0;color:var(--muted)}
+@media(max-width:1040px){
+ .rrBox{padding:21px 19px}.rrColumns{gap:12px}.mapLine{grid-template-columns:54px minmax(0,1fr) 54px}
+ .gapFocus{padding:13px 11px}.gapFocus b{font-size:1.01rem}
+ .rrCounts{padding:19px}
+ .rrCounts>div+div{padding-left:18px}
+ .rrCounts b{font-size:1.34rem}
+ .rollCard{padding:24px;gap:3%}
+ .rrCurve{padding-right:2px}
+}
+@media(max-width:880px){
+ .rrColumns{grid-template-columns:minmax(0,1fr)}
+ .rollCard{grid-template-columns:minmax(294px,1fr) minmax(0,1.2fr);padding:20px}
+ .curveKey{gap:8px;font-size:.77rem}
+ .curveKey span:before{width:13px}
+ .curvePane{margin-left:39px}
+ .rrValue span{font-size:.81rem;padding:6px 8px}
+ .rrHead h2{font-size:1.15rem}
+ .rrCounts b{font-size:1.2rem}
+ .rrCounts small{font-size:.76rem}
+ .rrColumns{gap:15px;margin:15px 0}
+ #reportView .switch button{padding-inline:10px}
+ .rrBox{padding:21px}
+}
+@media(max-width:720px){
+ main.wrap{padding-top:14px}
+ .mainSwitch{width:100%;margin:0 0 13px}
+ .mainSwitch button{flex:1;font-size:.93rem;min-height:37px;padding-inline:5px}
+ .mainSwitch #reportTab{flex:1.5}
+ .rollCard{grid-template-columns:1fr;gap:9px;padding:18px}
+ .rollCopy .rrHead{justify-content:space-between}
+ .rrValue{gap:10px;margin-top:9px}
+ .rrValue strong{font-size:2.12rem}
+ .rrValue small{font-size:1.1rem}
+ .rrPairs{margin:13px 0 3px;padding-top:11px}
+ .rrPairs b{font-size:1.15rem}
+ .rrPairs div+div{padding-left:16px}
+ .curveKey{font-size:.81rem}
+ .curvePane{height:125px;margin:22px 0 29px 42px}
+ .curvePane>div span,.curvePane p{font-size:.74rem}
+ .rrCurve{border-top:1px solid var(--line);padding:12px 0 0}
+ .rrPeriod{display:block;margin:22px 1px 12px}
+ .rrPeriod h2{margin-bottom:10px}
+ .rrTools{flex-wrap:wrap;gap:7px}
+ #reportView .rrDates{gap:5px}
+ #reportView select{font-size:.84rem;padding:3px 6px}
+ #reportView .switch button{font-size:.83rem;padding-inline:9px}
+ .rrCounts{grid-template-columns:repeat(2,1fr);padding:16px 17px;gap:17px 10px}
+ .rrCounts>div:nth-child(3){padding:0;border:0}
+ .rrCounts>div{gap:0}
+ .rrCounts>div+div:not(:nth-child(3)){padding-left:16px}
+ .rrColumns{gap:13px;margin-top:13px}
+ .rrBox{padding:17px}
+ .rrHead h3{font-size:1.09rem}
+ .rrSmall,.rrMethods{font-size:.8rem}
+ .rrPairs span,.rrCounts span,.rrPairs em,.rrPairs small,.gapFocus span{font-size:.8rem}
+ .gapFocus b{font-size:1rem}
+ .gapFocus{grid-template-columns:1fr 1.65fr;gap:4px}
+ .mapLine{grid-template-columns:49px minmax(0,1fr) 48px;gap:9px;font-size:.8rem}
+ .mapAxis{font-size:.74rem}
+ .rrDot{width:8px;height:8px}
+ .rrDot.open:before{inset:2px}
+ .rrCalcs{font-size:.805rem}
+ .rrSentence,.binRow{font-size:.87rem}
+ .binRow{grid-template-columns:85px minmax(0,1fr) 34px 45px;gap:6px;min-height:44px}
+ .binRow span:last-child{font-size:.8rem}
+ .rrTrack{height:11px}
+ .modebar:before{font-size:.8rem}
+ .gapLine{font-size:.84rem}
+}
+@media(max-width:455px){
+ .rrTools{display:grid;grid-template-columns:1fr}
+ .rrTools button,.rrDates select{flex:1}
+ .rrTools .switch{width:100%}
+ .gapFocus b{font-size:.91rem}
+ .rrCalcs{line-height:1.65}
+}
+@media(max-width:370px){
+ .rollCard,.rrBox,.rrCounts{padding:13px 12px}
+ .rrCounts b{font-size:1.08rem}
+ .rrValue strong{font-size:1.82rem}.rrValue span{font-size:.75rem}
+ .mainSwitch button{font-size:.85rem}
+ .gapFocus{padding:12px 8px}.gapFocus b{font-size:.835rem}
+ .curveKey,.rrCalcs{font-size:.735rem}
+ .mapLine{grid-template-columns:43px minmax(0,1fr) 43px;gap:8px;font-size:.745rem}
+ .modebar:before{content:"집계 기준"}
+ .rrDistribution .rrPairs b{font-size:1rem}
+}
+@media print{
+ .mainSwitch,#quickDose,#printReport,#seeWindow,.rrMethods,.omit{display:none}
+ .rrBox,.rollCard,.rrCounts{break-inside:avoid;padding:12px;border-radius:12px}
+ .rrScroll{max-height:none;overflow:visible}
+ .rrColumns{grid-template-columns:1fr 1fr;gap:12px}
+ .rrScroll .mapLine,.rrPlot{min-height:29px}
+ .rrPeriod{margin-top:14px}
+ .rrValue strong{font-size:2rem}
+ .rollCard{grid-template-columns:1fr 1.1fr}
+ .rrCurve{border:none}.curvePane{height:120px}
+ .binRow{min-height:28px}
+ #reportView{font-size:.8rem}.rrBox .rrHead h3{font-size:1rem}
+ .gapFocus b{font-size:.82rem}
+ .rrCounts b{font-size:1.1rem}
+}
+.topNav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topNav .switch{margin:0;background:#e8ebf5}
+.topNav .timing button{min-height:39px;font-size:.91rem}
+#basis{font-size:.86rem;color:#565f79;padding:10px 2px 15px;word-break:keep-all}
+#inProgress{font-size:.85rem;display:flex;min-height:34px;color:#474f71;padding:6px 12px;background:#f0f3fa;font-weight:550;margin-top:5px}
+#inProgress:hover{background:var(--tint)}
+@media(max-width:870px){
+ .topNav{flex-direction:column;align-items:stretch;gap:9px}
+ .topNav .switch{width:100%}
+ .topNav button{flex:1}
+ .topNav .timing button{min-height:32px;font-size:.84rem}
+ #basis{font-size:.8rem;padding:7px 3px 11px}
+}
+@media(max-width:550px){
+ #inProgress{font-size:.8rem;min-height:36px;margin-top:1px}
+ #reportView .rrValue{gap:7px}
+ #reportView .rrValue span{font-size:.78rem;padding:6px 7px}
+ #reportView .rrValue strong{font-size:2rem}
+ #basis{font-size:.77rem}
+}
+@media(max-width:370px){
+ #reportView .rrValue strong{font-size:1.69rem}
+ #reportView .rrValue span{font-size:.72rem}
+}
+.rrMix{margin-top:11px;font-size:.87rem;font-weight:600;color:#4c5272;display:flex;gap:6px;align-items:center}
+.rrMix .m{margin-left:10px}
+@media(max-width:550px){.rrMix{margin-top:8px;font-size:.8rem}}
 </style>
 </head>
 <body>
@@ -327,7 +557,7 @@ tr[data-date]:hover{background:#f4f5ff}
  <article>
  <div class="art"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAiIGhlaWdodD0iMTE0IiB2aWV3Qm94PSIwIDAgMTQwIDExNCI+CjxnIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii44MyI+PGNpcmNsZSBjeD0iMTEyIiBjeT0iNzQiIHI9IjIxIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI4NCIgcj0iMjUiLz48Y2lyY2xlIGN4PSIxMjgiIGN5PSI4OSIgcj0iMjIiLz48L2c+CjxwYXRoIGQ9Ik0xOCAyN3EwIDktOCAxMCA4IDEgOCAxMCAyLTkgOS0xMC03LTEtOS0xMFoiIGZpbGw9IiNmZmJkNTgiLz48cGF0aCBkPSJNMTEzIDVxMSA5IDggMTAtOCAxLTggMTAtMS05LTgtMTAgNy0xIDgtMTBaIiBmaWxsPSIjOTI4YWZiIi8+PGNpcmNsZSBjeD0iMzMiIGN5PSIxMyIgcj0iMy4zIiBmaWxsPSIjYTc5ZGZkIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKDEwIDc3IDYwKSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPGcgZmlsbD0iI2ZmZGVhYiIgc3Ryb2tlPSIjODM0ZjM1IiBzdHJva2Utd2lkdGg9IjIuOSI+CjxjaXJjbGUgY3g9IjQ4IiBjeT0iMzUiIHI9IjEzIi8+PGNpcmNsZSBjeD0iMTAzIiBjeT0iMzUiIHI9IjEzIi8+CjxjaXJjbGUgY3g9IjQ4IiBjeT0iMzUiIHI9IjciIGZpbGw9IiNmOWIxNzUiIHN0cm9rZT0ibm9uZSIvPjxjaXJjbGUgY3g9IjEwMyIgY3k9IjM1IiByPSI3IiBmaWxsPSIjZjliMTc1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTM2IDYwQzM2IDM3IDUxIDIyIDc2IDIyUzExNiAzOCAxMTYgNjBDMTE2IDgyIDk2IDg5IDc2IDg5UzM2IDgzIDM2IDYwWiIvPgo8L2c+CjxlbGxpcHNlIGN4PSI3NiIgY3k9IjY1IiByeD0iMTUiIHJ5PSIxMS41IiBmaWxsPSIjZmZmNmUwIi8+CjxnIGZpbGw9IiM1MTM3MmYiPjxlbGxpcHNlIGN4PSI1OSIgY3k9IjU1IiByeD0iMyIgcnk9IjQiLz48ZWxsaXBzZSBjeD0iOTMiIGN5PSI1NSIgcng9IjMiIHJ5PSI0Ii8+PHBhdGggZD0iTTcxLjQgNjBRNzYgNTcgODAuNiA2MFE4MSA2NSA3NiA2NVE3MSA2NSA3MS40IDYwWiIvPjwvZz4KPGcgZmlsbD0iI2ZmYWI5MCI+PGVsbGlwc2UgY3g9IjUxIiBjeT0iNjQiIHJ4PSI2IiByeT0iNC4yIi8+PGVsbGlwc2UgY3g9IjEwMSIgY3k9IjY0IiByeD0iNiIgcnk9IjQuMiIvPjwvZz4KPHBhdGggZD0iTTc2IDY0djJtLTcgMWMxIDQgNiAzIDctMSAxIDQgNiA1IDcgMSIgc3Ryb2tlPSIjNTEzNzJmIiBzdHJva2Utd2lkdGg9IjIuMyIgZmlsbD0ibm9uZSIvPgo8cGF0aCBkPSJNNjQgMzBxNy00IDE2LTMiIHN0cm9rZT0iI2ZmZWZjZSIgc3Ryb2tlLXdpZHRoPSIzLjMiIGZpbGw9Im5vbmUiLz4KPC9nPgo8cGF0aCBkPSJNMSAxMDJxMC0xNyAyMS0xNyA3LTE0IDIwLTljMTEtMTIgMjktMTAgMzcgMnExNC01IDIzIDVjMTQtNCAzMCAwIDMyIDE1cS0yMiA4LTQwIDMtMTUgMTQtMzkgMy0xOCA3LTI5IDEtMTMgMi0yNS0zWiIgZmlsbD0iI2ZmZiIvPgo8ZyBmaWxsPSIjZmZkZWFiIiBzdHJva2U9IiM4MzRmMzUiIHN0cm9rZS13aWR0aD0iMi43IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBkPSJNMzAgNzhjMy0xNCAyNC0xMiAyNCAxIDAgMTEtMjUgMTEtMjQtMVoiLz48cGF0aCBkPSJNODggODdjMy0xNCAyNS0xMSAyNCAxIDAgMTEtMjYgMTAtMjQtMVoiLz4KPHBhdGggZD0ibTM4IDg1IDEtNG01IDUgMS00bTUxIDExIDEtNG01IDUgMS00IiBzdHJva2Utd2lkdGg9IjEuOCIvPjwvZz48L3N2Zz4K" alt=""></div>
  <h1>수유일지</h1>
- <p>가족에게 받은 전용 링크를 열면<br>수유 달력과 주간·월간 추이를 볼 수 있어요.</p>
+ <p>가족에게 받은 전용 링크를 열면<br>수유량과 간격, 달력과 추이를 볼 수 있어요.</p>
  <form id="accessForm" autocomplete="off">
  <label for="link">전용 링크</label>
  <input id="link" type="password" required autocomplete="off" placeholder="링크 전체를 붙여 넣어 주세요" autocapitalize="off" spellcheck="false">
@@ -355,17 +585,63 @@ tr[data-date]:hover{background:#f4f5ff}
 <button id="save"><svg><use href="#download"/></svg>CSV 저장</button></div>
 </div></header>
 <main class="wrap">
-<section class="panel mainpanel" aria-label="수유 기록">
- <div class="modebar">
+ <div class="topNav">
   <div class="switch mainSwitch" role="group" aria-label="보기 방식">
-   <button id="calendar" aria-pressed="true"><svg><use href="#cal"/></svg>달력</button>
+   <button id="reportTab" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 4v16h18M6 14l5-5 4 3 6-7"/></svg>관측 보고서</button>
+   <button id="calendar" aria-pressed="false"><svg><use href="#cal"/></svg>달력</button>
    <button id="week" aria-pressed="false">주간</button>
    <button id="month" aria-pressed="false">월간</button>
   </div>
-  <div class="switch timing" role="group" aria-label="집계 기준">
-   <button id="daily" aria-pressed="true">날짜별</button><button id="rolling" aria-pressed="false">직전 24시간</button>
+  <div class="switch timing" role="group" aria-label="하루 집계 기준">
+   <button id="morning">08시 시작</button><button id="daily">자정 시작</button><button id="rolling">직전 24시간</button>
   </div>
  </div>
+ <p id="basis"></p>
+<section id="reportView" aria-label="수유 관측 보고서">
+ <section class="panel rollCard">
+  <div class="rollCopy">
+   <div class="rrHead"><h2>하루 수유량</h2><select id="cutDay" aria-label="수유량 비교 기준일"></select></div>
+   <div id="rollTotal" aria-live="polite"></div>
+   <button id="inProgress" aria-haspopup="dialog"></button>
+  </div>
+  <div class="rrCurve" id="rollCurve"></div>
+ </section>
+ <div class="rrHead rrPeriod">
+  <h2>수유 패턴</h2>
+  <div class="rrTools">
+   <div class="switch" role="group" aria-label="패턴 분석 기간"><button id="allSpan">전체</button><button id="weekSpan">최근 7일</button><button id="monthSpan">최근 30일</button></div>
+   <div class="rrDates"><select id="fromDay" aria-label="패턴 시작일"></select>–<select id="toDay" aria-label="패턴 종료일"></select></div>
+  </div>
+ </div>
+ <div class="panel rrCounts" id="counts" aria-live="polite"></div>
+ <div class="rrColumns">
+  <section class="panel rrBox rrDistribution">
+   <div class="rrHead"><h3>다음 수유까지</h3><select id="dose" aria-label="앞서 먹은 양으로 간격 비교"></select></div>
+   <button id="quickDose"></button>
+   <label class="omit"><input type="checkbox" id="certainOnly">날짜·시각을 추정한 간격 제외</label>
+   <div id="distBody" aria-live="polite"></div>
+  </section>
+  <section class="panel rrBox rrMap">
+   <div class="rrHead"><h3>날짜별 기록</h3><div class="switch" role="group" aria-label="날짜별 그래프 선택"><button id="raster">시각</button><button id="amountPlot">양</button><button id="gapPlot">간격</button></div></div>
+   <div id="mapBody"></div>
+  </section>
+ </div>
+ <div class="rrLower">
+ <details class="rrMethods"><summary>계산 방법과 기록 범위</summary>
+ <p id="missingDetail"></p>
+ <p>수유 시작부터 다음 시작까지를 분 단위로 계산했어요. 선택한 기간 안에 양쪽 기록이 모두 있어야 하며, 중간에 기록이 없는 날짜가 있으면 연결하지 않아요. 날짜별 간격은 두 번째 수유 날짜에 표시해요. 같은 날 빠진 기록이 있으면 실제 간격과 다를 수 있어요.</p>
+ <p>간격은 실제 먹인 시각 사이의 차이예요. 배고프기 시작한 때를 알 수 없고, 다음에 먹일 시간을 정하는 기준으로 쓸 수 없어요. 2시간은 분포를 나누는 경계예요.</p>
+ <p>표시한 시간은 분 단위로 반올림했어요. 가운데 50%는 짧은 순으로 정렬한 간격의 25~75백분위 범위예요. 순위 사이 값은 선형 보간했어요. 막대의 각 구간은 시작을 포함하고 끝은 제외해요.</p>
+ <p>모유와 분유를 같이 먹었다면 한 번으로 세고, 양을 아는 부분만 더했어요. +는 미상 모유량이 더 있다는 뜻이에요. 1회량 통계와 특정 수유량을 고른 분석에는 한 번에 먹은 양이 모두 적힌 경우만 썼어요.</p>
+ <p>08시와 자정 기준은 시작 시각을 포함하고 끝 시각은 제외해요. ‘직전 24시간’에서는 마지막 기록 시각에 맞춰 시작 시각을 제외하고 끝 시각을 포함해요. 두 구간 중 일부 시간만 기록됐거나 양이 빠져 있으면 증감은 계산하지 않아요.</p>
+ <p>참고 자료 · Nemours KidsHealth, Breastfeeding FAQs: How Much and How Often · NIST, Percentiles (R7)</p>
+ </details>
+ <button id="printReport">보고서 인쇄</button>
+ </div>
+</section>
+
+<div id="journalView" hidden>
+<section class="panel mainpanel" aria-label="수유 기록">
  <div class="overview">
   <div class="plot">
    <div class="plotTop">
@@ -406,6 +682,7 @@ tr[data-date]:hover{background:#f4f5ff}
   <p>모유와 분유를 한 번에 먹은 경우는 1회로 셌어요. 날짜를 누르면 시간별 기록이 열려요.</p>
  </div>
 </section>
+</div>
 </main>
 <dialog id="sheet" aria-labelledby="sheetTitle">
 <div class="sheetHead"><div><h2 id="sheetTitle">시간별 기록</h2><p id="sub"></p></div>
@@ -546,25 +823,266 @@ async function readJournal(fragment){
 }
 
 'use strict';
+const minutesOf=r=>Number(r.time.slice(0,2))*60+Number(r.time.slice(3));
+const instant=r=>Date.parse(r.date)/60000+minutesOf(r);
+const volume=r=>r.milk+r.formula;
+const uncertain=r=>r.approx||r.note.includes('시각 추정');
+const gapText=v=>{
+ if(v==null)return '—';
+ const n=Math.round(v);
+ return (n>=60?Math.floor(n/60)+'시간':'')+(n%60?(n>=60?' ':'')+(n%60)+'분':'');
+};
+const gapClock=v=>v==null?'—':asTime(Math.round(v));
+const rate=(a,b)=>b?fmt(a*100/b)+'%':'—';
+const diffText=x=>(x>0?'+':x<0?'−':'')+fmt(Math.abs(x));
+function spread(values){
+ const v=values.slice().sort((a,b)=>a-b),n=v.length;
+ const at=p=>{
+  if(!n)return null;
+  const i=p*(n-1),lo=Math.floor(i);
+  return v[lo]+(v[Math.ceil(i)]-v[lo])*(i-lo);
+ };
+ return {n,min:at(0),q1:at(.25),median:at(.5),q3:at(.75),max:at(1),mean:n?sum(v,x=>x)/n:null};
+}
+function observe(data){
+ const pairs=[],previous=new Map();
+ for(let i=1;i<data.all.length;i++){
+  const a=data.all[i-1],b=data.all[i];
+  if(shift(a.date,1)<b.date||shift(logDate(a),1)<logDate(b))continue;
+  const item={a,b,minutes:instant(b)-instant(a),uncertain:uncertain(a)||uncertain(b),
+   daytime:minutesOf(a)>=360&&minutesOf(a)<1080,dose:a.extra?null:volume(a)};
+  pairs.push(item);
+  previous.set(b,item);
+ }
+ function between(from,to,exact=false){
+  const days=data.range(from,to),events=days.flatMap(d=>d.rows);
+  const within=pairs.filter(p=>logDate(p.a)>=from&&logDate(p.b)<=to);
+  const observed=exact?within.filter(p=>!p.uncertain):within;
+  const doses=new Map();
+  for(const p of observed)if(p.dose!==null)doses.set(p.dose,(doses.get(p.dose)||0)+1);
+  const common=[...doses].sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0]?.[0];
+  return {days,events,observed,doses,common,uncertain:within.filter(p=>p.uncertain).length,
+   gaps:spread(observed.map(p=>p.minutes)),amounts:spread(events.filter(r=>!r.extra).map(volume)),...stats(days)};
+ }
+ function windowAt(date){
+  const recent=data.daily(date,true),prior=data.daily(shift(date,-1),true);
+  const complete=d=>!!d.rows.length&&!d.part&&!d.unknown;
+  const valid=complete(recent)&&complete(prior);
+  return {recent,prior,valid,delta:valid?recent.total-prior.total:null};
+ }
+ return {pairs,previous,between,windowAt};
+}
+const gapBins=['2시간 미만','2 ~ 2.5시간','2.5 ~ 3시간','3 ~ 3.5시간','3.5시간 이상'];
+function summarizeGaps(pairs){
+ const bins=gapBins.map(()=>[]);
+ for(const p of pairs)bins[p.minutes<120?0:p.minutes<150?1:p.minutes<180?2:p.minutes<210?3:4].push(p);
+ const gaps=arr=>spread(arr.map(p=>p.minutes));
+ return {bins,all:gaps(pairs),day:gaps(pairs.filter(p=>p.daytime)),night:gaps(pairs.filter(p=>!p.daytime))};
+}
+
+'use strict';
+// The handwritten wall clock stays unchanged. Only the group label changes.
+const logDate=r=>r.logDay||r.date;
+function dayView(raw,choice){
+ const morning=choice==='morning',rolling=choice==='rolling',cutoff=raw.cutoff;
+ const start=morning?480:rolling?minutesOf({time:cutoff}):0;
+ const offset=rolling?start-1440:start;
+ const label=morning?'08시 기준':rolling?cutoff+' 종료':'자정 기준';
+ const all=raw.all.map(r=>({...r,logDay:rolling?(r.time>cutoff?shift(r.date,1):r.date):morning&&r.time<'08:00'?shift(r.date,-1):r.date}));
+ const grouped=new Map(),cache=new Map(),dates=new Set(raw.days);
+ for(const r of all){
+  if(!grouped.has(r.logDay))grouped.set(r.logDay,[]);
+  grouped.get(r.logDay).push(r);
+ }
+ const days=[...grouped.keys()],first=days[0],last=days.at(-1);
+ const origin=date=>Date.parse(date)/60000+offset;
+ const period=date=>rolling?shortDay(shift(date,-1))+' '+cutoff+' 이후 ~ '+shortDay(date)+' '+cutoff:
+  shortDay(date)+' '+asTime(start)+' ~ '+shortDay(shift(date,1))+' '+asTime(start)+' 직전';
+ function daily(date){
+  if(cache.has(date))return cache.get(date);
+  const rows=grouped.get(date)||[];
+  const milk=sum(rows,r=>r.milk),formula=sum(rows,r=>r.formula),unknown=sum(rows,r=>r.extra);
+  const approx=rows.some(r=>r.approx),status=[];
+  if(rows.length){
+   if(date===first&&instant(all[0])>origin(date)+(rolling?1:0))status.push(shortDay(rows[0].date)+' '+rows[0].time+'부터');
+   if(date===last&&!rolling&&instant(all.at(-1))<origin(date)+1439)status.push(shortDay(rows.at(-1).date)+' '+rows.at(-1).time+'까지');
+   const other=rolling?shift(date,-1):morning?shift(date,1):date;
+   if(!status.length&&(!dates.has(date)||!dates.has(other)))status.push('일부 시간만 기록');
+  }
+  const part=!!status.length;
+  if(approx)status.push('날짜 추정');
+  if(unknown)status.push('모유량 일부 미상');
+  if(!rows.length)status.push('기록 없음');
+  const result={date,rows,milk,formula,total:milk+formula,unknown,approx,part,status};
+  cache.set(date,result);return result;
+ }
+ const range=(from,to)=>days.filter(d=>d>=from&&d<=to).map(daily);
+ return {choice,all,days,first,last,cutoff,start,label,period,origin,range,daily,missingNotes:raw.missingNotes};
+}
+
+'use strict';
+function initReport(data,obs,openDay){
+ const {first,last,days,cutoff}=data;
+ const short=d=>(first.slice(0,4)!==last.slice(0,4)?d.slice(2,4)+'.':'')+shortDay(d);
+ const options=list=>list.map(d=>'<option value="'+d+'">'+short(d)+'</option>').join('');
+ const pick=(id,html,value)=>{$(id).innerHTML=html;$(id).value=value;};
+ const rolling=data.choice==='rolling';
+ const focus=days.slice().reverse().find(d=>!data.daily(d).part)||last;
+ pick('cutDay',options(days.slice().reverse()),focus);
+ const tail=data.daily(last);
+ $('inProgress').hidden=focus===last;
+ $('inProgress').textContent=short(last)+' 일부 기록 · '+cutoff+'까지 '+amount(tail)+' mL · '+tail.rows.length+'회 ›';
+ $('inProgress').onclick=()=>{$('cutDay').value=last;roll();openDay(last);};
+ pick('fromDay',options(days),first);
+ pick('toDay',options(days),last);
+ let lo=first,hi=last,preset='allSpan',kind='raster',filter='',sample,detail,current;
+ const dateKey=r=>short(r.date)+' '+r.time;
+ const qty=r=>volume(r)?fmt(volume(r))+(r.extra?'+':'')+' mL':'미상';
+ const tones='<span><i class="dot f"></i> 분유</span><span><i class="dot m"></i> 모유</span>';
+ function drawCurve(now,prev){
+  const max=4*Math.ceil(Math.max(1,now.total,prev.total)/4/50)*50;
+  const axis=[0,1,2,3,4].map(i=>'<div style="bottom:'+i*25+'%"><span>'+fmt(i*max/4)+'</span></div>').join('');
+  function curve(d,color,prior){
+   if(!d.rows.length)return '';
+   let total=0,path='',dots='';
+   const origin=data.origin(d.date);
+   const startX=(logDate(d.rows[0])===first&&d.part)?(instant(d.rows[0])-origin)/1440*500:0;
+   const endX=(!rolling&&d.date===last&&d.part)?(instant(d.rows.at(-1))-origin)/1440*500:500;
+   path='M'+startX+' 150';
+   for(const r of d.rows){
+    const x=(instant(r)-origin)/1440*500;
+    total+=volume(r);const y=150-total*150/max;
+    path+='H'+x+'V'+y;
+    if(!prior)dots+='<circle cx="'+x+'" cy="'+y+'" r="3.6" stroke="white" stroke-width="1.4" fill="'+color+'"><title>'+dateKey(r)+' · '+qty(r)+'</title></circle>';
+   }
+   path+='H'+endX;
+   return (prior?'':'<path d="'+path+'V150H'+startX+'Z" fill="url(#volumeFade)"/>')+
+    '<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="'+(prior?2:2.6)+'" stroke-linejoin="round" '+(prior?'stroke-dasharray="5 4"':'')+' vector-effect="non-scaling-stroke"/>'+dots;
+  }
+  const labels=[0,6,12,18,24].map(t=>'<span>'+asTime((data.start+t*60)%1440)+'</span>').join('');
+  $('rollCurve').innerHTML='<div class="curveKey"><strong>누적량 · mL</strong><span>'+short(now.date)+'</span>'+
+   (prev.rows.length?'<span class="past">'+short(prev.date)+'</span>':'')+'</div>'+
+   '<div class="curvePane">'+axis+'<svg viewBox="0 0 500 150" preserveAspectRatio="none" role="img" aria-label="같은 시각까지의 누적 수유량 비교"><defs><linearGradient id="volumeFade" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#7769ea" stop-opacity=".24"/><stop offset="1" stop-color="#7769ea" stop-opacity=".03"/></linearGradient></defs>'+
+   curve(prev,'#8e98b1',true)+curve(now,'#574ad0',false)+'</svg><p>'+labels+'</p></div>';
+ }
+ function roll(){
+  const {recent:d,prior:p,valid,delta}=obs.windowAt($('cutDay').value);
+  const avg=x=>x.rows.length&&!x.unknown?x.total/x.rows.length:null;
+  const label=(name,value,unit,change)=>'<div><span>'+name+'</span><b>'+value+'<small>'+unit+'</small></b>'+(valid?'<em>직전 대비 '+change+'</em>':'')+'</div>';
+  const flags=d.status;
+  const priorNotes=p.status.filter(k=>k!=='기록 없음');
+  $('rollTotal').innerHTML='<p class="rrSmall">'+data.period(d.date)+'</p>'+
+   '<div class="rrValue"><strong>'+amount(d)+'<small> mL</small></strong>'+(valid?'<span>'+diffText(delta)+' mL'+(p.total?' ('+diffText(delta*100/p.total)+'%)':'')+'</span>':'')+'</div>'+
+   '<p class="rrSmall">'+(p.rows.length?'직전 24시간 '+amount(p)+' mL':'직전 24시간 기록 없음')+
+   (priorNotes.length?' ('+priorNotes.join(' · ')+')':'')+'</p>'+
+   '<div class="rrMix"><i class="dot f"></i>분유 '+fmt(d.formula)+' mL <i class="dot m"></i>모유 '+fmt(d.milk)+(d.unknown?'+':'')+' mL</div>'+
+   (flags.length?'<p class="rrSmall">'+flags.join(' · ')+'</p>':'')+
+   '<div class="rrPairs">'+label('수유 횟수',d.rows.length,' 회',diffText(d.rows.length-p.rows.length)+'회')+
+   label('한 번에 평균',avg(d)==null?'—':fmt(avg(d)),' mL',valid?diffText(avg(d)-avg(p))+' mL':'')+'</div>'+
+   '<button id="seeWindow" aria-haspopup="dialog">시간별 기록 보기 ›</button>';
+  $('seeWindow').onclick=()=>openDay(d.date);
+  drawCurve(d,p);
+ }
+ function dist(){
+  detail=sample.observed.filter(p=>!filter||p.dose===Number(filter));
+  current=summarizeGaps(detail);
+  const {all:s,bins,day,night}=current;
+  if(!s.n){$('distBody').innerHTML='<p class="noData">이 조건에서 이어지는 수유 기록이 없어요.</p>';return;}
+  const summary=(filter?filter+' mL 먹은 뒤 ':'')+'2시간 미만 간격은 <b>'+s.n+'건 중 '+bins[0].length+'건</b>이에요.';
+  const rows=bins.map((b,i)=>'<button class="binRow" data-bin="'+i+'" '+(b.length?'aria-haspopup="dialog"':'disabled')+'><span>'+gapBins[i]+'</span><span class="rrTrack"><i style="width:'+b.length/s.n*100+'%"></i></span><b>'+b.length+'회</b><span>'+rate(b.length,s.n)+'</span></button>').join('');
+  const tempo=(title,sub,g)=>'<div><span>'+title+' <small>'+sub+'</small></span><b>'+gapText(g.median)+'</b><small>간격 '+g.n+'개</small></div>';
+  $('distBody').innerHTML='<div class="gapFocus"><div><span>간격 중앙값</span><b>'+gapText(s.median)+'</b></div><div><span>가운데 50% 범위</span><b>'+gapText(s.q1)+' ~ '+gapText(s.q3)+'</b></div></div>'+
+   '<p class="rrSentence">'+summary+'</p><div class="rrBars">'+rows+'</div>'+
+   '<div class="rrSmall">구간을 누르면 해당 기록을 볼 수 있어요.</div>'+
+   '<div class="rrCalcs">평균 '+gapText(s.mean)+' · 최단 '+gapText(s.min)+' · 최장 '+gapText(s.max)+'</div>'+
+   '<div class="rrPairs">'+tempo('낮','06–18시',day)+tempo('밤','18–06시',night)+'</div>'+
+   '<p class="rrSmall">앞 수유의 시작 시각으로 나눈 간격 중앙값이에요. 배고파진 시각은 기록되지 않았어요.</p>';
+ }
+ function showBin(i){
+  const list=current.bins[i].slice().reverse();
+  $('sheetTitle').textContent=gapBins[i]+' · '+list.length+'회';
+  $('sub').textContent=(filter?filter+' mL 먹은 뒤':'전체 수유량')+' · 앞 수유 → 다음 수유';
+  $('sheetBody').innerHTML='<p class="tips">각 줄의 양은 앞 수유량이에요. +는 모유량 일부 미상, *는 추정한 날짜나 시각이에요.</p>'+
+   list.map(p=>'<div class="gapLine"><span>'+dateKey(p.a)+' → '+(p.a.date===p.b.date?p.b.time:dateKey(p.b))+(p.uncertain?' *':'')+'<small>'+qty(p.a)+'</small></span><b>'+gapText(p.minutes)+'</b></div>').join('');
+  $('sheet').showModal();$('sheet').scrollTop=0;
+ }
+ function drawMap(){
+  for(const id of ['raster','amountPlot','gapPlot'])setPressed($(id),id===kind);
+  const isTime=kind==='raster',isVol=kind==='amountPlot';
+  const byDay=new Map(sample.days.map(d=>[d.date,[]]));
+  for(const p of sample.observed)byDay.get(logDate(p.b)).push(p.minutes);
+  const max=isTime?24:isVol?Math.max(1,...sample.days.map(d=>Math.ceil(d.total/400)))*400:Math.max(1,Math.ceil(sample.gaps.max/240))*240;
+  const ticks=[0,1,2,3,4].map(i=>'<span>'+(isTime?(rolling?(i?i*6+'h':'0'):fmt((data.start/60+i*6)%24)):fmt(max*i/4/(isVol?1:60)))+'</span>').join('');
+  const row=(d)=>{
+   const g=spread(byDay.get(d.date));
+   const dots=d.rows.map(r=>'<i class="rrDot '+(r.formula?(r.milk||r.extra?'mixed':'f'):'m')+(r.extra?' open':'')+'" style="left:'+(instant(r)-data.origin(d.date))/14.4+'%" title="'+r.time+' · '+qty(r)+'"></i>').join('');
+   const stacked='<span class="rrStack" style="width:'+100*d.total/max+'%"><i class="f" style="flex:'+d.formula+'"></i><i class="m" style="flex:'+d.milk+'"></i></span>';
+   const line=!g.n?'':'<i class="spreadBar" style="left:'+100*g.q1/max+'%;width:'+100*(g.q3-g.q1)/max+'%"></i><i class="rrDot mid" style="left:'+100*g.median/max+'%"></i>';
+   const val=isTime?d.rows.length+'회':isVol?amount(d):gapClock(g.median);
+   return '<button class="mapLine" data-open-day="'+d.date+'" aria-haspopup="dialog" aria-label="'+desc(d)+', 간격 중앙값 '+gapText(g.median)+'"><span>'+short(d.date)+(d.approx?'*':'')+(d.part?' ·':'')+'</span><span class="rrPlot">'+(isTime?dots:isVol?stacked:line)+'</span><b>'+val+'</b></button>';
+  };
+  $('mapBody').innerHTML='<div class="rrKey">'+(isTime||isVol?tones+(isTime?'<span><i class="dot mixed"></i> 혼합</span>':''):'<span><i class="dot mid"></i> 중앙값</span><span><i class="dot spread"></i> 가운데 50%</span>')+'</div>'+
+   '<div class="mapLine mapAxis"><span>날짜</span><span>'+ticks+'</span><span>'+(isTime?'횟수':isVol?'mL':'시간:분')+'</span></div>'+
+   '<div class="rrScroll">'+sample.days.map(row).join('')+'</div>'+
+   '<p class="rrSmall">'+(isTime?(rolling?cutoff+'부터 경과 시간이에요. ':'')+'점 하나가 수유 한 번이에요. 테두리만 있는 점은 모유량 일부 미상이에요.':isVol?'+는 양을 모르는 모유가 더 있다는 뜻이에요.':'간격은 뒤 수유 날짜에 표시해요. 앞서 먹은 양 필터는 ‘다음 수유까지’에만 적용돼요.')+'</p>'+
+   '<p class="rrSmall">'+(sample.days.some(d=>d.approx)?'* 날짜 추정　':'')+(sample.partial?'· 일부 시간만 기록　':'')+'날짜를 누르면 상세 기록이 열려요.</p>';
+ }
+ function analyze(){
+  sample=obs.between(lo,hi,$('certainOnly').checked);
+  for(const k of ['allSpan','weekSpan','monthSpan'])setPressed($(k),preset===k);
+  $('fromDay').value=lo;$('toDay').value=hi;
+  const metric=(k,v,info)=>'<div><span>'+k+'</span><b>'+v+'</b><small>'+info+'</small></div>';
+  $('counts').innerHTML=metric('수유 기록',sample.count+'회',sample.days.length+'일 · '+sample.gaps.n+'개 간격')+
+   metric('일평균 수유량',sample.n?fmt(sample.avg)+' mL':'—','하루치 양이 있는 '+sample.n+'일')+
+   metric('1회량 중앙값',sample.amounts.n?fmt(sample.amounts.median)+' mL':'—','양을 아는 '+sample.amounts.n+'회')+
+   metric('간격 중앙값',gapText(sample.gaps.median),'2시간 미만 '+rate(sample.observed.filter(p=>p.minutes<120).length,sample.gaps.n));
+  const missing=sample.days.filter(d=>d.part||d.unknown).map(d=>short(d.date));
+  $('missingDetail').textContent=short(lo)+' ~ '+short(hi)+' · 모유량 미상 '+sample.unknown+'회, 날짜나 시각을 추정한 간격 '+sample.uncertain+'개. '+(missing.length?'일평균에서 제외한 날은 '+missing.join(', ')+'예요.':'');
+  const choices=[...sample.doses.keys()].sort((a,b)=>a-b);
+  if(filter&&!sample.doses.has(+filter))filter='';
+  pick('dose','<option value="">먹은 양 전체</option>'+choices.map(n=>'<option value="'+n+'">'+n+' mL 후 ('+sample.doses.get(n)+')</option>').join(''),filter);
+  $('certainOnly').disabled=!sample.uncertain&&!$('certainOnly').checked;
+  $('quickDose').hidden=!sample.common;
+  if(sample.common)$('quickDose').textContent=filter?'전체 간격 보기':sample.common+' mL 먹은 뒤 보기';
+  dist();drawMap();
+ }
+ $('cutDay').onchange=roll;
+ $('certainOnly').onchange=analyze;
+ $('quickDose').onclick=()=>{filter=filter?'':String(sample.common);analyze();};
+ $('dose').onchange=()=>{filter=$('dose').value;analyze();};
+ $('fromDay').onchange=()=>{preset='';lo=$('fromDay').value;if(lo>hi)hi=lo;analyze();};
+ $('toDay').onchange=()=>{preset='';hi=$('toDay').value;if(hi<lo)lo=hi;analyze();};
+ for(const [id,n] of [['allSpan',null],['weekSpan',7],['monthSpan',30]])$(id).onclick=()=>{
+  preset=id;lo=n?days.find(d=>d>=shift(last,1-n)):first;hi=last;analyze();
+ };
+ for(const id of ['raster','amountPlot','gapPlot'])$(id).onclick=()=>{kind=id;drawMap();};
+ $('mapBody').onclick=e=>{const t=e.target.closest('[data-open-day]');if(t)openDay(t.dataset.openDay);};
+ $('distBody').onclick=e=>{const t=e.target.closest('[data-bin]');if(t)showBin(+t.dataset.bin);};
+ $('printReport').onclick=()=>window.print();
+ roll();analyze();
+}
+
+'use strict';
 const $=id=>document.getElementById(id);
 const template=$('viewer');
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const amount=d=>d.total?fmt(d.total)+(d.unknown?'+':''):d.unknown?'미상':'0';
 const desc=d=>longDay(d.date)+' '+amount(d)+' mL, 분유 '+d.formula+' mL, 모유 '+d.milk+' mL '+d.status.join(' ');
 const setPressed=(el,on)=>el.setAttribute('aria-pressed',String(on));
-function mount(data){
+function mount(raw,choice='morning',ui={}){
+ const data=dayView(raw,choice),rolling=choice==='rolling';
  const {days,first,last,cutoff,daily,range}=data;
+ const obs=observe(data);
+ const dayGaps=d=>spread(d.rows.map(r=>obs.previous.get(r)?.minutes).filter(Number.isFinite));
  document.body.replaceChildren(template.content.cloneNode(true));
  const dateStr=d=>d.slice(0,4)+'. '+shortDay(d);
  $('rangeText').textContent=dateStr(first)+' – '+(last.slice(0,4)===first.slice(0,4)?shortDay(last):dateStr(last));
  $('quality').textContent=data.missingNotes?'이 브라우저에서는 추가 판독 메모를 열지 못했어요.':'';
- let selected=last,anchor=last,mode='calendar',rolling=false,descending=true;
+ let selected=days.includes(ui.selected)?ui.selected:last,anchor=selected,mode=ui.mode||'calendar',descending=ui.descending??true;
+ $('basis').textContent=choice==='morning'?'하루는 오전 8시부터 다음 날 오전 8시 직전까지예요. 새벽 수유는 전날에 포함돼요.':rolling?'마지막 기록 시각인 '+cutoff+'까지 24시간씩 비교해요. 종료일에 표시해요.':'하루는 0시부터 다음 날 0시 직전까지예요.';
  let shown=[],from,to;
  const compact=matchMedia('(max-width:550px)');
- function period(d){
-  if(rolling)return shortDay(shift(d.date,-1))+' '+cutoff+' 이후 ~ '+shortDay(d.date)+' '+cutoff;
-  return shortDay(d.date)+' '+(d.date===first?d.rows[0].time:'00:00')+' ~ '+(d.date===last?d.rows.at(-1).time:'23:59');
- }
+ const period=d=>data.period(d.date);
  function renderCalendar(){
   let cells=Array(new Date(from).getUTCDay()).fill('<div></div>');
   for(let date=from;date<=to;date=shift(date,1)){
@@ -605,7 +1123,7 @@ function mount(data){
  }
  function renderSummary(){
   const d=daily(selected,rolling);
-  const info=rolling?cutoff+' 기준 24시간':d.part?d.status[0]:'하루 기록';
+  const info=rolling?cutoff+' 기준 24시간':d.part?d.status[0]:data.label;
   $('summary').innerHTML='<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAiIGhlaWdodD0iMTE0IiB2aWV3Qm94PSIwIDAgMTQwIDExNCI+CjxnIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii44MyI+PGNpcmNsZSBjeD0iMTEyIiBjeT0iNzQiIHI9IjIxIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI4NCIgcj0iMjUiLz48Y2lyY2xlIGN4PSIxMjgiIGN5PSI4OSIgcj0iMjIiLz48L2c+CjxwYXRoIGQ9Ik0xOCAyN3EwIDktOCAxMCA4IDEgOCAxMCAyLTkgOS0xMC03LTEtOS0xMFoiIGZpbGw9IiNmZmJkNTgiLz48cGF0aCBkPSJNMTEzIDVxMSA5IDggMTAtOCAxLTggMTAtMS05LTgtMTAgNy0xIDgtMTBaIiBmaWxsPSIjOTI4YWZiIi8+PGNpcmNsZSBjeD0iMzMiIGN5PSIxMyIgcj0iMy4zIiBmaWxsPSIjYTc5ZGZkIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKDEwIDc3IDYwKSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPGcgZmlsbD0iI2ZmZGVhYiIgc3Ryb2tlPSIjODM0ZjM1IiBzdHJva2Utd2lkdGg9IjIuOSI+CjxjaXJjbGUgY3g9IjQ4IiBjeT0iMzUiIHI9IjEzIi8+PGNpcmNsZSBjeD0iMTAzIiBjeT0iMzUiIHI9IjEzIi8+CjxjaXJjbGUgY3g9IjQ4IiBjeT0iMzUiIHI9IjciIGZpbGw9IiNmOWIxNzUiIHN0cm9rZT0ibm9uZSIvPjxjaXJjbGUgY3g9IjEwMyIgY3k9IjM1IiByPSI3IiBmaWxsPSIjZjliMTc1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTM2IDYwQzM2IDM3IDUxIDIyIDc2IDIyUzExNiAzOCAxMTYgNjBDMTE2IDgyIDk2IDg5IDc2IDg5UzM2IDgzIDM2IDYwWiIvPgo8L2c+CjxlbGxpcHNlIGN4PSI3NiIgY3k9IjY1IiByeD0iMTUiIHJ5PSIxMS41IiBmaWxsPSIjZmZmNmUwIi8+CjxnIGZpbGw9IiM1MTM3MmYiPjxlbGxpcHNlIGN4PSI1OSIgY3k9IjU1IiByeD0iMyIgcnk9IjQiLz48ZWxsaXBzZSBjeD0iOTMiIGN5PSI1NSIgcng9IjMiIHJ5PSI0Ii8+PHBhdGggZD0iTTcxLjQgNjBRNzYgNTcgODAuNiA2MFE4MSA2NSA3NiA2NVE3MSA2NSA3MS40IDYwWiIvPjwvZz4KPGcgZmlsbD0iI2ZmYWI5MCI+PGVsbGlwc2UgY3g9IjUxIiBjeT0iNjQiIHJ4PSI2IiByeT0iNC4yIi8+PGVsbGlwc2UgY3g9IjEwMSIgY3k9IjY0IiByeD0iNiIgcnk9IjQuMiIvPjwvZz4KPHBhdGggZD0iTTc2IDY0djJtLTcgMWMxIDQgNiAzIDctMSAxIDQgNiA1IDcgMSIgc3Ryb2tlPSIjNTEzNzJmIiBzdHJva2Utd2lkdGg9IjIuMyIgZmlsbD0ibm9uZSIvPgo8cGF0aCBkPSJNNjQgMzBxNy00IDE2LTMiIHN0cm9rZT0iI2ZmZWZjZSIgc3Ryb2tlLXdpZHRoPSIzLjMiIGZpbGw9Im5vbmUiLz4KPC9nPgo8cGF0aCBkPSJNMSAxMDJxMC0xNyAyMS0xNyA3LTE0IDIwLTljMTEtMTIgMjktMTAgMzcgMnExNC01IDIzIDVjMTQtNCAzMCAwIDMyIDE1cS0yMiA4LTQwIDMtMTUgMTQtMzkgMy0xOCA3LTI5IDEtMTMgMi0yNS0zWiIgZmlsbD0iI2ZmZiIvPgo8ZyBmaWxsPSIjZmZkZWFiIiBzdHJva2U9IiM4MzRmMzUiIHN0cm9rZS13aWR0aD0iMi43IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBkPSJNMzAgNzhjMy0xNCAyNC0xMiAyNCAxIDAgMTEtMjUgMTEtMjQtMVoiLz48cGF0aCBkPSJNODggODdjMy0xNCAyNS0xMSAyNCAxIDAgMTEtMjYgMTAtMjQtMVoiLz4KPHBhdGggZD0ibTM4IDg1IDEtNG01IDUgMS00bTUxIDExIDEtNG01IDUgMS00IiBzdHJva2Utd2lkdGg9IjEuOCIvPjwvZz48L3N2Zz4K" alt=""><h2 class="sdate">'+longDay(selected)+'</h2>'+
    '<p class="ssub">'+info+(d.approx?' · 날짜 추정':'')+'</p>'+
    '<p class="big">'+amount(d)+'<small>mL</small></p>'+
@@ -621,7 +1139,7 @@ function mount(data){
  }
  function renderTable(){
   $('tableTitle').textContent=rolling?'직전 24시간 수유량':'날짜별 수유량';
-  $('caption').textContent=rolling?'매일 '+cutoff+'까지 24시간의 수유 기록, 밀리리터 단위':'자정 기준 일별 수유 기록, 밀리리터 단위';
+  $('caption').textContent=rolling?'매일 '+cutoff+'까지 24시간의 수유 기록, 밀리리터 단위':data.label+' 일별 수유 기록, 밀리리터 단위';
   $('order').classList.toggle('old',!descending);
   $('order').querySelector('span').textContent=descending?'최신순':'오래된순';
   $('order').setAttribute('aria-label',descending?'최신순, 오래된순으로 바꾸기':'오래된순, 최신순으로 바꾸기');
@@ -635,10 +1153,10 @@ function mount(data){
   }).join('');
   $('estimate').textContent=shown.some(d=>d.approx)?'날짜 추정은 요일과 일지 순서로 날짜를 맞춘 기록이에요.':'';
  }
- function showEvents(){
-  const d=daily(selected,rolling);
+ function showEvents(day=selected){
+  const d=daily(day);
   $('sheetTitle').textContent=longDay(d.date)+' · '+amount(d)+' mL';
-  $('sub').textContent=period(d)+' · '+d.rows.length+'회';
+  $('sub').textContent=period(d)+' · '+d.rows.length+'회 · 간격 중앙값 '+gapText(dayGaps(d).median);
   const tips=[];
   if(d.approx)tips.push('요일과 일지 순서로 날짜를 추정했어요.');
   if(d.unknown)tips.push('양이 적혀 있지 않은 모유 '+d.unknown+'회는 합계에서 뺐어요.');
@@ -648,7 +1166,9 @@ function mount(data){
     const f=r.formula?'<p><i class="dot f"></i>분유 '+r.formula+'</p>':'';
     const m=r.milk?'<p><i class="dot m"></i>모유 '+r.milk+'</p>':'';
     const extra=r.extra?'<p><i class="dot m"></i>모유량 미상</p>':'';
-    return '<div class="event"><time>'+r.time+(rolling?'<small>'+shortDay(r.date)+'</small>':'')+'</time><div>'+f+m+extra+(r.note?'<small>'+escapeHTML(r.note)+'</small>':'')+'</div>'+
+    const prev=obs.previous.get(r);
+    const elapsed=prev?'<small class="elapsed">직전 수유 후 '+gapText(prev.minutes)+(prev.uncertain?' (추정)':'')+'</small>':'';
+    return '<div class="event"><time>'+r.time+(choice!=='daily'?'<small>'+shortDay(r.date)+'</small>':'')+'</time><div>'+f+m+extra+elapsed+(r.note?'<small>'+escapeHTML(r.note)+'</small>':'')+'</div>'+
      '<strong>'+(r.milk+r.formula?(r.milk+r.formula)+(r.extra?'+':'')+' mL':'미상')+'</strong></div>';
    }).join('');
   $('sheet').showModal();$('sheet').scrollTop=0;
@@ -657,13 +1177,15 @@ function mount(data){
   [from,to]=bounds(mode,anchor);
   shown=range(from,to,rolling);
   if(!shown.some(d=>d.date===selected))selected=shown.at(-1).date;
+  setPressed($('reportTab'),false);
+  $('journalView').hidden=false;$('reportView').hidden=true;
   const cal=mode==='calendar';
   for(const name of ['calendar','week','month'])setPressed($(name),name===mode);
-  setPressed($('daily'),!rolling);setPressed($('rolling'),rolling);
+  for(const k of ['morning','daily','rolling'])setPressed($(k),choice===k);
   $('calendarArea').hidden=!cal;$('trendArea').hidden=cal;
   $('prev').disabled=from<=first;$('next').disabled=to>=last;
   $('periodTitle').textContent=mode==='week'?shortDay(from)+' – '+shortDay(to):monthLabel(anchor);
-  $('cutoff').textContent=rolling?'매일 '+cutoff+' 기준 · mL':'자정 기준 · mL';
+  $('cutoff').textContent=data.label+' · mL';
   document.title='수유일지 · '+$('periodTitle').textContent;
   $('explain').innerHTML=(cal?'날짜를 누르면 시간별 기록이 열려요.':'막대를 누르면 그날의 수유량을 볼 수 있어요.')+
    (shown.some(d=>d.unknown)?' <span><strong>+</strong> 모유량 일부 미상</span>':'')+
@@ -687,29 +1209,37 @@ function mount(data){
  for(const k of ['dates','bars','days'])$(k).addEventListener('click',selectEvent);
  $('summary').addEventListener('click',e=>{if(e.target.closest('#more'))showEvents()});
  $('order').onclick=()=>{descending=!descending;renderTable()};
- for(const name of ['calendar','week','month'])$(name).onclick=()=>{if(name!==mode){mode=name;anchor=selected;redraw();}};
+ for(const name of ['calendar','week','month'])$(name).onclick=()=>{if(name!==mode||$('journalView').hidden){mode=name;anchor=selected;redraw();}};
  $('recent').onclick=()=>{anchor=selected=last;redraw()};
  $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
- $('daily').onclick=()=>{rolling=false;redraw()};
- $('rolling').onclick=()=>{rolling=true;redraw()};
+ for(const k of ['morning','daily','rolling'])$(k).onclick=()=>{
+  if(k===choice)return;
+  compact.onchange=null;
+  mount(raw,k,{selected:selected===last?null:selected,mode,descending,report:$('journalView').hidden});
+ };
  $('closeBtn').onclick=()=>$('sheet').close();
  $('sheet').addEventListener('click',e=>{if(e.target===$('sheet')){
   const r=$('sheet').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('sheet').close();
  }});
- compact.addEventListener('change',()=>{if(mode!=='calendar')renderGraph()});
+ compact.onchange=()=>{if(mode!=='calendar')renderGraph()};
  function makeCSV(){
-  const out=[['기준일','집계 구간','기록 합계(mL)','분유(mL)','모유(mL)','수유 횟수','모유량 미상 횟수','참고']];
+  const out=[['기준일','집계 구간','기록 합계(mL)','분유(mL)','모유(mL)','수유 횟수','모유량 미상 횟수','참고','간격 중앙값(분, 직전 수유부터)','간격 수']];
   for(const d of (descending?days.slice().reverse():days).map(day=>daily(day,rolling))){
-   out.push([d.date,period(d),d.total,d.formula,d.milk,d.rows.length,d.unknown,d.status.join(' / ')]);
+   out.push([d.date,period(d),d.total,d.formula,d.milk,d.rows.length,d.unknown,d.status.join(' / '),dayGaps(d).median??'',dayGaps(d).n]);
   }
   return '\uFEFF'+out.map(line=>line.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
  }
  $('save').onclick=()=>{
   const url=URL.createObjectURL(new Blob([makeCSV()],{type:'text/csv;charset=utf-8;'}));
-  const link=document.createElement('a');link.href=url;link.download='수유량_'+first+'_'+last+'_'+(rolling?'직전24시간':'날짜별')+'.csv';
+  const link=document.createElement('a');link.href=url;link.download='수유량_'+first+'_'+last+'_'+(rolling?'직전24시간':choice==='morning'?'08시시작':'자정시작')+'.csv';
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
  };
- redraw();
+ $('reportTab').onclick=()=>{
+  $('reportView').hidden=false;$('journalView').hidden=true;
+  for(const name of ['calendar','week','month'])setPressed($(name),false);
+  setPressed($('reportTab'),true);document.title='수유 관측 보고서';
+ };
+ redraw();initReport(data,obs,showEvents);if(ui.report!==false)$('reportTab').onclick();
 }
 async function openLink(value){
  const fragment=value.trim().split('#').pop();
