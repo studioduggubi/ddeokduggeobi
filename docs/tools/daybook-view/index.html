@@ -1,0 +1,470 @@
+<!doctype html><html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fc">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x2Gn1FbpyRN5NSbOcLDrsPUl+ZzGR0KrbcVarQIOZk8='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>수유일지</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgZmlsbD0ibm9uZSI+CjxnIHRyYW5zZm9ybT0icm90YXRlKDIyIDMwIDMwKSIgc3Ryb2tlPSIjMzczMjZjIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPHBhdGggZD0iTTIwIDE1UTIwIDExIDI1IDEwQzI1IDEgMzUgMSAzNSAxMFE0MCAxMSA0MCAxNSIgZmlsbD0iI2ZmY2Y4OSIvPgo8cmVjdCB4PSIxNSIgeT0iMTkiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgcng9IjkiIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTE2LjQgMzdRMjMgMzMgMzAgMzdUNDMuNiAzN1Y0NlE0My42IDUzLjYgMzYgNTMuNkgyNFExNi40IDUzLjYgMTYuNCA0NloiIGZpbGw9IiNlNWU2ZmYiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMTYgMjhoNm0tNiA1aDMiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjE1IiB5PSIxNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjkiIHJ4PSI0IiBmaWxsPSIjODE3NmZmIi8+CjxwYXRoIGQ9Ik0yNCA0MHYxbTEyLTF2MW0tOSAycTMgNCA2IDAiLz4KPHBhdGggZD0iTTIwIDQ0aDJtMTYgMGgyIiBzdHJva2U9IiNmZmFmOTIiLz4KPC9nPjxwYXRoIGQ9Ik0xMSAxMHY5bS00LjUtNC41aDlNNDcgMzl2N20tMy41LTMuNWg3IiBzdHJva2U9IiM4MTc2ZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==">
+<style>*{box-sizing:border-box}
+:root{--ink:#21243d;--muted:#646a80;--main:#554bce;--f:#756bef;--m:#ffbd78;--line:#e8eaf3;--tint:#f1f1ff;--paper:#fff;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",Arial,sans-serif;color:var(--ink);background:#f5f7fc;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+body,h1,h2,p{margin:0}body:has(dialog[open]){overflow:hidden}h1,h2{line-height:1.33;letter-spacing:-.048em;font-weight:750}h1{font-size:1.45rem;display:flex;align-items:center;gap:8px}h2{font-size:1.32rem}button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;padding:0;border-radius:10px;transition:background-color .16s,color .16s;touch-action:manipulation}button:focus-visible,summary:focus-visible{outline:3px solid #4337c8;outline-offset:2px}button svg,.range svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.wrap{width:min(1136px,92%);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.top,.tools,.range,.plotTop,.legend,.legend span,.tableTop,.sheetHead,.srow,.event,.stat,.dataLine{display:flex;align-items:center}
+.top,.plotTop,.tableTop,.sheetHead,.event,.stat,.dataLine{justify-content:space-between}
+.top{min-height:82px;gap:15px}.tools{gap:24px;font-size:.93rem;font-weight:550}.range{gap:8px;color:#565b73}
+#save{padding:9px 15px;background:var(--main);color:white;font-weight:600;font-size:.91rem;border:1px solid #5048c8;box-shadow:0 2px 4px #4132bb15}
+#save:hover{background:#4036b4}
+main.wrap{padding:32px 0 52px}
+.panel{border:1px solid #e5e8f1;background:var(--paper);border-radius:24px;box-shadow:0 3px 8px #37386b04,0 8px 25px #37386b03}
+.overview{display:grid;grid-template-columns:minmax(0,1fr) 302px;padding:24px 24px 24px 32px;gap:32px}
+.plot{min-width:0;padding-top:6px;display:flex;flex-direction:column}
+.switch{border-radius:12px;background:#f1f3f9;padding:4px;display:flex;gap:2px}
+.switch button{padding:6px 15px;font-size:.9rem;font-weight:600;color:#696e84;border-radius:9px;min-height:33px}
+.switch button[aria-pressed=true]{background:#fff;color:var(--main);box-shadow:0 1px 5px #29266c20}
+.legend{gap:20px;color:#50556f;margin:18px 0 0;font-size:.915rem;font-weight:550}
+.legend span{gap:7px}.legend .rule{margin-left:auto;color:var(--muted);font-size:.86rem;font-weight:450}
+.dot{display:inline-block;vertical-align:middle;width:10px;height:10px;border-radius:3px;flex:none}.m{background:var(--m)}.f{background:var(--f)}
+#graph{position:relative;isolation:isolate;margin:34px 0 50px 50px;height:205px;flex:1 0 205px}
+.grid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.grid span{position:relative;color:#757a90;font-size:.8rem;height:0;line-height:0;border-top:1px dashed #e3e5f0;text-indent:-49px}
+.grid span:last-child{border-top-style:solid;border-color:#dfe2f0}
+#bars{position:absolute;inset:0;display:grid;grid-template-columns:repeat(11,minmax(0,1fr));align-items:stretch}
+.bar{border-radius:9px;position:relative;display:flex;flex-direction:column-reverse;gap:0;justify-content:flex-start;height:100%;min-width:0;padding:0;overflow:visible}
+.bar>*{flex-shrink:0}
+.bar:before{content:"";position:absolute;inset:-17px 6% 0;border-radius:10px 10px 0 0;z-index:-1}
+.bar:hover:before,.bar[aria-pressed=true]:before{background:#756bef0e}
+.stack{position:relative;width:min(60%,38px);border-radius:8px 8px 0 0;display:flex;overflow:hidden;flex-direction:column-reverse;transition:height .32s cubic-bezier(.21,.68,.19,1)}
+.stack b{display:block;width:100%;transition:height .32s}.stack .m{box-shadow:inset 0 -2px #ffffffb0}
+.bar[aria-pressed=true] .stack{filter:saturate(1.12)}
+.bar[aria-pressed=true] .f{background:#5348d7}
+.bar[aria-pressed=true] .m{background:#ffa64b}
+.bar.partial .stack:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 5px,#fff4 5px 8px)}
+.val{color:#444a63;font-size:.91rem;line-height:1.5;font-weight:650;position:relative;margin-bottom:5px;letter-spacing:-.035em;white-space:nowrap}
+.val sup{position:absolute;font-size:.74rem;line-height:1.25;color:#686786;font-weight:700}
+.bar[aria-pressed=true] .val{color:var(--main);font-weight:760}
+.day{position:absolute;top:calc(100% + 10px);border-radius:8px;color:#5e6379;font-weight:500;font-size:.91rem;padding:2px 6px;white-space:nowrap}
+.bar[aria-pressed=true] .day{color:var(--main);background:#eeedff;font-weight:700}
+.foot{color:var(--muted);font-size:.86rem;word-break:keep-all}.foot strong{color:var(--main);font-size:1rem}.foot span{margin-left:3px}
+#summary{border-radius:19px;background:linear-gradient(150deg,#efefff,#f5f4ff);border:1px solid #e9e7ff;position:relative;padding:25px 23px 21px;display:flex;flex-direction:column;min-width:0;isolation:isolate}
+#summary img{position:absolute;top:13px;right:4px;width:106px;z-index:-1}
+.sdate{font-size:1.07rem;font-weight:700;letter-spacing:-.04em}
+.ssub{font-size:.86rem;color:#606381;margin-top:3px}
+.big{font-size:2.62rem;font-weight:760;letter-spacing:-.05em;line-height:1.28;margin-top:10px;color:#3e36ab}
+.big small{font-weight:550;font-size:1.15rem;letter-spacing:-.02em;margin-left:7px}.big sup{font-size:1.2rem;vertical-align:top;line-height:2}
+.split{display:flex;overflow:hidden;height:9px;border-radius:7px;margin:14px 0 11px;gap:3px}
+.split b{border-radius:7px}
+.stat{font-size:.96rem;margin:4px 0;gap:8px}.stat span{display:flex;align-items:center;gap:8px;color:#565975}.stat b{font-weight:680}
+.srow{justify-content:space-between;border-top:1px solid #dddff6;padding-top:12px;margin-top:11px;gap:5px;align-items:baseline;font-size:.93rem;color:#565975}
+.srow b{font-weight:680;color:var(--ink)}.spacer{flex:1;min-height:17px}
+#more{color:#5146c5;background:white;border:1px solid #dedbf8;width:100%;min-height:43px;font-size:.94rem;font-weight:650;box-shadow:0 2px 4px #3c377508}
+#more:hover{background:#e5e2ff}
+.tab{margin-top:23px;overflow:hidden}
+.tableTop{padding:23px 32px 18px}.tableTop h2{font-size:1.21rem}
+#order{font-size:.89rem;font-weight:550;padding:6px 10px;color:#5e6278;border:1px solid #e5e7ef}
+#order:hover,#closeBtn:hover{background:#f1f1ff}#order.old svg{transform:scaleY(-1)}
+table{border-spacing:0;width:100%;text-align:right;white-space:nowrap}
+caption,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}th,td{padding:0 16px}
+th{height:44px;color:#5d627a;background:#f7f8fc;font-size:.9rem;font-weight:600;border-block:1px solid #eaeaf2}
+th:first-child,td:first-child{text-align:left;padding-left:32px}
+th .dot{margin-right:7px;vertical-align:1px;width:9px;height:9px}
+td{height:56px;border-bottom:1px solid #eef0f6;font-size:1rem}
+.datebtn{font-weight:620;gap:7px;min-height:42px}
+.week{font-size:.88rem;font-weight:450;color:var(--muted)}
+td:nth-child(2){font-weight:750;font-size:1.06rem}
+td:nth-child(2),th:nth-child(2){padding-right:4%}
+td.status,th.status{text-align:left;padding-left:6%;width:30%}.detail{padding-right:32px;width:70px}
+.detail svg{display:block;fill:none;stroke:#747990;stroke-width:1.8;width:19px;height:19px;stroke-linecap:round;stroke-linejoin:round}
+.tag{font-size:.82rem;display:inline-block;padding:2px 7px;margin-right:5px;border-radius:6px;background:#f3f4fa;color:#62677d;line-height:1.5}
+.tag.partial{background:#e8e6ff;color:#5144bc}.tag.missing{background:#fff3e2;color:#90540c}
+tr[data-d]{cursor:pointer}tr.current{background:#f7f7ff}tr.current td:nth-child(2),tr.current button{color:var(--main)}
+tr[data-d]:hover{background:#f2f3ff}.datehint{display:none}
+.notes{padding:18px 32px 22px;color:var(--muted);font-size:.875rem;line-height:1.75;word-break:keep-all}
+dialog{width:min(475px,94vw);max-height:88dvh;border:none;color:var(--ink);border-radius:23px;box-shadow:0 20px 80px #23224733;padding:0;overscroll-behavior:contain}
+dialog::backdrop{background:#17143760;backdrop-filter:blur(3px)}
+.sheetHead{padding:24px 25px 19px;background:white;position:sticky;top:0;border-bottom:1px solid var(--line);z-index:1}
+.sheetHead h2{font-size:1.25rem}.sheetHead p{color:var(--muted);font-size:.88rem;margin-top:5px}
+#closeBtn{width:36px;height:36px;flex:none;background:#f7f7fb;border-radius:50%}#closeBtn svg{width:23px;height:23px}
+#sheetBody{padding:0 25px 21px}
+.event{padding:13px 0;gap:16px;border-bottom:1px solid var(--line);align-items:flex-start}.event:last-child{border:none}
+.event time{font-size:.94rem;min-width:51px;font-weight:650}.event time small{display:block;color:var(--muted);font-weight:500;font-size:.81rem}
+.event div{flex:1}.event p{display:flex;align-items:center;gap:7px;font-size:.94rem}.event small,.tips{display:block;word-break:keep-all;font-size:.83rem;color:var(--muted);line-height:1.55;margin-top:3px}
+.event>strong{font-size:.97rem;white-space:nowrap}.tips{background:#f3f4fc;padding:12px 14px;border-radius:10px;margin:16px 0 5px}
+@media(max-width:1010px){
+.overview{gap:16px;padding:22px;grid-template-columns:minmax(0,1fr) 262px}#summary{padding:21px 17px}#summary img{width:90px}#graph{margin-left:38px}.grid span{text-indent:-37px;font-size:.75rem}.val,.day{font-size:.82rem}
+th,td{padding:0 9px}td.status,th.status{padding-left:4%}.detail{padding-right:23px;width:54px}
+}
+@media(max-width:870px){
+.overview{grid-template-columns:100%;gap:20px}.plot{padding-top:0}.tools{gap:14px}
+#summary{padding:18px 20px;display:grid;grid-template-columns:1.05fr 1fr;column-gap:24px;align-items:center}
+#summary img{top:12px;right:52%;width:94px}.sdate,.ssub,.big,.srow{grid-column:1}
+.big{margin-top:3px;font-size:2.1rem}.srow{grid-row:4;margin-top:7px;padding-top:8px}
+.split,.stat,#more{grid-column:2}.split{grid-row:1;margin:0}.stat{margin:3px 0}.stat.first{grid-row:2}.stat.second{grid-row:3}
+#more{grid-row:4;min-height:39px;margin-top:5px}.spacer{display:none}
+.detail{display:none}td.status,th.status{padding:0 10px 0 3%;width:29%}.tag{font-size:.78rem;margin-right:3px;padding:2px 4px}
+}
+@media(max-width:710px){
+.wrap{width:94%}.top{min-height:79px;padding:13px 4px;position:relative}h1{font-size:1.24rem;align-self:flex-start;gap:5px}
+h1 img{width:38px;height:38px}.range{position:absolute;bottom:10px;left:48px;font-size:.81rem}.range svg{display:none}
+#save{padding:7px 11px;font-size:.85rem}main.wrap{padding:17px 0 30px}.panel{border-radius:19px}
+.overview{padding:18px 16px 16px;gap:16px}h2,.tableTop h2{font-size:1.12rem}
+.switch button{font-size:.86rem;min-height:30px;padding:4px 10px}
+.legend{margin-top:16px;font-size:.86rem;gap:12px}.legend .rule{font-size:.81rem}
+#graph{margin-top:30px;flex-basis:174px;height:174px;margin-bottom:44px}.foot{font-size:.81rem;line-height:1.5}
+#summary{padding:15px 16px;column-gap:16px;border-radius:14px}#summary img{width:72px;top:13px}
+.tab{margin-top:16px}.tableTop{padding:17px 18px 14px}
+th:first-child,td:first-child{padding-left:17px}th:nth-child(5),td:nth-child(5){padding-right:17px}
+th.status,td.status{display:none}.datehint{display:block;font-size:.75rem;color:#666582;line-height:1.3}.datehint:empty{display:none}
+td:first-child{padding-top:8px;padding-bottom:8px}.datebtn{min-height:24px;gap:4px}
+td,th{padding:0 6px}td:nth-child(2),th:nth-child(2){padding-right:6px}th{font-size:.85rem}
+td{font-size:.94rem;height:52px}td:nth-child(2){font-size:1rem}.week{font-size:.79rem}
+.notes{padding:16px 18px;font-size:.82rem;line-height:1.6}.notes p+p{margin-top:6px}
+}
+@media(max-width:550px){
+#graph{margin-left:-5px;margin-right:-5px;height:152px;flex-basis:152px}.grid span{font-size:0}
+.stack{border-radius:5px 5px 0 0;width:63%}.bar:before{inset:-13px 2% 0}.val{font-size:clamp(.75rem,3.04vw,.85rem);margin-bottom:4px;letter-spacing:-.046em}
+.val sup{font-size:.75rem;position:static;vertical-align:baseline}.day{font-size:.8rem;padding:2px 4px;top:calc(100% + 7px)}
+#summary img{display:none}.sdate{font-size:1rem}.ssub,.stat,.srow{font-size:.845rem}.stat span{gap:5px}.big{font-size:2rem}.big small{font-size:1rem}
+#more{font-size:.86rem;gap:4px}#more svg{width:16px;height:16px}
+th .dot{margin-right:4px;width:7px;height:7px;border-radius:2px}#order{font-size:.84rem}
+.foot span{margin-left:0}.foot strong{font-size:.9rem}.event{gap:10px}
+}
+@media(max-width:396px){
+.overview{padding:15px 12px 12px}.switch{padding:3px}.switch button{font-size:.82rem;padding:4px 8px}
+th,td{padding:0 4px}.datehint{white-space:normal;max-width:86px}.week{display:none}
+th:first-child,td:first-child{padding-left:12px}th:nth-child(5),td:nth-child(5){padding-right:12px}
+#summary{padding:12px 10px;gap:0 12px}.stat{gap:3px}#more{font-size:.81rem}
+}
+@media(max-width:360px){.val{font-size:.75rem;letter-spacing:-.07em}.val sup{position:absolute;top:-10px;right:3px}.unit{display:none}.day{font-size:.76rem;padding:2px}
+.stat span .dot,#more svg{display:none}.legend{gap:7px}.legend .rule{font-size:.76rem}.sdate{font-size:.92rem}}
+@media(max-width:487px){
+.val{font-family:Arial,sans-serif;font-size:.77rem;letter-spacing:-.03em}
+.val sup{position:absolute;top:-9px;right:0;color:#5246b4}
+.foot{line-height:1.55}
+.foot span{display:block}
+}
+@media(max-width:373px){
+.val{transform:scaleX(.86);font-size:.75rem}
+#save{padding:7px 8px;font-size:.79rem}
+.range{font-size:.77rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header,.panel,:root{background:white;box-shadow:none}.wrap{width:100%}.overview{display:block}#summary,#save,.switch,#order,.detail{display:none}td{height:34px}main.wrap{padding:6px 0}.tab{margin-top:10px}tr{break-inside:avoid}.top{min-height:50px}*{print-color-adjust:exact}}
+
+
+#welcome{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:1.2rem}
+#welcome article{width:min(100%,406px);background:white;border:1px solid var(--line);border-radius:28px;box-shadow:0 14px 42px #33335b0b;text-align:center;padding:36px 26px 28px}
+#welcome .art{background:var(--tint);border-radius:50%;width:110px;height:104px;margin:0 auto 15px;display:grid;place-items:center}
+.art img{width:110px}
+#welcome h1{display:block;font-size:1.62rem}
+#welcome p{margin:10px 0 22px;color:var(--muted);font-size:.94rem;line-height:1.65;word-break:keep-all}
+#welcome form{text-align:left}
+#welcome label{font-weight:650;font-size:.91rem}
+#welcome button,#link{display:block;min-height:48px;width:100%;border-radius:12px;font:inherit;padding:10px 13px;border:1px solid #ced1e4}
+#link{margin:7px 0 12px;background:#fafbff;letter-spacing:-.035em}
+#welcome button{background:var(--main);color:white;font-weight:650;cursor:pointer}
+#welcome .file{display:inline-block;margin:17px 0;color:var(--main);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#welcome:has(#load:focus-visible) .file{outline:2px solid var(--main)}
+#welcome #problem{color:#9e3037;font-size:.88rem;margin:12px 0 0}
+#problem:empty{display:none}
+#welcome small{display:block;border-top:1px solid var(--line);padding-top:16px;line-height:1.6;color:var(--muted)}
+#bars{grid-template-columns:repeat(var(--count),minmax(0,1fr))}
+.stack{max-width:42px}
+.notes p:empty{display:none}
+#plotScroll{min-width:0;flex:1;display:flex;flex-direction:column}
+#plotScroll.many{overflow-x:auto;overflow-y:hidden}
+#plotScroll.many #graph{min-width:calc(var(--count)*40px);margin-right:8px}
+@media(max-width:550px){#plotScroll.many #graph{margin-left:5px}}
+</style>
+</head>
+<body>
+<main id="welcome">
+ <article>
+ <div class="art"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAiIGhlaWdodD0iMTE0IiB2aWV3Qm94PSIwIDAgMTQwIDExNCI+CjxnIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii44MyI+PGNpcmNsZSBjeD0iMTEyIiBjeT0iNzQiIHI9IjIxIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI4NCIgcj0iMjUiLz48Y2lyY2xlIGN4PSIxMjgiIGN5PSI4OSIgcj0iMjIiLz48L2c+CjxwYXRoIGQ9Ik0xOCAyN3EwIDktOCAxMCA4IDEgOCAxMCAyLTkgOS0xMC03LTEtOS0xMFoiIGZpbGw9IiNmZmJkNTgiLz48cGF0aCBkPSJNMTEzIDVxMSA5IDggMTAtOCAxLTggMTAtMS05LTgtMTAgNy0xIDgtMTBaIiBmaWxsPSIjOTI4YWZiIi8+PGNpcmNsZSBjeD0iMzMiIGN5PSIxMyIgcj0iMy4zIiBmaWxsPSIjYTc5ZGZkIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKDEwIDc3IDYwKSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPGcgZmlsbD0iI2ZmZGVhYiIgc3Ryb2tlPSIjODM0ZjM1IiBzdHJva2Utd2lkdGg9IjIuOSI+CjxjaXJjbGUgY3g9IjQ4IiBjeT0iMzUiIHI9IjEzIi8+PGNpcmNsZSBjeD0iMTAzIiBjeT0iMzUiIHI9IjEzIi8+CjxjaXJjbGUgY3g9IjQ4IiBjeT0iMzUiIHI9IjciIGZpbGw9IiNmOWIxNzUiIHN0cm9rZT0ibm9uZSIvPjxjaXJjbGUgY3g9IjEwMyIgY3k9IjM1IiByPSI3IiBmaWxsPSIjZjliMTc1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTM2IDYwQzM2IDM3IDUxIDIyIDc2IDIyUzExNiAzOCAxMTYgNjBDMTE2IDgyIDk2IDg5IDc2IDg5UzM2IDgzIDM2IDYwWiIvPgo8L2c+CjxlbGxpcHNlIGN4PSI3NiIgY3k9IjY1IiByeD0iMTUiIHJ5PSIxMS41IiBmaWxsPSIjZmZmNmUwIi8+CjxnIGZpbGw9IiM1MTM3MmYiPjxlbGxpcHNlIGN4PSI1OSIgY3k9IjU1IiByeD0iMyIgcnk9IjQiLz48ZWxsaXBzZSBjeD0iOTMiIGN5PSI1NSIgcng9IjMiIHJ5PSI0Ii8+PHBhdGggZD0iTTcxLjQgNjBRNzYgNTcgODAuNiA2MFE4MSA2NSA3NiA2NVE3MSA2NSA3MS40IDYwWiIvPjwvZz4KPGcgZmlsbD0iI2ZmYWI5MCI+PGVsbGlwc2UgY3g9IjUxIiBjeT0iNjQiIHJ4PSI2IiByeT0iNC4yIi8+PGVsbGlwc2UgY3g9IjEwMSIgY3k9IjY0IiByeD0iNiIgcnk9IjQuMiIvPjwvZz4KPHBhdGggZD0iTTc2IDY0djJtLTcgMWMxIDQgNiAzIDctMSAxIDQgNiA1IDcgMSIgc3Ryb2tlPSIjNTEzNzJmIiBzdHJva2Utd2lkdGg9IjIuMyIgZmlsbD0ibm9uZSIvPgo8cGF0aCBkPSJNNjQgMzBxNy00IDE2LTMiIHN0cm9rZT0iI2ZmZWZjZSIgc3Ryb2tlLXdpZHRoPSIzLjMiIGZpbGw9Im5vbmUiLz4KPC9nPgo8cGF0aCBkPSJNMSAxMDJxMC0xNyAyMS0xNyA3LTE0IDIwLTljMTEtMTIgMjktMTAgMzcgMnExNC01IDIzIDVjMTQtNCAzMCAwIDMyIDE1cS0yMiA4LTQwIDMtMTUgMTQtMzkgMy0xOCA3LTI5IDEtMTMgMi0yNS0zWiIgZmlsbD0iI2ZmZiIvPgo8ZyBmaWxsPSIjZmZkZWFiIiBzdHJva2U9IiM4MzRmMzUiIHN0cm9rZS13aWR0aD0iMi43IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBkPSJNMzAgNzhjMy0xNCAyNC0xMiAyNCAxIDAgMTEtMjUgMTEtMjQtMVoiLz48cGF0aCBkPSJNODggODdjMy0xNCAyNS0xMSAyNCAxIDAgMTEtMjYgMTAtMjQtMVoiLz4KPHBhdGggZD0ibTM4IDg1IDEtNG01IDUgMS00bTUxIDExIDEtNG01IDUgMS00IiBzdHJva2Utd2lkdGg9IjEuOCIvPjwvZz48L3N2Zz4K" alt=""></div>
+ <h1>수유일지</h1>
+ <p>가족에게 받은 전용 링크를 열면<br>날짜별 수유량과 시간별 기록을 볼 수 있어요.</p>
+ <form id="accessForm" autocomplete="off">
+ <label for="link">전용 링크</label>
+ <input id="link" type="password" required autocomplete="off" placeholder="링크 전체를 붙여 넣어 주세요" autocapitalize="off" spellcheck="false">
+ <button type="submit">기록 보기</button>
+ </form>
+ <p id="problem" role="alert"></p>
+ <label class="file" for="load">링크 파일 열기</label><input type="file" class="sr" id="load" accept=".txt,text/plain">
+ <small>이 화면에서 기록은 기기 안에서만 읽어요.<br>링크를 가진 사람은 누구나 볼 수 있어요.</small>
+ <noscript>브라우저에서 자바스크립트를 켜 주세요.</noscript>
+ </article>
+</main>
+
+<template id="viewer">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v6l4 2"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h1m3 0h1m3 0h.5M8 17.5h1m3 0h1"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="sort" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h6"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.4M4 12h.4M4 18h.4" stroke-width="2.5"/></symbol>
+</svg>
+<header><div class="wrap top">
+<h1><img width="49" height="49" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgZmlsbD0ibm9uZSI+CjxnIHRyYW5zZm9ybT0icm90YXRlKDIyIDMwIDMwKSIgc3Ryb2tlPSIjMzczMjZjIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPHBhdGggZD0iTTIwIDE1UTIwIDExIDI1IDEwQzI1IDEgMzUgMSAzNSAxMFE0MCAxMSA0MCAxNSIgZmlsbD0iI2ZmY2Y4OSIvPgo8cmVjdCB4PSIxNSIgeT0iMTkiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgcng9IjkiIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTE2LjQgMzdRMjMgMzMgMzAgMzdUNDMuNiAzN1Y0NlE0My42IDUzLjYgMzYgNTMuNkgyNFExNi40IDUzLjYgMTYuNCA0NloiIGZpbGw9IiNlNWU2ZmYiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMTYgMjhoNm0tNiA1aDMiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjE1IiB5PSIxNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjkiIHJ4PSI0IiBmaWxsPSIjODE3NmZmIi8+CjxwYXRoIGQ9Ik0yNCA0MHYxbTEyLTF2MW0tOSAycTMgNCA2IDAiLz4KPHBhdGggZD0iTTIwIDQ0aDJtMTYgMGgyIiBzdHJva2U9IiNmZmFmOTIiLz4KPC9nPjxwYXRoIGQ9Ik0xMSAxMHY5bS00LjUtNC41aDlNNDcgMzl2N20tMy41LTMuNWg3IiBzdHJva2U9IiM4MTc2ZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==" alt="">수유일지</h1>
+<div class="tools"><span class="range"><svg><use href="#cal"/></svg><span id="rangeText"></span></span>
+<button id="save"><svg><use href="#download"/></svg>CSV 저장</button></div>
+</div></header>
+<main class="wrap">
+<section class="panel overview" aria-labelledby="graphTitle">
+<div class="plot">
+<div class="plotTop"><h2 id="graphTitle">수유량 추이</h2>
+<div class="switch" role="group" aria-label="집계 기간">
+<button id="daily" aria-pressed="true">날짜별</button><button id="rolling" aria-pressed="false">직전 24시간</button>
+</div></div>
+<div class="legend"><span><i class="dot f"></i>분유</span><span><i class="dot m"></i>모유</span><span class="rule" id="cutoff"></span></div>
+<div id="plotScroll"><div id="graph" aria-label="날짜를 선택해 수유 기록 보기" role="group">
+<div class="grid" aria-hidden="true"><span>1,200</span><span>900</span><span>600</span><span>300</span><span>0</span></div>
+<div id="bars"></div>
+</div>
+</div><p class="foot"><strong>+</strong> 양을 모르는 모유는 합계에서 뺐어요. <span id="ends"></span></p>
+</div>
+<aside id="summary" aria-label="선택한 날짜" aria-live="polite"></aside>
+</section>
+<section class="panel tab" aria-labelledby="tableTitle">
+<div class="tableTop"><h2 id="tableTitle">날짜별 수유량</h2><button id="order"><svg><use href="#sort"/></svg><span>최신순</span></button></div>
+<div class="tableBox">
+<table>
+<caption id="caption"></caption>
+<thead><tr><th scope="col">날짜</th><th scope="col">합계<span class="unit"> (mL)</span></th><th scope="col"><i class="dot f"></i>분유</th><th scope="col"><i class="dot m"></i>모유</th><th scope="col">횟수</th><th scope="col" class="status">기록 상태</th><th scope="col" class="detail"><span class="sr">상세</span></th></tr></thead>
+<tbody id="days"></tbody>
+</table>
+</div>
+<div class="notes">
+<p id="estimate"></p><p id="quality"></p>
+<p>모유와 분유를 한 번에 먹은 경우는 1회로 셌어요. 날짜를 누르면 시간별 기록을 볼 수 있어요.</p>
+</div>
+</section>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+<div class="sheetHead"><div><h2 id="sheetTitle">시간별 기록</h2><p id="sub"></p></div>
+<button id="closeBtn" aria-label="닫기" autofocus><svg><use href="#x"/></svg></button></div>
+<div id="sheetBody"></div>
+</dialog>
+</template>
+<script>'use strict';
+const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+const pad=n=>String(n).padStart(2,'0');
+const asTime=n=>pad(Math.floor(n/60))+':'+pad(n%60);
+function check(ok){if(!ok)throw Error('Invalid record');}
+function number(s){
+ const n=alphabet.indexOf(s);
+ check(s?.length===1&&n>=0);
+ return n;
+}
+function unpack(raw){
+ const [version,calendar,info,...groups]=raw.split('.');
+ check(version==='v1'&&/^\d{6}$/.test(calendar)&&/^\d{4}$/.test(info));
+ const year=+calendar.slice(0,4),month=+calendar.slice(4);
+ const start=+info.slice(0,2),estimated=+info.slice(2);
+ check(year>=1900&&month>0&&month<=12&&start>0&&groups.length>0&&groups.length<=31&&start+groups.length-1<=new Date(year,month,0).getDate());
+ const records=[];
+ groups.forEach((group,i)=>{
+  for(let a=0;a<group.length;){
+   const minutes=number(group[a++])*32;
+   const b=number(group[a++]),v=number(group[a++]);
+   const t=minutes+(b>>1),extra=b&1;
+   check(t<1440);
+   const milk=v>=32?(v-32)*10:0;
+   let formula=v<32?v*10:0,note='';
+   if(group[a]==='~'){
+    a++;const details=number(group[a++]);
+    if(details&32)note='시각 추정';
+    if(details&31){check(milk>0);formula=(details&31)*10;}
+   }
+   const day=start+i,stamp=day*1440+t;
+   check(stamp>(records.at(-1)?.stamp??-1)&&!!(extra||formula||milk));
+   records.push({day,time:asTime(t),stamp,extra,milk,formula,note});
+  }
+ });
+ check(records.length>0&&records[0].day===start&&records.at(-1).day===start+groups.length-1);
+ return {records,year,month,estimated};
+}
+function aggregate({records,estimated},rolling){
+ const first=records[0],last=records.at(-1),cut=last.stamp%1440;
+ return Array.from({length:last.day-first.day+1},(_,i)=>{
+  const day=first.day+i;
+  const end=day*1440+(rolling?cut:1439);
+  const rows=records.filter(r=>r.stamp>end-1440&&r.stamp<=end);
+  const sum=key=>rows.reduce((a,r)=>a+r[key],0);
+  const milk=sum('milk'),formula=sum('formula'),unknown=sum('extra');
+  const approx=day<=estimated||(rolling&&day===estimated+1);
+  const partial=day===first.day||(!rolling&&day===last.day);
+  const status=[day===first.day?first.time+'부터':'',day===last.day&&!rolling?last.time+'까지':'',approx?'날짜 추정':'',unknown?'모유량 일부 미상':''].filter(Boolean);
+  return {day,rows,milk,formula,unknown,total:milk+formula,approx,part:partial,status};
+ });
+}
+async function openPayload(fragment){
+ const parts=fragment.split('!');
+ const data=unpack(parts[0]);
+ if(parts[1]){
+  try{
+   const bin=Uint8Array.from(atob(parts[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+   const stream=new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+   const out=[];let len=0;
+   for(;;){
+    const {done,value}=await stream.read();if(done)break;
+    len+=value.length;if(len>65536){await stream.cancel();throw Error();}
+    out.push(value);
+   }
+   const notes=await new Response(new Blob(out)).json();
+   check(Array.isArray(notes)&&notes.length===data.records.length&&notes.every(n=>typeof n==='string'&&n.length<512));
+   notes.forEach((n,i)=>data.records[i].note=n);
+  }catch{data.noNotes=true;}
+ }
+ return data;
+}
+
+'use strict';
+const $=id=>document.getElementById(id);
+const template=$('viewer');
+function mount(data){
+ const {records,year,month,estimated}=data;
+ const first=records[0],last=records.at(-1),count=last.day-first.day+1;
+ const dailyData=rolling=>aggregate(data,rolling);
+ const escaped=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ document.body.replaceChildren(template.content.cloneNode(true));
+ document.title='수유일지 · '+year+'년 '+month+'월';
+ $('rangeText').textContent=year+'년 '+month+'월 '+first.day+'일 – '+last.day+'일';
+ $('estimate').textContent=estimated>=first.day?month+'월 '+first.day+'~'+estimated+'일은 요일과 일지 순서로 날짜를 추정했어요.':'';
+ $('quality').textContent=data.noNotes?'이 브라우저에서는 추가 판독 메모를 열지 못했어요.':'';
+ $('plotScroll').style.setProperty('--count',count);
+ $('plotScroll').classList.toggle('many',count>11);
+ const ceiling=Math.max(1200,Math.ceil(Math.max(...dailyData(false).concat(dailyData(true)).map(d=>d.total))/400)*400);
+ document.querySelector('.grid').innerHTML=[4,3,2,1,0].map(n=>'<span>'+(n*ceiling/4).toLocaleString('ko-KR')+'</span>').join('');
+ const fmt=n=>n.toLocaleString('ko-KR');
+ const week=d=>'일월화수목금토'[new Date(year,month-1,d).getDay()];
+ const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+ const dateLabel=d=>month+'월 '+d+'일 '+week(d)+'요일';
+ const suffix=d=>d.unknown?'+':'';
+ const compact=matchMedia('(max-width:550px)');
+ let descending=true, rolling=false, selected=last.day, days=dailyData(false);
+ function period(d){
+  const day=d.day,prev=new Date(year,month-1,day-1);
+  if(rolling)return (prev.getMonth()+1)+'/'+prev.getDate()+' '+last.time+' 이후 ~ '+month+'/'+day+' '+last.time;
+  return month+'/'+day+' '+(day===first.day?first.time:'00:00')+' ~ '+(day===last.day?last.time:'23:59');
+ }
+ function renderGraph(){
+ $('daily').setAttribute('aria-pressed',!rolling);
+ $('rolling').setAttribute('aria-pressed',rolling);
+ $('cutoff').textContent=rolling?'매일 '+last.time+' 기준 · mL':'00:00 ~ 23:59 · mL';
+ $('ends').textContent=rolling?'첫날은 '+first.time+'부터의 기록이에요.':'빗금은 하루 중 일부만 기록한 날이에요.';
+ $('bars').innerHTML=days.map(d=>{
+  const label=dateLabel(d.day)+' '+fmt(d.total)+'mL, 분유 '+d.formula+'mL, 모유 '+d.milk+'mL '+d.status.join(' ');
+  return '<button class="bar '+(d.part?'partial':'')+'" data-day="'+d.day+'" aria-pressed="'+(d.day===selected)+'" aria-label="'+label+'" title="'+label+'">'+
+  '<span class="stack" style="height:'+d.total*100/ceiling+'%"><b class="f" style="height:'+d.formula*100/d.total+'%"></b><b class="m" style="height:'+d.milk*100/d.total+'%"></b></span>'+
+  '<span class="val">'+(compact.matches?d.total:fmt(d.total))+(d.unknown?'<sup>+</sup>':'')+'</span><span class="day">'+d.day+(compact.matches?'':'일')+'</span></button>';
+ }).join('');
+}
+function renderSummary(){
+ const d=days.find(d=>d.day===selected);
+ const desc=rolling?(d.part?first.time+' ~ '+last.time:last.time+' 기준 24시간'):(d.part?d.status[0]:'하루 기록');
+ $('summary').innerHTML='<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAiIGhlaWdodD0iMTE0IiB2aWV3Qm94PSIwIDAgMTQwIDExNCI+CjxnIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii44MyI+PGNpcmNsZSBjeD0iMTEyIiBjeT0iNzQiIHI9IjIxIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI4NCIgcj0iMjUiLz48Y2lyY2xlIGN4PSIxMjgiIGN5PSI4OSIgcj0iMjIiLz48L2c+CjxwYXRoIGQ9Ik0xOCAyN3EwIDktOCAxMCA4IDEgOCAxMCAyLTkgOS0xMC03LTEtOS0xMFoiIGZpbGw9IiNmZmJkNTgiLz48cGF0aCBkPSJNMTEzIDVxMSA5IDggMTAtOCAxLTggMTAtMS05LTgtMTAgNy0xIDgtMTBaIiBmaWxsPSIjOTI4YWZiIi8+PGNpcmNsZSBjeD0iMzMiIGN5PSIxMyIgcj0iMy4zIiBmaWxsPSIjYTc5ZGZkIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKDEwIDc3IDYwKSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPGcgZmlsbD0iI2ZmZGVhYiIgc3Ryb2tlPSIjODM0ZjM1IiBzdHJva2Utd2lkdGg9IjIuOSI+CjxjaXJjbGUgY3g9IjQ4IiBjeT0iMzUiIHI9IjEzIi8+PGNpcmNsZSBjeD0iMTAzIiBjeT0iMzUiIHI9IjEzIi8+CjxjaXJjbGUgY3g9IjQ4IiBjeT0iMzUiIHI9IjciIGZpbGw9IiNmOWIxNzUiIHN0cm9rZT0ibm9uZSIvPjxjaXJjbGUgY3g9IjEwMyIgY3k9IjM1IiByPSI3IiBmaWxsPSIjZjliMTc1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTM2IDYwQzM2IDM3IDUxIDIyIDc2IDIyUzExNiAzOCAxMTYgNjBDMTE2IDgyIDk2IDg5IDc2IDg5UzM2IDgzIDM2IDYwWiIvPgo8L2c+CjxlbGxpcHNlIGN4PSI3NiIgY3k9IjY1IiByeD0iMTUiIHJ5PSIxMS41IiBmaWxsPSIjZmZmNmUwIi8+CjxnIGZpbGw9IiM1MTM3MmYiPjxlbGxpcHNlIGN4PSI1OSIgY3k9IjU1IiByeD0iMyIgcnk9IjQiLz48ZWxsaXBzZSBjeD0iOTMiIGN5PSI1NSIgcng9IjMiIHJ5PSI0Ii8+PHBhdGggZD0iTTcxLjQgNjBRNzYgNTcgODAuNiA2MFE4MSA2NSA3NiA2NVE3MSA2NSA3MS40IDYwWiIvPjwvZz4KPGcgZmlsbD0iI2ZmYWI5MCI+PGVsbGlwc2UgY3g9IjUxIiBjeT0iNjQiIHJ4PSI2IiByeT0iNC4yIi8+PGVsbGlwc2UgY3g9IjEwMSIgY3k9IjY0IiByeD0iNiIgcnk9IjQuMiIvPjwvZz4KPHBhdGggZD0iTTc2IDY0djJtLTcgMWMxIDQgNiAzIDctMSAxIDQgNiA1IDcgMSIgc3Ryb2tlPSIjNTEzNzJmIiBzdHJva2Utd2lkdGg9IjIuMyIgZmlsbD0ibm9uZSIvPgo8cGF0aCBkPSJNNjQgMzBxNy00IDE2LTMiIHN0cm9rZT0iI2ZmZWZjZSIgc3Ryb2tlLXdpZHRoPSIzLjMiIGZpbGw9Im5vbmUiLz4KPC9nPgo8cGF0aCBkPSJNMSAxMDJxMC0xNyAyMS0xNyA3LTE0IDIwLTljMTEtMTIgMjktMTAgMzcgMnExNC01IDIzIDVjMTQtNCAzMCAwIDMyIDE1cS0yMiA4LTQwIDMtMTUgMTQtMzkgMy0xOCA3LTI5IDEtMTMgMi0yNS0zWiIgZmlsbD0iI2ZmZiIvPgo8ZyBmaWxsPSIjZmZkZWFiIiBzdHJva2U9IiM4MzRmMzUiIHN0cm9rZS13aWR0aD0iMi43IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBkPSJNMzAgNzhjMy0xNCAyNC0xMiAyNCAxIDAgMTEtMjUgMTEtMjQtMVoiLz48cGF0aCBkPSJNODggODdjMy0xNCAyNS0xMSAyNCAxIDAgMTEtMjYgMTAtMjQtMVoiLz4KPHBhdGggZD0ibTM4IDg1IDEtNG01IDUgMS00bTUxIDExIDEtNG01IDUgMS00IiBzdHJva2Utd2lkdGg9IjEuOCIvPjwvZz48L3N2Zz4K" alt=""><h2 class="sdate">'+dateLabel(selected)+'</h2>'+
+ '<p class="ssub">'+desc+(d.approx?' · 날짜 추정':'')+'</p>'+
+ '<p class="big">'+fmt(d.total)+(d.unknown?'<sup>+</sup>':'')+'<small>mL</small></p>'+
+ '<div class="split"><b class="f" style="flex:'+d.formula+'"></b><b class="m" style="flex:'+d.milk+'"></b></div>'+
+ '<p class="stat first"><span><i class="dot f"></i>분유</span><b>'+fmt(d.formula)+' mL</b></p>'+
+ '<p class="stat second"><span><i class="dot m"></i>모유</span><b>'+fmt(d.milk)+suffix(d)+' mL</b></p>'+
+ '<p class="srow"><span>수유 횟수</span><b>'+d.rows.length+'회</b></p><div class="spacer"></div>'+
+ '<button id="more" aria-haspopup="dialog">'+icon('clock')+'시간별 기록 보기</button>';
+}
+function renderTable(){
+ $('tableTitle').textContent=rolling?'직전 24시간 수유량':'날짜별 수유량';
+ $('caption').textContent=rolling?'매일 '+last.time+'까지 24시간의 수유 기록, 밀리리터 단위':'자정 기준 일별 수유 기록, 밀리리터 단위';
+ $('order').classList.toggle('old',!descending);
+ $('order').querySelector('span').textContent=descending?'최신순':'오래된순';
+ $('order').setAttribute('aria-label',descending?'최신순, 오래된순으로 바꾸기':'오래된순, 최신순으로 바꾸기');
+ $('days').innerHTML=(descending?days.slice().reverse():days).map(d=>{
+  let tags=d.status.map(v=>'<span class="tag '+(v.includes(':')?'partial':v.includes('모유')?'missing':'')+'">'+v+'</span>').join('')||'<span class="week">—</span>';
+  const hint=d.status.filter(x=>!x.includes('모유')).join(' · ');
+  return '<tr data-d="'+d.day+'" class="'+(d.day===selected?'current':'')+'">'+
+  '<td><button class="datebtn" aria-haspopup="dialog" aria-label="'+dateLabel(d.day)+' 시간별 기록">'+month+'/'+d.day+' <span class="week">'+week(d.day)+'</span></button><span class="datehint">'+hint+'</span></td>'+
+  '<td>'+fmt(d.total)+suffix(d)+'</td><td>'+fmt(d.formula)+'</td><td>'+fmt(d.milk)+suffix(d)+'</td><td>'+d.rows.length+'회</td>'+
+  '<td class="status">'+tags+'</td><td class="detail">'+icon('list')+'</td></tr>';
+ }).join('');
+}
+function choose(n){
+ selected=n;
+ for(const b of $('bars').children) b.setAttribute('aria-pressed',Number(b.dataset.day)===n);
+ for(const tr of $('days').children) tr.classList.toggle('current',Number(tr.dataset.d)===n);
+ renderSummary();
+}
+function showEvents(){
+ const d=days.find(x=>x.day===selected);
+ $('sheetTitle').textContent=month+'월 '+d.day+'일 · '+fmt(d.total)+suffix(d)+' mL';
+ $('sub').textContent=period(d)+' · '+d.rows.length+'회';
+ let tips=[];
+ if(d.approx)tips.push('일지의 요일과 페이지 순서로 날짜를 추정했어요.');
+ if(d.unknown)tips.push('모유량이 적혀 있지 않은 '+d.unknown+'회는 확인되는 양만 더했어요.');
+ if(d.day===first.day)tips.push('첫날은 '+first.time+'부터 기록이 있어요.');
+ if(d.day===last.day&&!rolling)tips.push('마지막 기록은 '+last.time+'이에요. 이 시각까지 직전 24시간은 '+fmt(dailyData(true).at(-1).total)+' mL예요.');
+ $('sheetBody').innerHTML=(tips.length?'<p class="tips">'+tips.join(' ')+'</p>':'')+d.rows.map(r=>{
+  const f=r.formula?'<p><i class="dot f"></i>분유 '+r.formula+'</p>':'';
+  const m=r.milk?'<p><i class="dot m"></i>모유 '+r.milk+'</p>':'';
+  const extra=r.extra?'<p><i class="dot m"></i>모유량 미상</p>':'';
+  return '<div class="event"><time>'+r.time+(rolling?'<small>'+month+'/'+r.day+'</small>':'')+'</time><div>'+f+m+extra+(r.note?'<small>'+escaped(r.note)+'</small>':'')+'</div>'+
+  '<strong>'+(r.milk+r.formula?(r.milk+r.formula)+(r.extra?'+':'')+' mL':'미상')+'</strong></div>';
+ }).join('');
+ $('sheet').showModal();$('sheet').scrollTop=0;
+}
+function setMode(value){
+ rolling=value;days=dailyData(rolling);
+ renderGraph();renderSummary();renderTable();
+}
+$('bars').addEventListener('click',e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.day)});
+$('summary').addEventListener('click',e=>{if(e.target.closest('#more'))showEvents()});
+$('days').addEventListener('click',e=>{
+ const row=e.target.closest('[data-d]');if(!row)return;
+ choose(+row.dataset.d);showEvents();
+});
+$('order').onclick=()=>{descending=!descending;renderTable()};
+$('daily').onclick=()=>setMode(false);
+$('rolling').onclick=()=>setMode(true);
+$('closeBtn').onclick=()=>$('sheet').close();
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet')){
+ const r=$('sheet').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('sheet').close();
+}});
+compact.addEventListener('change',renderGraph);
+function makeCSV(){
+ const out=[['기준일','집계 구간','기록 합계(mL)','분유(mL)','모유(mL)','수유 횟수','모유량 미상 횟수','참고']];
+ for(const d of (descending?days.slice().reverse():days)){
+  out.push([year+'-'+pad(month)+'-'+pad(d.day),period(d),d.total,d.formula,d.milk,d.rows.length,d.unknown,d.status.join(' / ')]);
+ }
+ return '\uFEFF'+out.map(line=>line.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+}
+$('save').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([makeCSV()],{type:'text/csv;charset=utf-8;'}));
+ const link=document.createElement('a');link.href=url;link.download='수유량_'+year+pad(month)+'_'+(rolling?'직전24시간':'날짜별')+'.csv';
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+setMode(false);
+
+}
+async function openLink(value){
+ const fragment=value.trim().split('#').pop();
+ if(!fragment||fragment.length>32768){$('problem').textContent='전용 링크 전체를 확인해 주세요.';return;}
+ try{
+  const data=await openPayload(fragment);
+  mount(data);
+ }catch{
+  if($('problem'))$('problem').textContent='링크가 잘렸거나 형식이 달라요. 전체 주소를 다시 붙여 넣어 주세요.';
+ }
+}
+$('accessForm').onsubmit=e=>{e.preventDefault();openLink($('link').value);};
+$('load').onchange=async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ if(file.size>32768){$('problem').textContent='링크가 담긴 텍스트 파일을 선택해 주세요.';return;}
+ await openLink(await file.text());
+};
+window.addEventListener('hashchange',()=>location.reload());
+if(location.hash.length>1)openLink(location.hash);
+</script>
+</body></html>
