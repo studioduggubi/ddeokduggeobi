@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f5f7fc">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hZDG5uT9O0BTOIjCWc6+MqbvhGe7WPtXzZItcFfSpLA='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jFngyQRrmDwOexzwzl5vjjbry92D8H+8fR6cmF/uY6I='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>수유일지</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgZmlsbD0ibm9uZSI+CjxnIHRyYW5zZm9ybT0icm90YXRlKDIyIDMwIDMwKSIgc3Ryb2tlPSIjMzczMjZjIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPHBhdGggZD0iTTIwIDE1UTIwIDExIDI1IDEwQzI1IDEgMzUgMSAzNSAxMFE0MCAxMSA0MCAxNSIgZmlsbD0iI2ZmY2Y4OSIvPgo8cmVjdCB4PSIxNSIgeT0iMTkiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgcng9IjkiIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTE2LjQgMzdRMjMgMzMgMzAgMzdUNDMuNiAzN1Y0NlE0My42IDUzLjYgMzYgNTMuNkgyNFExNi40IDUzLjYgMTYuNCA0NloiIGZpbGw9IiNlNWU2ZmYiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMTYgMjhoNm0tNiA1aDMiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjE1IiB5PSIxNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjkiIHJ4PSI0IiBmaWxsPSIjODE3NmZmIi8+CjxwYXRoIGQ9Ik0yNCA0MHYxbTEyLTF2MW0tOSAycTMgNCA2IDAiLz4KPHBhdGggZD0iTTIwIDQ0aDJtMTYgMGgyIiBzdHJva2U9IiNmZmFmOTIiLz4KPC9nPjxwYXRoIGQ9Ik0xMSAxMHY5bS00LjUtNC41aDlNNDcgMzl2N20tMy41LTMuNWg3IiBzdHJva2U9IiM4MTc2ZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==">
 <style>*{box-sizing:border-box}
@@ -552,42 +552,92 @@ main.wrap{padding-top:21px}
 @media(max-width:550px){.rrMix{margin-top:8px;font-size:.8rem}}
 
 .peerPanel{margin-top:18px}
-.peerMeta,.peerParts,.peerParts span,.peerLegend{display:flex;align-items:center;gap:8px}
-.peerMeta{flex-wrap:wrap;justify-content:space-between;margin-top:5px;font-size:.885rem;color:var(--muted)}
-.peerMeta b{font-weight:650;font-size:.98rem;color:#4c43b3}
-#peerBody{margin:16px 0 12px}
-.peerLine{display:grid;grid-template-columns:155px 1fr 116px;align-items:center;gap:16px;margin:11px 0;font-size:.96rem;font-weight:600}
-.peerLine b{font-size:1.22rem;text-align:right;letter-spacing:-.03em}
-.peerLine small{font-size:.85rem;font-weight:500}
-.peerTrack{background:#f0f2f8;height:18px;overflow:hidden;border-radius:5px}
-.peerTrack>div{height:100%;display:flex;overflow:hidden;border-radius:5px}
-.peerMean{background:#298578;flex:1}
-.peerParts{gap:18px;font-size:.9rem;color:#4c5272;flex-wrap:wrap}
-.peerParts span{gap:5px}
-.peerSources{color:var(--slate);font-size:.85rem;margin-top:8px}
-.peerSources summary{cursor:pointer;color:var(--main);font-weight:600;padding:4px 0}
-.peerSources p{margin-block:5px}
-.peerSources a{color:var(--main);text-underline-offset:3px}
-#peerRule{position:absolute;left:0;right:0;pointer-events:none;border-top:2px dashed #10796c;z-index:1;filter:drop-shadow(0 1px 0 #fff9)}
-#graph .bar .val{background:#fff;border-radius:4px;z-index:2}
-.peerLegend,#peerCompare{font-size:.84rem;color:#3c5760;word-break:keep-all;line-height:1.55}
-.peerLegend{margin:16px 0 3px;font-weight:650;color:#176e62}
-.peerLegend:before{display:block;content:"";border-top:2px dashed #10796c;width:24px;flex:none}
+.metricLine{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:#f6f7fc;border-radius:16px;padding:17px 0;margin-top:17px}
+.metricLine>div{display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center;padding:0 6px}
+.metricLine>div+div{border-left:1px solid #e1e4ef}
+.metricLine small{color:#606680;font-size:.86rem;line-height:1.4;letter-spacing:-.025em}
+.metricLine b{font-size:1.5rem;line-height:1.25;letter-spacing:-.045em;color:#5145bf}
+.metricLine>div:nth-child(2) b{color:#126f62}
+.metricLine>div:nth-child(3) b{color:#9d5411}
+.metricLine em{font-size:.9rem;font-weight:550;font-style:normal}
+#weightInfo>div:last-child b{color:#393e58}
+#growthNote{margin:6px 0 0;font-size:.93rem;font-weight:620;color:#5145bf}
+.seriesPlot{position:relative;isolation:isolate;height:248px;margin:48px 40px 44px 55px;font-variant-numeric:tabular-nums;color:#646b82;font-size:.8rem;letter-spacing:-.01em}
+.seriesPlot:before{content:"mL";position:absolute;right:calc(100% + 12px);top:-33px;font-weight:570}
+.weightPlot:before{content:"kg"}
+.axisStrip{position:absolute;left:0;right:0;height:0;border-top:1px dashed #dfe3ed;pointer-events:none}
+.axisStrip span{position:absolute;right:calc(100% + 12px);white-space:nowrap;line-height:0}
+.axisLabel{position:absolute;top:calc(100% + 12px);transform:translateX(-50%);white-space:nowrap}
+.curveTrace{position:absolute;inset:0;height:100%;width:100%;fill:none;overflow:visible;pointer-events:none}
+.feedPath,.weightLink{stroke:#584cc6;stroke-width:2.7;stroke-linejoin:round;stroke-linecap:round}
+.feedPath.someMissing{stroke-dasharray:3 5;stroke-width:2;opacity:.82}
+.ownMeanLine{stroke:#9286ea;stroke-width:2;stroke-dasharray:8 5}
+.peerLine,.whoLine{stroke:#168975;stroke-width:2.3}
+.sizeLine{stroke:#c76b17;stroke-dasharray:4 4;stroke-width:2.2}
+.growthBand{fill:#ddf3ed;opacity:.84}
+.weightLink{stroke-dasharray:5 6}
+.selectedRule{position:absolute;top:0;height:100%;border-left:1px solid #b1a9ed}
+.feedTarget,.weightMark{position:absolute;background:transparent;touch-action:manipulation}
+.feedTarget{top:-10px;bottom:-10px;transform:translateX(-50%);border-radius:4px}
+.feedTarget i,.weightMark:before{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:13px;height:13px;box-sizing:border-box;border-radius:50%;background:#574bc9;border:2px solid white}
+.feedTarget i{top:calc(10px + (100% - 20px) * var(--ratio))}
+.feedTarget.atLeast i{background:#fff;border:2px solid #574bc9}
+.feedTarget.incomplete i{background:white;color:#777d93;display:grid;place-content:center;border:none}
+.feedTarget.incomplete i:after,.partKey:after{content:"×";font:650 19px/1 sans-serif}
+.feedTarget[aria-pressed=true] i,.weightMark[aria-pressed=true]:before,.feedTarget:hover i,.weightMark:hover:before{box-shadow:0 0 0 5px #665adc33}
+.weightMark{transform:translate(-50%,-50%);height:34px;width:34px}
+.weightMark:before{content:"";width:15px;height:15px}
+.weightMark:first-of-type span{left:4px}
+.weightMark span{position:absolute;bottom:calc(100% - 3px);color:#4f42b8;white-space:nowrap;background:#f3f1ff;line-height:1.4;padding:3px 9px;font-weight:700;font-size:.91rem;border-radius:8px}
+.seriesKey,.seriesKey span,#sizeControl{display:flex;align-items:center}
+.seriesKey{flex-wrap:wrap;gap:10px 22px;font-size:.88rem;color:#484d69;line-height:1.42;word-break:keep-all}
+.seriesKey span{gap:7px;white-space:nowrap}
+.seriesKey i{display:inline-block;width:20px;flex-shrink:0}
+.seriesKey .sampleDot,.seriesKey .openKey{width:10px;height:10px;border-radius:50%;border:2px solid #5649c8}
+.seriesKey .sampleDot{background:#5649c8}
+.ownKey{border-top:2px dashed #9286ea}
+.medianKey{border-top:3px solid #168975}
+.sizeKey{border-top:2px dashed #c76b17}
+.areaKey{height:11px;background:#ddf3ed}
+.seriesKey .partKey{width:12px;line-height:0;color:#777d93;display:flex;justify-content:center}
+#sizeControl{gap:12px;font-size:.86rem;color:#975317;margin-top:17px}
+#reportView #sizeBasis{color:#904d12;background:#fff9f1;border-color:#f0dec6;font-size:.85rem;min-height:33px}
+.peerPanel .rrSmall{margin:14px 0 0}
+#peerDelta,#peerCompare{font-weight:650;color:#5145bb;font-size:.96rem;margin:8px 0 0}
+#peerCompare{margin-top:14px}
+.peerSources{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;color:#616982;font-size:.85rem;line-height:1.58}
+.peerSources summary{cursor:pointer;font-weight:620;color:#414763}
+.peerSources p{margin:12px 0 5px}
+.peerSources a{color:#5244bb;text-underline-offset:3px}
+.plot:has(#calendarArea[hidden]) .legend span:not(.rule){display:none}
 @media(max-width:720px){
- .peerPanel{margin-top:13px}
- .peerLine{grid-template-columns:minmax(0,1fr) auto;gap:5px;margin:12px 0;font-size:.865rem}
- .peerLine b{font-size:1.04rem}
- .peerTrack{grid-column:1/-1;grid-row:2;height:14px}
- .peerMeta,.peerSources,.peerLegend,#peerCompare{font-size:.8rem}
- .peerParts{font-size:.8rem;gap:13px}
- #peerBody{margin-top:7px}
- .peerMeta{gap:5px;margin-top:8px}
- #reportView #compareDay{max-width:42%;font-size:.82rem}
- .peerMeta b{font-size:.92rem}
- .peerLegend{gap:7px}
- .peerLegend:before{width:18px}
+ .metricLine{padding:13px 0;border-radius:12px}
+ .metricLine>div{padding:0 4px;gap:4px}
+ .metricLine small{font-size:.75rem}
+ .metricLine b{font-size:clamp(.94rem,4.6vw,1.25rem)}
+ .metricLine em{font-size:.72rem}
+ .seriesPlot{height:190px;font-size:.71rem;margin:45px 16px 39px 42px}
+ .seriesPlot:before,.axisStrip span{right:calc(100% + 10px)}
+ .seriesPlot:before{top:-30px}
+ .weightPlot{margin-right:27px;margin-left:32px}
+ .weightMark span{font-size:.78rem}
+ .seriesKey{font-size:.78rem;gap:8px 14px}
+ .seriesKey span{gap:5px}
+ .seriesKey i{width:15px}
+ .feedTarget i{width:11px;height:11px}
+ #reportView #compareDay,#reportView #weightPick{font-size:.81rem}
+ #sizeControl{font-size:.8rem;gap:8px;flex-wrap:wrap}
+ #peerDelta,#peerCompare,#growthNote{font-size:.88rem}
+ .peerPanel .rrSmall,.peerSources{font-size:.81rem}
+ .peerPanel .rrHead{flex-wrap:wrap}
 }
-@media print{.peerSources{display:none}.peerPanel{break-inside:avoid}}
+@media print{.peerPanel{break-inside:avoid}.seriesPlot{height:158px}.seriesKey,.seriesPlot{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+.metricLine .mixCount{white-space:nowrap}
+@media(max-width:560px){
+ .metricLine .mixCount{display:block}
+ .metricLine .mixSpace{display:none}
+}
 </style>
 </head>
 <body>
@@ -654,17 +704,45 @@ main.wrap{padding-top:21px}
  <div class="panel rrCounts" id="counts" aria-live="polite"></div>
  <section class="panel rrBox peerPanel" aria-labelledby="peerTitle">
  <div class="rrHead">
-  <h3 id="peerTitle">남아 평균과 비교</h3>
+  <h3 id="peerTitle">하루 수유량 비교</h3>
   <select id="compareDay" aria-label="연구 평균과 비교할 기간 또는 하루"></select>
  </div>
- <div class="peerMeta"><span>생후 31~60일 · 분유만 먹은 일본 남아 86명</span><b id="peerDelta" aria-live="polite"></b></div>
  <div id="peerBody" aria-live="polite"></div>
+ <div id="peerPlot" class="seriesPlot" role="group" aria-label="날짜별 총 수유량과 평균 비교"></div>
+ <div id="peerKey" class="seriesKey"></div>
+ <label id="sizeControl" hidden>주황색 비교선
+  <select id="sizeBasis" aria-label="체중 비교 기준">
+   <option value="estimate">측정 체중으로 환산</option>
+   <option value="observed">중상위 체격 남아 중앙값</option>
+  </select>
+ </label>
  <p class="rrSmall" id="peerFoot"></p>
+ <p class="rrSmall" id="peerDelta" aria-live="polite"></p>
  <details class="peerSources">
   <summary>비교 날짜와 연구 출처</summary>
   <p id="peerDates"></p>
-  <p>일본에서 2006~2007년에 한 종류의 분유만 먹은 남아의 24시간 기록을 조사했어요. 이 연령대의 하루 평균은 858 mL, 표준편차는 147 mL예요. 이 비교선은 위 연령대에 고정돼요.</p>
-  <a href="https://doi.org/10.11465/milk.63.63" rel="noreferrer noopener" target="_blank">Jinno 등, 2014 · 표 2 원문 ↗</a>
+  <p>또래 평균은 일본에서 분유만 먹은 생후 31~60일 남아 86명의 하루 평균이에요. 모유와 분유를 합친 우리 아기 기록과 수유 방식이 달라요. 비교선은 목표량이나 상한선을 뜻하지 않아요.</p>
+  <a href="https://doi.org/10.11465/milk.63.63" rel="noreferrer noopener" target="_blank">남아 수유량 연구 · 표 2 ↗</a>
+  <div id="estimateDetails">
+   <p id="estimateFormula"></p>
+   <a href="https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/amount-and-schedule-of-formula-feedings.aspx" rel="noreferrer noopener" target="_blank">미국소아과학회 · 체중별 분유량 설명 ↗</a>
+   <div id="relatedEvidence">
+    <p id="relatedText"></p>
+    <a href="https://doi.org/10.1007/s00431-024-05726-w" rel="noreferrer noopener" target="_blank">13개 연구 통합 분석 · 부록 표 2 ↗</a>
+   </div>
+  </div>
+ </details>
+</section>
+<section class="panel rrBox peerPanel" id="growthSection" aria-labelledby="growthTitle" hidden>
+ <div class="rrHead"><h3 id="growthTitle">체중 성장곡선</h3><select id="weightPick" aria-label="체중 측정일"></select></div>
+ <p id="growthNote"></p>
+ <div id="weightInfo" class="metricLine" aria-live="polite"></div>
+ <div class="seriesPlot weightPlot" id="weightFigure" role="group" aria-label="측정 체중과 WHO 남아 성장곡선"></div>
+ <div class="seriesKey"><span><i class="sampleDot"></i>측정 체중</span><span><i class="medianKey"></i>WHO 남아 중앙값</span><span><i class="areaKey"></i>15~85백분위</span></div>
+ <p class="rrSmall">점을 누르면 해당 날짜의 체중을 볼 수 있어요. 보라색 점선은 측정한 날만 이어요. 그 사이의 실제 체중은 알 수 없어요.</p>
+ <details class="peerSources"><summary>성장곡선 읽는 법</summary>
+  <p>가로축은 출생 후 지난 주수, 세로축은 kg이에요. 음영은 같은 나이 남아의 가운데 70% 범위예요. 생후 13주까지 WHO 주별 표의 LMS 값을 일수에 맞춰 선형 보간했어요. 백분위는 추정치예요.</p>
+  <a href="https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/weight-for-age/wfa-boys-0-13-percentiles.pdf" rel="noreferrer noopener" target="_blank">WHO 남아 주별 체중표 ↗</a>
  </details>
 </section>
 
@@ -713,8 +791,8 @@ main.wrap{padding-top:21px}
    </div>
    <div id="trendArea" hidden>
     <div class="stats" id="stats"></div>
-    <div class="peerLegend" id="peerLegend"></div><p id="peerCompare"></p>
-    <div id="graph" aria-label="수유량 추이" role="group"><div class="grid" aria-hidden="true"></div><div id="bars"></div><div id="peerRule" aria-hidden="true"></div></div>
+    <div id="trendPlot" class="seriesPlot" role="group" aria-label="날짜별 수유량 비교"></div>
+    <div class="seriesKey" id="peerLegend"></div><p id="peerCompare"></p>
     <p id="trendNote"></p>
    </div>
    <p class="foot" id="explain"></p>
@@ -872,9 +950,25 @@ function stats(rows){
   avg:complete.length?sum(complete,d=>d.total)/complete.length:null,unknown:sum(rows,d=>d.unknown),partial:rows.filter(d=>d.part).length};
 }
 async function readJournal(fragment){
- const parts=fragment.split(';');
+ const [payload,profile,...others]=fragment.split('@');
+ check(!others.length);
+ const parts=payload.split(';');
  check(parts.length>0&&parts.length<=120);
- return fromBlocks(await Promise.all(parts.map(openPayload)));
+ const data=fromBlocks(await Promise.all(parts.map(openPayload)));
+ data.weights=[];
+ if(profile!==undefined){
+  check(/^w1\.[a-z0-9]{1,3}(?:\.[a-z0-9]{1,3}-[a-z0-9]{1,4}){1,400}$/.test(profile));
+  const [,start,...points]=profile.split('.');
+  const age=parseInt(start,36);
+  check(age<=3660);
+  data.birth=shift(data.first,-age);
+  for(const point of points){
+   const [day,grams]=point.split('-').map(x=>parseInt(x,36));
+   check(day>(data.weights.at(-1)?.day??-1)&&day<=3660&&grams>=100&&grams<=90000);
+   data.weights.push({day,grams,kg:grams/1000,date:shift(data.birth,day)});
+  }
+ }
+ return data;
 }
 
 'use strict';
@@ -972,7 +1066,78 @@ function dayView(raw,choice){
   cache.set(date,result);return result;
  }
  const range=(from,to)=>days.filter(d=>d>=from&&d<=to).map(daily);
- return {choice,all,days,first,last,cutoff,start,label,period,origin,range,daily,missingNotes:raw.missingNotes};
+ return {weights:raw.weights||[],birth:raw.birth,choice,all,days,first,last,cutoff,start,label,period,origin,range,daily,missingNotes:raw.missingNotes};
+}
+
+'use strict';
+// WHO boys 0–13 weeks. Rows contain official L, M and S values by completed week.
+const whoBoys=[[0.3487,3.3464,0.14602],[0.2776,3.4879,0.14483],[0.2581,3.7529,0.14142],[0.2442,4.0603,0.13807],[0.2331,4.3671,0.13497],[0.2237,4.659,0.13215],[0.2155,4.9303,0.1296],[0.2081,5.1817,0.12729],[0.2014,5.4149,0.1252],[0.1952,5.6319,0.1233],[0.1894,5.8346,0.12157],[0.184,6.0242,0.12001],[0.1789,6.2019,0.1186],[0.174,6.369,0.11732]];
+function whoLimits(day,kg){
+ if(day<0||day>91)return null;
+ const i=Math.floor(day/7),f=day/7-i;
+ const [L,M,S]=whoBoys[i].map((v,k)=>v+f*((whoBoys[i+1]?.[k]??v)-v));
+ const weight=z=>M*Math.pow(1+L*S*z,1/L);
+ const z=(Math.pow(kg/M,L)-1)/(S*L);
+ const a=Math.abs(z),t=1/(1+.2316419*a);
+ const tail=Math.exp(-a*a/2)/Math.sqrt(2*Math.PI)*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+ return {median:M,p15:weight(-1.0364334),p85:weight(1.0364334),percent:kg?100*(z>=0?1-tail:tail):null};
+}
+function weightReference(data){
+ const w=data.weights?.at(-1);
+ if(!w||!w.day||w.day>91)return null;
+ const pct=whoLimits(w.day,w.kg).percent;
+ // Approximate AAP volume, rounded to 10 mL. Never a dose or a target.
+ const estimate=10*Math.round((w.grams/453*75)/10);
+ // 13 pooled clinical studies, supplement S2. Context only, distinct from a matched mean.
+ const related=w.day>=14&&w.day<42&&pct>=75&&pct<=85?{median:800,q1:720,q3:956}:null;
+ return {...w,pct,estimate,related};
+}
+const kgText=kg=>kg.toLocaleString('ko-KR',{maximumFractionDigits:2})+' kg';
+const signedKg=x=>(x>0?'+':x<0?'−':'')+kgText(Math.abs(x));
+function linePath(pairs){
+ let pen=false,path='';
+ for(const pt of pairs){
+  if(!pt){pen=false;continue;}
+  path+=(pen?'L':'M')+pt[0].toFixed(3)+' '+pt[1].toFixed(3)+' ';
+  pen=true;
+ }
+ return path;
+}
+const traced=(arr,cls)=>'<path d="'+linePath(arr)+'" class="'+cls+'" vector-effect="non-scaling-stroke"/>';
+const axisNumber=(v,y)=>'<div class="axisStrip" style="top:'+y+'%"><span>'+fmt(v)+'</span></div>';
+const xTick=(x,label,cls='')=>'<span class="axisLabel '+cls+'" style="left:'+x+'%">'+label+'</span>';
+const plane=paths=>'<svg class="curveTrace" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">'+paths+'</svg>';
+function growthPanel(data){
+ const rows=data.weights||[];
+ $('growthSection').hidden=!rows.length;
+ if(!rows.length)return;
+ const last=rows.at(-1),first=rows[0];
+ const end=Math.max(7,Math.ceil(last.day/7)*7);
+ const ref=Array.from({length:Math.min(end,91)+1},(_,day)=>whoLimits(day));
+ const floor=Math.max(0,Math.floor(Math.min(ref[0].p15,...rows.map(r=>r.kg))-.1));
+ const ceil=Math.ceil(Math.max(ref.at(-1).p85,...rows.map(r=>r.kg))+.1);
+ const x=d=>d*100/end,y=w=>(ceil-w)*100/(ceil-floor);
+ const points=key=>ref.map((r,i)=>[x(i),y(r[key])]);
+ const band=points('p15').concat(points('p85').reverse());
+ const bottom='<path class="growthBand" d="'+linePath(band)+'Z"/>';
+ const path=bottom+traced(points('median'),'whoLine')+traced(rows.map(r=>[x(r.day),y(r.kg)]),'weightLink');
+ let axes='';
+ for(let k=floor;k<=ceil;k+=Math.max(1,Math.ceil((ceil-floor)/5)))axes+=axisNumber(k,y(k));
+ for(let d=0;d<=end;d+=Math.ceil(end/42)*7)axes+=xTick(x(d),d?d/7+'주':'출생');
+ const dots=rows.map((r,i)=>'<button data-weight="'+i+'" class="weightMark" style="top:'+y(r.kg)+'%;left:'+x(r.day)+'%" aria-label="'+shortDay(r.date)+' 생후 '+r.day+'일 '+kgText(r.kg)+'">'+
+  (rows.length<5?'<span>'+kgText(r.kg)+'</span>':'')+'</button>').join('');
+ $('weightFigure').innerHTML=axes+plane(path)+dots;
+ $('growthNote').textContent='실측 '+rows.length+'회'+(rows.length>1?' · '+(last.day-first.day)+'일간 '+signedKg(last.kg-first.kg):'');
+ $('weightPick').innerHTML=rows.map((r,i)=>'<option value="'+i+'">'+shortDay(r.date)+' · '+(r.day?'생후 '+r.day+'일':'출생')+'</option>').reverse().join('');
+ const detail=i=>{
+  const r=rows[i],who=whoLimits(r.day,r.kg);
+  $('weightPick').value=String(i);
+  $('weightInfo').innerHTML='<div><small>측정 체중</small><b>'+kgText(r.kg)+'</b></div><div><small>WHO 남아 중앙값</small><b>'+(who?kgText(who.median):'—')+'</b></div><div><small>체중 백분위</small><b>'+(who?'약 '+Math.round(who.percent)+'백분위':'—')+'</b></div>';
+  for(const node of document.querySelectorAll('[data-weight]'))setPressed(node,Number(node.dataset.weight)===i);
+ };
+ $('weightPick').onchange=()=>detail(+$('weightPick').value);
+ $('weightFigure').onclick=e=>{const node=e.target.closest('[data-weight]');if(node)detail(+node.dataset.weight);};
+ detail(rows.length-1);
 }
 
 'use strict';
@@ -989,31 +1154,78 @@ function compareDays(days){
  const difference=n?mean-ref:null,pct=n?100*difference/ref:null;
  return {n,chosen,mean,formula,milk,ref,difference,pct,scale:Math.ceil(Math.max(mean||0,ref)/200)*200};
 }
-function renderComparison(days,short){
+const axisKey=(type,name)=>'<span><i class="'+type+'"></i>'+name+'</span>';
+function sizeLineRef(w){
+ if(!w)return null;
+ const group=w.related&&$('sizeBasis').value==='observed';
+ return group?{value:w.related.median,label:'중상위군 중앙값',prefix:'',group:true}:
+  {value:w.estimate,label:kgText(w.kg)+' 환산',prefix:'약 ',group:false};
+}
+function feedLines(days,data,selected,weekly=false){
+ const agg=compareDays(days),w=weightReference(data);
+ const peers=agg.ref,personal=agg.mean,size=sizeLineRef(w);
+ const values=days.filter(d=>!d.part&&d.total).map(d=>d.total).concat(peers,size?size.value:peers);
+ const step=Math.max(100,Math.ceil((Math.max(...values)-Math.min(...values)+100)/5/50)*50);
+ const low=Math.max(0,Math.floor((Math.min(...values)-40)/step)*step);
+ const high=Math.ceil((Math.max(...values)+40)/step)*step;
+ const y=value=>100*(high-value)/(high-low);
+ const elapsed=(date)=>Math.round((Date.parse(date)-Date.parse(days[0].date))/86400000);
+ const extent=elapsed(days.at(-1).date),x=d=>extent?100*elapsed(d.date)/extent:50;
+ const axis=(v,cls)=>traced([[0,y(v)],[100,y(v)]],cls);
+ let axes='',paths='',dots='';
+ for(let k=low;k<=high;k+=step)axes+=axisNumber(k,y(k));
+ if(personal!==null)paths+=axis(personal,'ownMeanLine');
+ paths+=axis(peers,'peerLine');
+ if(size)paths+=axis(size.value,'sizeLine');
+ const gap=Math.ceil((extent+1)/6);
+ days.forEach((d,i)=>{
+  const pos=x(d),prev=days[i-1],valid=d.rows.length&&!d.part&&d.total>0;
+  const first=i===0,last=i===days.length-1;
+  if(first||last||(elapsed(d.date)%gap===0&&extent-elapsed(d.date)>=gap*.65))
+   axes+=xTick(pos,shortDay(d.date),!extent?'':first?'firstTick':last?'lastTick':'');
+  if(!d.rows.length)return;
+  if(d.date===selected)axes+='<span class="selectedRule" style="left:'+pos+'%"></span>';
+  if(valid&&prev?.total&&!prev.part&&shift(prev.date,1)===d.date){
+   paths+=traced([[x(prev),y(prev.total)],[pos,y(d.total)]],prev.unknown||d.unknown?'feedPath someMissing':'feedPath');
+  }
+  const label=shortDay(d.date)+' '+amount(d)+' mL '+d.status.join(' ');
+  dots+='<button class="feedTarget '+(!valid?'incomplete':d.unknown?'atLeast':'complete')+'" '+
+  (weekly?'data-date':'data-probe')+'="'+d.date+'" style="left:'+pos+'%;width:'+Math.min(10,90/(extent+1))+'%;--ratio:'+(valid?y(d.total)/100:1)+'" title="'+label+'" aria-label="'+label+'" aria-pressed="'+(d.date===selected)+'"><i></i></button>';
+ });
+ const plot=axes+plane(paths)+dots;
+ const key=axisKey('sampleDot','하루 총량')+(personal!==null?axisKey('ownKey','기간 평균 '+fmt(personal)+' mL'):'')+
+  axisKey('medianKey','분유 수유 남아 평균 '+fmt(peers)+' mL')+(size?axisKey('sizeKey',size.label+' '+size.prefix+fmt(size.value)+' mL'):'')+
+  (days.some(d=>!d.part&&d.unknown)?axisKey('openKey','모유량 미상 · 최소량'):'')+
+  (days.some(d=>d.part)?axisKey('partKey','일부 시간만 기록'):'');
+ return {plot,key};
+}
+function renderComparison(days,short,data){
  const selected=$('compareDay').value;
  const subset=selected?days.filter(d=>d.date===selected):days;
- const {n,chosen,mean,formula,milk,ref,difference,pct,scale}=compareDays(subset);
+ const {n,chosen,mean,formula,milk,ref,difference,pct}=compareDays(subset);
  const dates=chosen.map(d=>short(d.date)+(d.approx?'*':'')).join(' · ');
- const row=(title,value,inside)=>'<div class="peerLine"><span>'+title+'</span>'+
-  '<div class="peerTrack"><div style="width:'+value*100/scale+'%">'+inside+'</div></div>'+
-  '<b>'+fmt(value)+' <small>mL</small></b></div>';
- const our=n?row(selected?short(selected)+' 총량':'우리 아기 · '+n+'일 평균',mean,
-   '<i class="f" style="flex:'+formula+'"></i><i class="m" style="flex:'+milk+'"></i>'):'';
- const sample=row('분유 수유 남아 평균',ref,'<i class="peerMean"></i>');
- const breakdown=n?'<div class="peerParts"><span><i class="dot f"></i>분유 '+fmt(formula)+' mL</span><span><i class="dot m"></i>모유 '+fmt(milk)+' mL</span></div>':'';
- $('peerBody').innerHTML=our+sample+breakdown;
- $('peerDelta').textContent=n?diffText(difference)+' mL ('+diffText(pct)+'%)':'비교 보류';
- $('peerFoot').textContent=n?'모유와 분유를 합친 양을 비교했어요. 수유 방식이 달라 연구 평균을 목표량이나 상한선으로 쓰지 마세요.':'하루치 양이 온전히 기록되지 않아 연구 평균만 표시해요.';
+ const w=weightReference(data),size=sizeLineRef(w);
+ $('sizeControl').hidden=!w?.related;
+ const metric=(name,number,note)=>'<div><small>'+name+'</small><b>'+number+' <em>mL</em></b><small>'+note+'</small></div>';
+ const val=selected?amount(subset[0]):n?fmt(mean):'—';
+ const head=selected?short(selected)+' 총량':'기록 '+n+'일 평균';
+ const ownNote=n?'<span class="mixCount">분유 '+fmt(formula)+'</span><span class="mixSpace"> · </span><span class="mixCount">모유 '+fmt(milk)+'</span>':selected?subset[0].status.join(' · '):'하루치 기록 부족';
+ const delta=r=>n?'차이 '+diffText(mean-r)+' mL':'비교 보류';
+ $('peerBody').innerHTML='<div class="metricLine">'+metric(head,val,ownNote)+metric('또래 남아 평균',fmt(ref),delta(ref))+
+  (size?metric(size.label,size.prefix+fmt(size.value),delta(size.value)):'')+'</div>';
+ const {plot,key}=feedLines(days,data,selected);
+ $('peerPlot').innerHTML=plot;
+ $('peerKey').innerHTML=key;
+ $('peerDelta').textContent=n?'또래 평균 대비 '+diffText(difference)+' mL ('+diffText(pct)+'%)':'비교 보류';
+ $('peerFoot').textContent='점을 눌러 하루씩 비교해요. '+(size?.group?'주황선은 생후 2주 이상 6주 미만 중상위 체격 남아의 중앙값이에요. 같은 체중으로 한정한 통계는 아니에요. ':w?'주황선은 '+short(w.date)+' 체중으로 계산한 참고값이에요. ':'')+'혼합수유 총량을 비교한 것으로, 목표량을 뜻하지 않아요.';
  $('peerDates').textContent=(n?'집계한 날　'+dates:'')+(chosen.some(d=>d.approx)?'　* 날짜 추정':'')+
   (subset.length>n?'　일부 시간만 기록했거나 모유량이 빠진 '+(subset.length-n)+'일은 제외했어요.':'');
-}
-function drawReference(shown){
- const comparison=compareDays(shown),ref=comparison.ref;
- const max=Math.ceil(Math.max(400,ref,...shown.map(d=>d.total))/400)*400;
- $('peerRule').style.bottom=100*ref/max+'%';
- $('peerLegend').textContent='분유만 먹은 남아 평균 '+fmt(ref)+' mL · '+formulaCohort.age;
- $('peerCompare').textContent=comparison.n?'우리 아기 '+comparison.n+'일 평균은 연구 평균 대비 '+diffText(comparison.difference)+' mL예요.':'온전한 하루치 기록이 없어 차이는 표시하지 않아요.';
- return max;
+ $('estimateDetails').hidden=!w;
+ if(w){
+  $('estimateFormula').textContent='미국소아과학회의 하루 분유량 설명을 따라 '+fmt(w.grams)+' g ÷ 453 g × 75 mL를 10 mL 단위로 반올림했어요. 정확히 같은 체중인 남아 집단의 관측 평균은 아니에요. 이 선에 맞춰 수유량을 조절하지 마세요.';
+  $('relatedEvidence').hidden=!w.related;
+  if(w.related)$('relatedText').textContent='측정일은 생후 '+w.day+'일, WHO 남아 체중 약 '+Math.round(w.pct)+'백분위예요. 13개 임상연구를 합친 자료에서 생후 2주 이상 6주 미만 중상위 체격 남아의 분유량 중앙값은 '+w.related.median+' mL/일, 가운데 50%는 '+w.related.q1+'~'+w.related.q3+' mL/일이었어요. 연구의 체격 분류와 이 아기의 체중 백분위는 정확히 일치하지 않을 수 있어요.';
+ }
 }
 
 'use strict';
@@ -1142,10 +1354,10 @@ function initReport(data,obs,openDay){
   if(sample.common)$('quickDose').textContent=filter?'전체 간격 보기':sample.common+' mL 먹은 뒤 보기';
   const selectedPeer=sample.days.some(d=>d.date===$('compareDay').value)?$('compareDay').value:'';
   pick('compareDay','<option value="">기간 평균</option>'+options(sample.days.map(d=>d.date).reverse()),selectedPeer);
-  renderComparison(sample.days,short);
+  renderComparison(sample.days,short,data);
   dist();drawMap();
  }
- $('compareDay').onchange=()=>renderComparison(sample.days,short);
+ $('compareDay').onchange=()=>renderComparison(sample.days,short,data);
  $('cutDay').onchange=roll;
  $('certainOnly').onchange=analyze;
  $('quickDose').onclick=()=>{filter=filter?'':String(sample.common);analyze();};
@@ -1159,6 +1371,14 @@ function initReport(data,obs,openDay){
  $('mapBody').onclick=e=>{const t=e.target.closest('[data-open-day]');if(t)openDay(t.dataset.openDay);};
  $('distBody').onclick=e=>{const t=e.target.closest('[data-bin]');if(t)showBin(+t.dataset.bin);};
  $('printReport').onclick=()=>window.print();
+ growthPanel(data);
+ $('peerPlot').onclick=e=>{
+  const probe=e.target.closest('[data-probe]');if(!probe)return;
+  const select=$('compareDay');
+  select.value=select.value===probe.dataset.probe?'':probe.dataset.probe;
+  select.onchange();
+ };
+ $('sizeBasis').onchange=()=>$('compareDay').onchange();
  roll();analyze();
 }
 
@@ -1204,21 +1424,10 @@ function mount(raw,choice='morning',ui={}){
   const ticks=[];
   const a=mode==='week'?from:shown[0].date,b=mode==='week'?to:shown.at(-1).date;
   for(let date=a;date<=b;date=shift(date,1))ticks.push(daily(date,rolling));
-  const max=drawReference(shown);
-  const busy=ticks.length>(compact.matches?9:16);
-  $('graph').classList.toggle('dense',busy);
-  $('bars').style.setProperty('--count',ticks.length);
-  document.querySelector('.grid').innerHTML=[4,3,2,1,0].map(n=>'<span>'+fmt(n*max/4)+'</span>').join('');
-  $('bars').innerHTML=ticks.map((d,i)=>{
-   const label=Number(d.date.slice(-2));
-   const print=!busy||i===0||i===ticks.length-1||(i%Math.ceil(ticks.length/8)===0&&i<ticks.length-2);
-   const x='<span class="day">'+(print?label+(compact.matches?'':'일'):'')+'</span>';
-   if(!d.rows.length)return '<div class="bar gap" title="'+longDay(d.date)+' 기록 없음"><span>·</span>'+x+'</div>';
-   const name=desc(d);
-   return '<button class="bar '+(d.part?'partial':'')+'" data-date="'+d.date+'" aria-pressed="'+(d.date===selected)+'" aria-label="'+name+'" title="'+name+'">'+
-    '<span class="stack" style="height:'+d.total*100/max+'%"><b class="f" style="height:'+d.formula*100/(d.total||1)+'%"></b><b class="m" style="height:'+d.milk*100/(d.total||1)+'%"></b></span>'+
-    '<span class="val">'+(compact.matches&&d.total?d.total+(d.unknown?'+':''):amount(d))+'</span>'+x+'</button>';
-  }).join('');
+  const chart=feedLines(ticks,data,selected,true);
+  $('trendPlot').innerHTML=chart.plot;
+  $('peerLegend').innerHTML=chart.key;
+  $('peerCompare').textContent=summary.n?'하루치 기록 '+summary.n+'일 · 남아 평균 대비 '+diffText(summary.avg-formulaCohort.mean)+' mL':'하루치 기록 부족';
   $('trendNote').textContent='기록 '+shown.length+'일 · 일부 시간만 기록했거나 양이 빠진 날은 일평균에서 제외했어요.';
  }
  function renderSummary(){
@@ -1287,9 +1496,9 @@ function mount(raw,choice='morning',ui={}){
   $('periodTitle').textContent=mode==='week'?shortDay(from)+' – '+shortDay(to):monthLabel(anchor);
   $('cutoff').textContent=data.label+' · mL';
   document.title='수유일지 · '+$('periodTitle').textContent;
-  $('explain').innerHTML=(cal?'날짜를 누르면 시간별 기록이 열려요.':'막대를 누르면 그날의 수유량을 볼 수 있어요.')+
-   (shown.some(d=>d.unknown)?' <span><strong>+</strong> 모유량 일부 미상</span>':'')+
-   (shown.some(d=>d.part)?' <span>'+(cal?'<i class="partialDot"></i>':'빗금')+' 일부 시간만 기록</span>':'');
+  $('explain').innerHTML=(cal?'날짜를 누르면 시간별 기록이 열려요.':'점을 누르면 그날의 수유량을 볼 수 있어요.')+
+   (cal&&shown.some(d=>d.unknown)?' <span><strong>+</strong> 모유량 일부 미상</span>':'')+
+   (cal&&shown.some(d=>d.part)?' <span>'+(cal?'<i class="partialDot"></i>':'×')+' 일부 시간만 기록</span>':'');
   if(cal)renderCalendar();else renderGraph();
   renderTable();renderSummary();
  }
@@ -1304,9 +1513,9 @@ function mount(raw,choice='morning',ui={}){
  function selectEvent(e){
   const item=e.target.closest('[data-date]');if(!item)return;
   selected=item.dataset.date;renderSummary();
-  if(e.currentTarget!==$('bars'))showEvents();
+  if(e.currentTarget===$('trendPlot'))renderGraph();else showEvents();
  }
- for(const k of ['dates','bars','days'])$(k).addEventListener('click',selectEvent);
+ for(const k of ['dates','trendPlot','days'])$(k).addEventListener('click',selectEvent);
  $('summary').addEventListener('click',e=>{if(e.target.closest('#more'))showEvents()});
  $('order').onclick=()=>{descending=!descending;renderTable()};
  for(const name of ['calendar','week','month'])$(name).onclick=()=>{if(name!==mode||$('journalView').hidden){mode=name;anchor=selected;redraw();}};
