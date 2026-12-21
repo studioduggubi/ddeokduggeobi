@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f5f7fc">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8W3cCCKgOCWlXv/fbXaGFlCbrRmqHQ6N+5Ujh/X3XTE='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hZDG5uT9O0BTOIjCWc6+MqbvhGe7WPtXzZItcFfSpLA='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>수유일지</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgZmlsbD0ibm9uZSI+CjxnIHRyYW5zZm9ybT0icm90YXRlKDIyIDMwIDMwKSIgc3Ryb2tlPSIjMzczMjZjIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPHBhdGggZD0iTTIwIDE1UTIwIDExIDI1IDEwQzI1IDEgMzUgMSAzNSAxMFE0MCAxMSA0MCAxNSIgZmlsbD0iI2ZmY2Y4OSIvPgo8cmVjdCB4PSIxNSIgeT0iMTkiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgcng9IjkiIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTE2LjQgMzdRMjMgMzMgMzAgMzdUNDMuNiAzN1Y0NlE0My42IDUzLjYgMzYgNTMuNkgyNFExNi40IDUzLjYgMTYuNCA0NloiIGZpbGw9IiNlNWU2ZmYiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMTYgMjhoNm0tNiA1aDMiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjE1IiB5PSIxNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjkiIHJ4PSI0IiBmaWxsPSIjODE3NmZmIi8+CjxwYXRoIGQ9Ik0yNCA0MHYxbTEyLTF2MW0tOSAycTMgNCA2IDAiLz4KPHBhdGggZD0iTTIwIDQ0aDJtMTYgMGgyIiBzdHJva2U9IiNmZmFmOTIiLz4KPC9nPjxwYXRoIGQ9Ik0xMSAxMHY5bS00LjUtNC41aDlNNDcgMzl2N20tMy41LTMuNWg3IiBzdHJva2U9IiM4MTc2ZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==">
 <style>*{box-sizing:border-box}
@@ -550,6 +550,44 @@ main.wrap{padding-top:21px}
 .rrMix{margin-top:11px;font-size:.87rem;font-weight:600;color:#4c5272;display:flex;gap:6px;align-items:center}
 .rrMix .m{margin-left:10px}
 @media(max-width:550px){.rrMix{margin-top:8px;font-size:.8rem}}
+
+.peerPanel{margin-top:18px}
+.peerMeta,.peerParts,.peerParts span,.peerLegend{display:flex;align-items:center;gap:8px}
+.peerMeta{flex-wrap:wrap;justify-content:space-between;margin-top:5px;font-size:.885rem;color:var(--muted)}
+.peerMeta b{font-weight:650;font-size:.98rem;color:#4c43b3}
+#peerBody{margin:16px 0 12px}
+.peerLine{display:grid;grid-template-columns:155px 1fr 116px;align-items:center;gap:16px;margin:11px 0;font-size:.96rem;font-weight:600}
+.peerLine b{font-size:1.22rem;text-align:right;letter-spacing:-.03em}
+.peerLine small{font-size:.85rem;font-weight:500}
+.peerTrack{background:#f0f2f8;height:18px;overflow:hidden;border-radius:5px}
+.peerTrack>div{height:100%;display:flex;overflow:hidden;border-radius:5px}
+.peerMean{background:#298578;flex:1}
+.peerParts{gap:18px;font-size:.9rem;color:#4c5272;flex-wrap:wrap}
+.peerParts span{gap:5px}
+.peerSources{color:var(--slate);font-size:.85rem;margin-top:8px}
+.peerSources summary{cursor:pointer;color:var(--main);font-weight:600;padding:4px 0}
+.peerSources p{margin-block:5px}
+.peerSources a{color:var(--main);text-underline-offset:3px}
+#peerRule{position:absolute;left:0;right:0;pointer-events:none;border-top:2px dashed #10796c;z-index:1;filter:drop-shadow(0 1px 0 #fff9)}
+#graph .bar .val{background:#fff;border-radius:4px;z-index:2}
+.peerLegend,#peerCompare{font-size:.84rem;color:#3c5760;word-break:keep-all;line-height:1.55}
+.peerLegend{margin:16px 0 3px;font-weight:650;color:#176e62}
+.peerLegend:before{display:block;content:"";border-top:2px dashed #10796c;width:24px;flex:none}
+@media(max-width:720px){
+ .peerPanel{margin-top:13px}
+ .peerLine{grid-template-columns:minmax(0,1fr) auto;gap:5px;margin:12px 0;font-size:.865rem}
+ .peerLine b{font-size:1.04rem}
+ .peerTrack{grid-column:1/-1;grid-row:2;height:14px}
+ .peerMeta,.peerSources,.peerLegend,#peerCompare{font-size:.8rem}
+ .peerParts{font-size:.8rem;gap:13px}
+ #peerBody{margin-top:7px}
+ .peerMeta{gap:5px;margin-top:8px}
+ #reportView #compareDay{max-width:42%;font-size:.82rem}
+ .peerMeta b{font-size:.92rem}
+ .peerLegend{gap:7px}
+ .peerLegend:before{width:18px}
+}
+@media print{.peerSources{display:none}.peerPanel{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -614,6 +652,22 @@ main.wrap{padding-top:21px}
   </div>
  </div>
  <div class="panel rrCounts" id="counts" aria-live="polite"></div>
+ <section class="panel rrBox peerPanel" aria-labelledby="peerTitle">
+ <div class="rrHead">
+  <h3 id="peerTitle">남아 평균과 비교</h3>
+  <select id="compareDay" aria-label="연구 평균과 비교할 기간 또는 하루"></select>
+ </div>
+ <div class="peerMeta"><span>생후 31~60일 · 분유만 먹은 일본 남아 86명</span><b id="peerDelta" aria-live="polite"></b></div>
+ <div id="peerBody" aria-live="polite"></div>
+ <p class="rrSmall" id="peerFoot"></p>
+ <details class="peerSources">
+  <summary>비교 날짜와 연구 출처</summary>
+  <p id="peerDates"></p>
+  <p>일본에서 2006~2007년에 한 종류의 분유만 먹은 남아의 24시간 기록을 조사했어요. 이 연령대의 하루 평균은 858 mL, 표준편차는 147 mL예요. 이 비교선은 위 연령대에 고정돼요.</p>
+  <a href="https://doi.org/10.11465/milk.63.63" rel="noreferrer noopener" target="_blank">Jinno 등, 2014 · 표 2 원문 ↗</a>
+ </details>
+</section>
+
  <div class="rrColumns">
   <section class="panel rrBox rrDistribution">
    <div class="rrHead"><h3>다음 수유까지</h3><select id="dose" aria-label="앞서 먹은 양으로 간격 비교"></select></div>
@@ -659,7 +713,8 @@ main.wrap{padding-top:21px}
    </div>
    <div id="trendArea" hidden>
     <div class="stats" id="stats"></div>
-    <div id="graph" aria-label="수유량 추이" role="group"><div class="grid" aria-hidden="true"></div><div id="bars"></div></div>
+    <div class="peerLegend" id="peerLegend"></div><p id="peerCompare"></p>
+    <div id="graph" aria-label="수유량 추이" role="group"><div class="grid" aria-hidden="true"></div><div id="bars"></div><div id="peerRule" aria-hidden="true"></div></div>
     <p id="trendNote"></p>
    </div>
    <p class="foot" id="explain"></p>
@@ -921,6 +976,47 @@ function dayView(raw,choice){
 }
 
 'use strict';
+// Jinno et al. (2014), Table 2. Observed daily volumes in one formula-fed cohort.
+// No personal dates, identity, feeding history or inferred age in this file.
+const formulaCohort=Object.freeze({mean:858,sd:147,n:86,age:'생후 31~60일'});
+const dayIsMeasured=d=>d.rows.length>0&&!d.part&&!d.unknown;
+function compareDays(days){
+ const chosen=days.filter(dayIsMeasured),n=chosen.length;
+ const mean=n?sum(chosen,d=>d.total)/n:null;
+ const formula=n?sum(chosen,d=>d.formula)/n:null;
+ const milk=n?sum(chosen,d=>d.milk)/n:null;
+ const ref=formulaCohort.mean;
+ const difference=n?mean-ref:null,pct=n?100*difference/ref:null;
+ return {n,chosen,mean,formula,milk,ref,difference,pct,scale:Math.ceil(Math.max(mean||0,ref)/200)*200};
+}
+function renderComparison(days,short){
+ const selected=$('compareDay').value;
+ const subset=selected?days.filter(d=>d.date===selected):days;
+ const {n,chosen,mean,formula,milk,ref,difference,pct,scale}=compareDays(subset);
+ const dates=chosen.map(d=>short(d.date)+(d.approx?'*':'')).join(' · ');
+ const row=(title,value,inside)=>'<div class="peerLine"><span>'+title+'</span>'+
+  '<div class="peerTrack"><div style="width:'+value*100/scale+'%">'+inside+'</div></div>'+
+  '<b>'+fmt(value)+' <small>mL</small></b></div>';
+ const our=n?row(selected?short(selected)+' 총량':'우리 아기 · '+n+'일 평균',mean,
+   '<i class="f" style="flex:'+formula+'"></i><i class="m" style="flex:'+milk+'"></i>'):'';
+ const sample=row('분유 수유 남아 평균',ref,'<i class="peerMean"></i>');
+ const breakdown=n?'<div class="peerParts"><span><i class="dot f"></i>분유 '+fmt(formula)+' mL</span><span><i class="dot m"></i>모유 '+fmt(milk)+' mL</span></div>':'';
+ $('peerBody').innerHTML=our+sample+breakdown;
+ $('peerDelta').textContent=n?diffText(difference)+' mL ('+diffText(pct)+'%)':'비교 보류';
+ $('peerFoot').textContent=n?'모유와 분유를 합친 양을 비교했어요. 수유 방식이 달라 연구 평균을 목표량이나 상한선으로 쓰지 마세요.':'하루치 양이 온전히 기록되지 않아 연구 평균만 표시해요.';
+ $('peerDates').textContent=(n?'집계한 날　'+dates:'')+(chosen.some(d=>d.approx)?'　* 날짜 추정':'')+
+  (subset.length>n?'　일부 시간만 기록했거나 모유량이 빠진 '+(subset.length-n)+'일은 제외했어요.':'');
+}
+function drawReference(shown){
+ const comparison=compareDays(shown),ref=comparison.ref;
+ const max=Math.ceil(Math.max(400,ref,...shown.map(d=>d.total))/400)*400;
+ $('peerRule').style.bottom=100*ref/max+'%';
+ $('peerLegend').textContent='분유만 먹은 남아 평균 '+fmt(ref)+' mL · '+formulaCohort.age;
+ $('peerCompare').textContent=comparison.n?'우리 아기 '+comparison.n+'일 평균은 연구 평균 대비 '+diffText(comparison.difference)+' mL예요.':'온전한 하루치 기록이 없어 차이는 표시하지 않아요.';
+ return max;
+}
+
+'use strict';
 function initReport(data,obs,openDay){
  const {first,last,days,cutoff}=data;
  const short=d=>(first.slice(0,4)!==last.slice(0,4)?d.slice(2,4)+'.':'')+shortDay(d);
@@ -1044,8 +1140,12 @@ function initReport(data,obs,openDay){
   $('certainOnly').disabled=!sample.uncertain&&!$('certainOnly').checked;
   $('quickDose').hidden=!sample.common;
   if(sample.common)$('quickDose').textContent=filter?'전체 간격 보기':sample.common+' mL 먹은 뒤 보기';
+  const selectedPeer=sample.days.some(d=>d.date===$('compareDay').value)?$('compareDay').value:'';
+  pick('compareDay','<option value="">기간 평균</option>'+options(sample.days.map(d=>d.date).reverse()),selectedPeer);
+  renderComparison(sample.days,short);
   dist();drawMap();
  }
+ $('compareDay').onchange=()=>renderComparison(sample.days,short);
  $('cutDay').onchange=roll;
  $('certainOnly').onchange=analyze;
  $('quickDose').onclick=()=>{filter=filter?'':String(sample.common);analyze();};
@@ -1104,7 +1204,7 @@ function mount(raw,choice='morning',ui={}){
   const ticks=[];
   const a=mode==='week'?from:shown[0].date,b=mode==='week'?to:shown.at(-1).date;
   for(let date=a;date<=b;date=shift(date,1))ticks.push(daily(date,rolling));
-  const max=Math.max(400,Math.ceil(Math.max(...shown.map(d=>d.total))/400)*400);
+  const max=drawReference(shown);
   const busy=ticks.length>(compact.matches?9:16);
   $('graph').classList.toggle('dense',busy);
   $('bars').style.setProperty('--count',ticks.length);
