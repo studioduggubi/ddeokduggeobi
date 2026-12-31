@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f5f7fc">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wCBpRMO+eHvitma/IPyAgWCglVLcbzkPYWh1y9dkUxE='; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SGYR0FaLEcgpX9pUzCmW8+HL5JmgfhTnApVKhC7JYCY='; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>수유일지</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA2MCIgZmlsbD0ibm9uZSI+CjxnIHRyYW5zZm9ybT0icm90YXRlKDIyIDMwIDMwKSIgc3Ryb2tlPSIjMzczMjZjIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPHBhdGggZD0iTTIwIDE1UTIwIDExIDI1IDEwQzI1IDEgMzUgMSAzNSAxMFE0MCAxMSA0MCAxNSIgZmlsbD0iI2ZmY2Y4OSIvPgo8cmVjdCB4PSIxNSIgeT0iMTkiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzNiIgcng9IjkiIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTE2LjQgMzdRMjMgMzMgMzAgMzdUNDMuNiAzN1Y0NlE0My42IDUzLjYgMzYgNTMuNkgyNFExNi40IDUzLjYgMTYuNCA0NloiIGZpbGw9IiNlNWU2ZmYiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMTYgMjhoNm0tNiA1aDMiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjE1IiB5PSIxNCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjkiIHJ4PSI0IiBmaWxsPSIjODE3NmZmIi8+CjxwYXRoIGQ9Ik0yNCA0MHYxbTEyLTF2MW0tOSAycTMgNCA2IDAiLz4KPHBhdGggZD0iTTIwIDQ0aDJtMTYgMGgyIiBzdHJva2U9IiNmZmFmOTIiLz4KPC9nPjxwYXRoIGQ9Ik0xMSAxMHY5bS00LjUtNC41aDlNNDcgMzl2N20tMy41LTMuNWg3IiBzdHJva2U9IiM4MTc2ZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==">
 <style>*{box-sizing:border-box}
@@ -904,7 +904,8 @@ function unpack(raw){
     if(details&31){check(milk>0);formula=(details&31)*10;}
    }
    const day=start+i,stamp=day*1440+t;
-   check(stamp>(records.at(-1)?.stamp??-1)&&!!(extra||formula||milk));
+   check(stamp>(records.at(-1)?.stamp??-1)&&v!==32);
+   if(v===0&&!extra)formula=null;
    records.push({day,time:asTime(t),stamp,extra,milk,formula,note});
   }
  });
@@ -922,7 +923,9 @@ function aggregate({records,estimated},rolling){
   const approx=day<=estimated||(rolling&&day===estimated+1);
   const partial=day===first.day||(!rolling&&day===last.day);
   const status=[day===first.day?first.time+'부터':'',day===last.day&&!rolling?last.time+'까지':'',approx?'날짜 추정':'',unknown?'모유량 일부 미상':''].filter(Boolean);
-  return {day,rows,milk,formula,unknown,total:milk+formula,approx,part:partial,status};
+  const missingFormula=rows.filter(r=>r.formula===null).length;
+  if(missingFormula)status.push('분유량 미상 '+missingFormula+'회');
+  return {day,rows,milk,formula,unknown,missingFormula,total:milk+formula,approx,part:partial,status};
  });
 }
 async function openPayload(fragment){
@@ -984,8 +987,10 @@ function fromBlocks(blocks){
   const part=status.length>0;
   if(approx)status.push('날짜 추정');
   if(unknown)status.push('모유량 일부 미상');
+  const missingFormula=rows.filter(r=>r.formula===null).length;
+  if(missingFormula)status.push('분유량 미상 '+missingFormula+'회');
   if(!rows.length)status.push('기록 없음');
-  const result={date,rows,total:milk+formula,milk,formula,unknown,approx,part,status};
+  const result={date,rows,total:milk+formula,milk,formula,unknown,missingFormula,approx,part,status};
   cache.set(k,result);return result;
  }
  const range=(from,to,rolling=false)=>days.filter(d=>d>=from&&d<=to).map(d=>daily(d,rolling)).filter(d=>d.rows.length);
@@ -995,10 +1000,10 @@ function bounds(mode,anchor){
  return mode==='week'?[shift(anchor,-6),anchor]:[monthStart(anchor),monthEnd(anchor)];
 }
 // Every scenario uses the same dates. A day with no numeric amounts is not a measured zero.
-const dayIsIncluded=d=>d.rows.length>0&&!d.part&&(d.recorded??d.total)>0;
+const dayIsIncluded=d=>d.rows.length>0&&!d.part&&!d.missingFormula&&(d.recorded??d.total)>0;
 function stats(rows){
  const complete=rows.filter(dayIsIncluded);
- return {incompleteVolume:complete.some(d=>d.unknown),total:sum(rows,d=>d.total),count:sum(rows,d=>d.rows.length),n:complete.length,
+ return {missingFormula:sum(rows,d=>d.missingFormula||0),incompleteVolume:complete.some(d=>d.unknown),total:sum(rows,d=>d.total),count:sum(rows,d=>d.rows.length),n:complete.length,
   avg:complete.length?sum(complete,d=>d.total)/complete.length:null,unknown:sum(rows,d=>d.unknown),partial:rows.filter(d=>d.part).length};
 }
 async function readJournal(fragment){
@@ -1053,7 +1058,7 @@ function observe(data){
   const a=data.all[i-1],b=data.all[i];
   if(shift(a.date,1)<b.date||shift(logDate(a),1)<logDate(b))continue;
   const item={a,b,minutes:instant(b)-instant(a),uncertain:uncertain(a)||uncertain(b),
-   daytime:minutesOf(a)>=360&&minutesOf(a)<1080,dose:a.extra?null:volume(a)};
+   daytime:minutesOf(a)>=360&&minutesOf(a)<1080,dose:a.extra||a.formula===null?null:volume(a)};
   pairs.push(item);
   previous.set(b,item);
  }
@@ -1065,11 +1070,11 @@ function observe(data){
   for(const p of observed)if(p.dose!==null)doses.set(p.dose,(doses.get(p.dose)||0)+1);
   const common=[...doses].sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0]?.[0];
   return {days,events,observed,doses,common,uncertain:within.filter(p=>p.uncertain).length,
-   gaps:spread(observed.map(p=>p.minutes)),amounts:spread(events.filter(r=>!r.extra).map(volume)),...stats(days)};
+   gaps:spread(observed.map(p=>p.minutes)),amounts:spread(events.filter(r=>!r.extra&&r.formula!==null).map(volume)),...stats(days)};
  }
  function windowAt(date){
   const recent=data.daily(date,true),prior=data.daily(shift(date,-1),true);
-  const complete=d=>!!d.rows.length&&!d.part&&!d.unknown;
+  const complete=d=>dayIsIncluded(d)&&!d.unknown;
   const valid=complete(recent)&&complete(prior);
   return {recent,prior,valid,delta:valid?recent.total-prior.total:null};
  }
@@ -1123,8 +1128,10 @@ function dayView(raw,choice,nursingML=0){
   if(approx)status.push('날짜 추정');
   if(unknown)status.push('모유량 일부 미상');
   if(direct)status.push('직수 '+directCount+'회 · '+fmt(direct)+' mL 추정');
+  const missingFormula=rows.filter(r=>r.formula===null).length;
+  if(missingFormula)status.push('분유량 미상 '+missingFormula+'회');
   if(!rows.length)status.push('기록 없음');
-  const result={date,rows,milk,formula,expressed,direct,directCount,recorded:formula+expressed,total:milk+formula,unknown,approx,part,status};
+  const result={date,rows,milk,formula,expressed,direct,directCount,recorded:formula+expressed,total:milk+formula,unknown,missingFormula,approx,part,status};
   cache.set(date,result);return result;
  }
  const range=(from,to)=>days.filter(d=>d>=from&&d<=to).map(daily);
@@ -1209,7 +1216,7 @@ const formulaCohort=Object.freeze({mean:858,sd:147,n:86,age:'생후 31~60일'});
 function showScenarios(subset,chosen,selected,data,days){
  const rows=selected?subset:chosen, n=rows.length;
  const times=sum(rows,d=>d.directCount);
- $('scenarioPanel').hidden=!n||!days.some(d=>d.directCount);
+ $('scenarioPanel').hidden=!n||rows.some(d=>d.missingFormula)||!days.some(d=>d.directCount);
  if($('scenarioPanel').hidden)return;
  const recorded=sum(rows,d=>d.recorded);
  $('scenarioTitle').textContent=(selected?shortDay(selected)+(rows[0].part?' 일부 기록':''):'같은 '+n+'일의 하루 평균')+' · 직수 '+times+'회 · mL';
@@ -1273,7 +1280,7 @@ function feedLines(days,data,selected,weekly=false){
   axisKey('medianKey','분유 수유 남아 평균 '+fmt(peers)+' mL')+(size?axisKey('sizeKey',size.label+' '+size.prefix+fmt(size.value)+' mL'):'')+
   (days.some(d=>!d.part&&d.direct)?axisKey('openKey','직수 추정 포함 · 회당 '+data.nursingML+' mL'):'')+
   (days.some(d=>!d.part&&d.unknown)?axisKey('openKey','모유량 미상 · 최소량'):'')+
-  (days.some(d=>d.part)?axisKey('partKey','일부 시간만 기록'):'');
+  (days.some(d=>d.part||d.missingFormula)?axisKey('partKey','일부 기록'):'');
  return {plot,key};
 }
 function renderComparison(days,short,data){
@@ -1289,7 +1296,7 @@ function renderComparison(days,short,data){
  const missing=chosen.some(d=>d.unknown);
  const comparable=n&&!missing;
  const val=selected?amount(subset[0]):n?(estimated?'≈':'')+fmt(mean)+(missing?'+':''):'—';
- const head=selected?short(selected)+(subset[0].part?' 일부':missing?' 기록량':' 총량'):'기록 '+n+'일 평균';
+ const head=selected?short(selected)+(subset[0].part||subset[0].missingFormula?' 일부':missing?' 기록량':' 총량'):'기록 '+n+'일 평균';
  const ownNote=n?'<span class="mixCount">분유 '+fmt(formula)+'</span><span class="mixSpace"> · </span><span class="mixCount">모유 '+(estimated?'≈':'')+fmt(milk)+(missing?'+':'')+'</span>':selected?subset[0].status.join(' · '):'하루치 기록 부족';
  const delta=r=>comparable?'차이 '+(estimated?'≈':'')+diffText(mean-r)+' mL':'비교 보류';
  $('peerBody').innerHTML='<div class="metricLine">'+metric(head,val,ownNote)+metric('또래 남아 평균',fmt(ref),delta(ref))+
@@ -1300,7 +1307,7 @@ function renderComparison(days,short,data){
  $('peerDelta').textContent=comparable?(estimated?'직수 추정 포함 · ':'')+'또래 평균 대비 '+diffText(difference)+' mL ('+diffText(pct)+'%)':'비교 보류';
  $('peerFoot').textContent='점을 눌러 하루씩 비교해요. '+(size?.group?'주황선은 생후 2주 이상 6주 미만 중상위 체격 남아의 중앙값이에요. 같은 체중으로 한정한 통계는 아니에요. ':w?'주황선은 '+short(w.date)+' 체중으로 계산한 참고값이에요. ':'')+'혼합수유 총량을 비교한 것으로, 목표량을 뜻하지 않아요.';
  $('peerDates').textContent=(n?'집계한 날　'+dates:'')+(estimated?'　직수 추정 포함 '+estimated+'일':'')+(chosen.some(d=>d.approx)?'　* 날짜 추정':'')+
-  (missing?'　직수량이 빠져 또래와의 비교를 보류했어요.':'')+(subset.length>n?'　일부 시간만 기록했거나 수치가 없는 '+(subset.length-n)+'일은 제외했어요.':'');
+  (missing?'　직수량이 빠져 또래와의 비교를 보류했어요.':'')+(subset.length>n?'　시간 또는 수유량 기록이 불완전한 '+(subset.length-n)+'일은 제외했어요.':'');
  $('estimateDetails').hidden=!w;
  if(w){
   $('estimateFormula').textContent='미국소아과학회의 하루 분유량 설명을 따라 '+fmt(w.grams)+' g ÷ 453 g × 75 mL를 10 mL 단위로 반올림했어요. 정확히 같은 체중인 남아 집단의 관측 평균은 아니에요. 이 선에 맞춰 수유량을 조절하지 마세요.';
@@ -1316,11 +1323,11 @@ function initReport(data,obs,openDay,filters={}){
  const options=list=>list.map(d=>'<option value="'+d+'">'+short(d)+'</option>').join('');
  const pick=(id,html,value)=>{$(id).innerHTML=html;$(id).value=value;};
  const rolling=data.choice==='rolling';
- const focus=days.slice().reverse().find(d=>!data.daily(d).part)||last;
+ const focus=days.slice().reverse().find(d=>dayIsIncluded(data.daily(d)))||last;
  pick('cutDay',options(days.slice().reverse()),filters.cutDay||focus);
  const tail=data.daily(last);
  $('inProgress').hidden=focus===last;
- $('inProgress').textContent=short(last)+' 일부 기록 · '+cutoff+'까지 '+amount(tail)+' mL · '+tail.rows.length+'회 ›';
+ $('inProgress').textContent=short(last)+' 일부 기록 · '+cutoff+'까지 '+amount(tail)+' mL · '+tail.rows.length+'회'+(tail.missingFormula?' · 분유량 미상 '+tail.missingFormula+'회':'')+' ›';
  $('inProgress').onclick=()=>{$('cutDay').value=last;roll();openDay(last);};
  pick('fromDay',options(days),first);
  pick('toDay',options(days),last);
@@ -1360,7 +1367,7 @@ function initReport(data,obs,openDay,filters={}){
  }
  function roll(){
   const {recent:d,prior:p,valid,delta}=obs.windowAt($('cutDay').value);
-  const avg=x=>x.rows.length&&!x.unknown?x.total/x.rows.length:null;
+  const avg=x=>x.rows.length&&!x.unknown&&!x.missingFormula?x.total/x.rows.length:null;
   const label=(name,value,unit,change)=>'<div><span>'+name+'</span><b>'+value+'<small>'+unit+'</small></b>'+(valid?'<em>직전 대비 '+change+'</em>':'')+'</div>';
   const flags=d.status;
   const priorNotes=p.status.filter(k=>k!=='기록 없음');
@@ -1368,7 +1375,7 @@ function initReport(data,obs,openDay,filters={}){
    '<div class="rrValue"><strong>'+amount(d)+'<small> mL</small></strong>'+(valid?'<span>'+(d.direct||p.direct?'≈':'')+diffText(delta)+' mL'+(p.total?' ('+diffText(delta*100/p.total)+'%)':'')+'</span>':'')+'</div>'+
    '<p class="rrSmall">'+(p.rows.length?'직전 24시간 '+amount(p)+' mL':'직전 24시간 기록 없음')+
    (priorNotes.length?' ('+priorNotes.join(' · ')+')':'')+'</p>'+
-   '<div class="rrMix"><i class="dot f"></i>분유 '+fmt(d.formula)+' mL <i class="dot m"></i>모유 '+(d.direct?'≈':'')+fmt(d.milk)+(d.unknown?'+':'')+' mL</div>'+
+   '<div class="rrMix"><i class="dot f"></i>분유 '+formulaAmount(d)+' mL <i class="dot m"></i>모유 '+(d.direct?'≈':'')+fmt(d.milk)+(d.unknown?'+':'')+' mL</div>'+
    (flags.length?'<p class="rrSmall">'+flags.join(' · ')+'</p>':'')+
    '<div class="rrPairs">'+label('수유 횟수',d.rows.length,' 회',diffText(d.rows.length-p.rows.length)+'회')+
    label('한 번에 평균',avg(d)==null?'—':(d.direct?'≈':'')+fmt(avg(d)),' mL',valid?(d.direct||p.direct?'≈':'')+diffText(avg(d)-avg(p))+' mL':'')+'</div>'+
@@ -1408,7 +1415,7 @@ function initReport(data,obs,openDay,filters={}){
   const ticks=[0,1,2,3,4].map(i=>'<span>'+(isTime?(rolling?(i?i*6+'h':'0'):fmt((data.start/60+i*6)%24)):fmt(max*i/4/(isVol?1:60)))+'</span>').join('');
   const row=(d)=>{
    const g=spread(byDay.get(d.date));
-   const dots=d.rows.map(r=>'<i class="rrDot '+(r.formula?(r.milk||r.extra?'mixed':'f'):'m')+(r.extra?' open':'')+'" style="left:'+(instant(r)-data.origin(d.date))/14.4+'%" title="'+r.time+' · '+qty(r)+'"></i>').join('');
+   const dots=d.rows.map(r=>'<i class="rrDot '+(r.formula===null||r.formula?(r.milk||r.extra?'mixed':'f'):'m')+(r.extra?' open':'')+'" style="left:'+(instant(r)-data.origin(d.date))/14.4+'%" title="'+r.time+' · '+qty(r)+'"></i>').join('');
    const stacked='<span class="rrStack" style="width:'+100*d.total/max+'%"><i class="f" style="flex:'+d.formula+'"></i><i class="m" style="flex:'+d.milk+'"></i></span>';
    const line=!g.n?'':'<i class="spreadBar" style="left:'+100*g.q1/max+'%;width:'+100*(g.q3-g.q1)/max+'%"></i><i class="rrDot mid" style="left:'+100*g.median/max+'%"></i>';
    const val=isTime?d.rows.length+'회':isVol?amount(d):gapClock(g.median);
@@ -1417,8 +1424,8 @@ function initReport(data,obs,openDay,filters={}){
   $('mapBody').innerHTML='<div class="rrKey">'+(isTime||isVol?tones+(isTime?'<span><i class="dot mixed"></i> 혼합</span>':''):'<span><i class="dot mid"></i> 중앙값</span><span><i class="dot spread"></i> 가운데 50%</span>')+'</div>'+
    '<div class="mapLine mapAxis"><span>날짜</span><span>'+ticks+'</span><span>'+(isTime?'횟수':isVol?'mL':'시간:분')+'</span></div>'+
    '<div class="rrScroll">'+sample.days.map(row).join('')+'</div>'+
-   '<p class="rrSmall">'+(isTime?(rolling?cutoff+'부터 경과 시간이에요. ':'')+'점 하나가 수유 한 번이에요. 빈 점은 '+(data.includeNursing?'직수 추정분을 포함해요.':'직수량을 모르는 수유예요.'):isVol?(data.includeNursing?'≈는 직수 추정분을 더한 값이에요.':'+는 직수량이 빠진 값이에요.'):'간격은 뒤 수유 날짜에 표시해요. 앞서 먹은 양 필터는 ‘다음 수유까지’에만 적용돼요.')+'</p>'+
-   '<p class="rrSmall">'+(sample.days.some(d=>d.approx)?'* 날짜 추정　':'')+(sample.partial?'· 일부 시간만 기록　':'')+'날짜를 누르면 상세 기록이 열려요.</p>';
+   '<p class="rrSmall">'+(isTime?(rolling?cutoff+'부터 경과 시간이에요. ':'')+'점 하나가 수유 한 번이에요. 빈 점은 '+(data.includeNursing?'직수 추정분을 포함해요.':'직수량을 모르는 수유예요.'):isVol?(data.includeNursing?'≈는 직수 추정분을 더한 값이에요.':'+는 양을 모르는 수유가 빠진 값이에요.'):'간격은 뒤 수유 날짜에 표시해요. 앞서 먹은 양 필터는 ‘다음 수유까지’에만 적용돼요.')+'</p>'+
+   '<p class="rrSmall">'+(sample.days.some(d=>d.approx)?'* 날짜 추정　':'')+(sample.missingFormula?'+ 분유량 일부 미상　':'')+(sample.partial?'· 일부 시간만 기록　':'')+'날짜를 누르면 상세 기록이 열려요.</p>';
  }
  function analyze(){
   sample=obs.between(lo,hi,$('certainOnly').checked);
@@ -1432,7 +1439,7 @@ function initReport(data,obs,openDay,filters={}){
    metric('1회량 중앙값',sample.amounts.n?fmt(sample.amounts.median)+' mL':'—','양을 아는 '+sample.amounts.n+'회')+
    metric('간격 중앙값',gapText(sample.gaps.median),'2시간 미만 '+rate(sample.observed.filter(p=>p.minutes<120).length,sample.gaps.n));
   const missing=sample.days.filter(d=>!dayIsIncluded(d)).map(d=>short(d.date));
-  $('missingDetail').textContent=short(lo)+' ~ '+short(hi)+' · 직수 '+nursing+'회'+(data.includeNursing?' ('+fmt(nursing*nursingML)+' mL 추정)':' (양 미상)')+', 날짜나 시각을 추정한 간격 '+sample.uncertain+'개. '+(missing.length?'일평균에서 제외한 날은 '+missing.join(', ')+'예요.':'');
+  $('missingDetail').textContent=short(lo)+' ~ '+short(hi)+' · 직수 '+nursing+'회'+(data.includeNursing?' ('+fmt(nursing*nursingML)+' mL 추정)':' (양 미상)')+', 날짜나 시각을 추정한 간격 '+sample.uncertain+'개. '+(sample.missingFormula?'분유량 미상 '+sample.missingFormula+'회. ':'')+(missing.length?'일평균에서 제외한 날은 '+missing.join(', ')+'예요.':'');
   const choices=[...sample.doses.keys()].sort((a,b)=>a-b);
   if(filter&&!sample.doses.has(+filter))filter='';
   pick('dose','<option value="">먹은 양 전체</option>'+choices.map(n=>'<option value="'+n+'">'+n+' mL 후 ('+sample.doses.get(n)+')</option>').join(''),filter);
@@ -1478,8 +1485,9 @@ function initReport(data,obs,openDay,filters={}){
 const $=id=>document.getElementById(id);
 const template=$('viewer');
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
-const amount=d=>d.total?(d.direct?'≈':'')+fmt(d.total)+(d.unknown?'+':''):d.unknown?'미상':'0';
-const desc=d=>longDay(d.date)+' '+amount(d)+' mL, 분유 '+d.formula+' mL, 모유 '+d.milk+' mL '+d.status.join(' ');
+const amount=d=>d.total?(d.direct?'≈':'')+fmt(d.total)+(d.unknown||d.missingFormula?'+':''):d.unknown||d.missingFormula?'미상':'0';
+const formulaAmount=d=>d.missingFormula?(d.formula?fmt(d.formula)+'+':'미상'):fmt(d.formula);
+const desc=d=>longDay(d.date)+' '+amount(d)+' mL, 분유 '+formulaAmount(d)+' mL, 모유 '+d.milk+' mL '+d.status.join(' ');
 const setPressed=(el,on)=>el.setAttribute('aria-pressed',String(on));
 function mount(raw,choice='morning',ui={}){
  const directCount=sum(raw.all,r=>r.extra);
@@ -1494,7 +1502,7 @@ function mount(raw,choice='morning',ui={}){
  $('directPanel').hidden=!directCount;
  if(directCount){
   $('directLabel').textContent=estimate?'전체 일지 · 직수 '+directCount+'회 × '+nursingML+' mL = '+fmt(directCount*nursingML)+' mL 추정':'전체 일지 · 직수 '+directCount+'회는 양 미상';
-  $('directNote').textContent=estimate?'≈는 양을 재지 않은 직수에 회당 '+nursingML+' mL를 가정한 값이에요.':'분유와 유축 모유만 더했어요. +는 직수량이 빠진 값이에요.';
+  $('directNote').textContent=estimate?'≈는 양을 재지 않은 직수에 회당 '+nursingML+' mL를 가정한 값이에요.':'분유와 유축 모유만 더했어요. +는 양을 모르는 수유가 빠진 값이에요.';
   setPressed($('withDirect'),nursingML===20);setPressed($('withForty'),nursingML===40);setPressed($('rawOnly'),!estimate);
  }
  const dateStr=d=>d.slice(0,4)+'. '+shortDay(d);
@@ -1512,7 +1520,7 @@ function mount(raw,choice='morning',ui={}){
    if(!d.rows.length){cells.push('<span class="emptyDay">'+day+'</span>');continue;}
    const name=desc(d);
    cells.push('<button class="calDay" data-date="'+date+'" aria-pressed="'+(date===selected)+'" aria-label="'+name+'" title="'+name+'" aria-haspopup="dialog">'+
-    '<span>'+(d.direct?'<i class="approxMark">≈</i>':'')+day+(d.part?'<i class="partialDot"></i>':'')+'</span><strong>'+(d.total?d.total+(d.unknown?'<sup>+</sup>':''):amount(d))+'</strong>'+
+    '<span>'+(d.direct?'<i class="approxMark">≈</i>':'')+day+(d.part?'<i class="partialDot"></i>':'')+'</span><strong>'+(d.total?d.total+(d.unknown||d.missingFormula?'<sup>+</sup>':''):amount(d))+'</strong>'+
     '<span class="tinybar"><i class="f" style="flex:'+d.formula+'"></i><i class="m" style="flex:'+d.milk+'"></i></span></button>');
   }
   $('dates').innerHTML=cells.join('');
@@ -1520,7 +1528,7 @@ function mount(raw,choice='morning',ui={}){
  function renderGraph(){
   const summary=stats(shown),estimated=shown.some(d=>d.direct),avgEstimate=shown.some(d=>d.direct&&dayIsIncluded(d));
   const unit='<small> mL</small>';
-  $('stats').innerHTML='<div><span>'+(estimated?'추정 포함 합계':'기록 합계')+'</span><b>'+fmt(summary.total)+(summary.unknown?'+':'')+unit+'</b></div>'+
+  $('stats').innerHTML='<div><span>'+(estimated?'추정 포함 합계':'기록 합계')+'</span><b>'+fmt(summary.total)+(summary.unknown||summary.missingFormula?'+':'')+unit+'</b></div>'+
     '<div><span>'+(summary.incompleteVolume?'기록 평균':'일평균')+' · '+summary.n+'일</span><b>'+(summary.n?(avgEstimate?'≈':'')+fmt(summary.avg)+(summary.incompleteVolume?'+':'')+unit:'—')+'</b></div>'+
     '<div><span>수유 횟수</span><b>'+fmt(summary.count)+'<small>회</small></b></div>';
   const ticks=[];
@@ -1530,16 +1538,16 @@ function mount(raw,choice='morning',ui={}){
   $('trendPlot').innerHTML=chart.plot;
   $('peerLegend').innerHTML=chart.key;
   $('peerCompare').textContent=summary.incompleteVolume?'직수량 미포함 · 또래 비교 보류':summary.n?'하루치 기록 '+summary.n+'일 · '+(avgEstimate?'직수 추정 포함 · ':'')+'남아 평균 대비 '+diffText(summary.avg-formulaCohort.mean)+' mL':'하루치 기록 부족';
-  $('trendNote').textContent='기록 '+shown.length+'일 중 '+summary.n+'일을 같은 기준으로 비교해요. 일부 시간만 기록한 날은 평균에서 빼요.';
+  $('trendNote').textContent='기록 '+shown.length+'일 중 '+summary.n+'일을 같은 기준으로 비교해요. 기록 시간이 불완전하거나 분유량이 빠진 날은 평균에서 빼요.';
  }
  function renderSummary(){
   const d=daily(selected,rolling);
   const info=rolling?cutoff+' 기준 24시간':d.part?d.status[0]:data.label;
   $('summary').innerHTML='<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAiIGhlaWdodD0iMTE0IiB2aWV3Qm94PSIwIDAgMTQwIDExNCI+CjxnIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii44MyI+PGNpcmNsZSBjeD0iMTEyIiBjeT0iNzQiIHI9IjIxIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI4NCIgcj0iMjUiLz48Y2lyY2xlIGN4PSIxMjgiIGN5PSI4OSIgcj0iMjIiLz48L2c+CjxwYXRoIGQ9Ik0xOCAyN3EwIDktOCAxMCA4IDEgOCAxMCAyLTkgOS0xMC03LTEtOS0xMFoiIGZpbGw9IiNmZmJkNTgiLz48cGF0aCBkPSJNMTEzIDVxMSA5IDggMTAtOCAxLTggMTAtMS05LTgtMTAgNy0xIDgtMTBaIiBmaWxsPSIjOTI4YWZiIi8+PGNpcmNsZSBjeD0iMzMiIGN5PSIxMyIgcj0iMy4zIiBmaWxsPSIjYTc5ZGZkIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKDEwIDc3IDYwKSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPGcgZmlsbD0iI2ZmZGVhYiIgc3Ryb2tlPSIjODM0ZjM1IiBzdHJva2Utd2lkdGg9IjIuOSI+CjxjaXJjbGUgY3g9IjQ4IiBjeT0iMzUiIHI9IjEzIi8+PGNpcmNsZSBjeD0iMTAzIiBjeT0iMzUiIHI9IjEzIi8+CjxjaXJjbGUgY3g9IjQ4IiBjeT0iMzUiIHI9IjciIGZpbGw9IiNmOWIxNzUiIHN0cm9rZT0ibm9uZSIvPjxjaXJjbGUgY3g9IjEwMyIgY3k9IjM1IiByPSI3IiBmaWxsPSIjZjliMTc1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTM2IDYwQzM2IDM3IDUxIDIyIDc2IDIyUzExNiAzOCAxMTYgNjBDMTE2IDgyIDk2IDg5IDc2IDg5UzM2IDgzIDM2IDYwWiIvPgo8L2c+CjxlbGxpcHNlIGN4PSI3NiIgY3k9IjY1IiByeD0iMTUiIHJ5PSIxMS41IiBmaWxsPSIjZmZmNmUwIi8+CjxnIGZpbGw9IiM1MTM3MmYiPjxlbGxpcHNlIGN4PSI1OSIgY3k9IjU1IiByeD0iMyIgcnk9IjQiLz48ZWxsaXBzZSBjeD0iOTMiIGN5PSI1NSIgcng9IjMiIHJ5PSI0Ii8+PHBhdGggZD0iTTcxLjQgNjBRNzYgNTcgODAuNiA2MFE4MSA2NSA3NiA2NVE3MSA2NSA3MS40IDYwWiIvPjwvZz4KPGcgZmlsbD0iI2ZmYWI5MCI+PGVsbGlwc2UgY3g9IjUxIiBjeT0iNjQiIHJ4PSI2IiByeT0iNC4yIi8+PGVsbGlwc2UgY3g9IjEwMSIgY3k9IjY0IiByeD0iNiIgcnk9IjQuMiIvPjwvZz4KPHBhdGggZD0iTTc2IDY0djJtLTcgMWMxIDQgNiAzIDctMSAxIDQgNiA1IDcgMSIgc3Ryb2tlPSIjNTEzNzJmIiBzdHJva2Utd2lkdGg9IjIuMyIgZmlsbD0ibm9uZSIvPgo8cGF0aCBkPSJNNjQgMzBxNy00IDE2LTMiIHN0cm9rZT0iI2ZmZWZjZSIgc3Ryb2tlLXdpZHRoPSIzLjMiIGZpbGw9Im5vbmUiLz4KPC9nPgo8cGF0aCBkPSJNMSAxMDJxMC0xNyAyMS0xNyA3LTE0IDIwLTljMTEtMTIgMjktMTAgMzcgMnExNC01IDIzIDVjMTQtNCAzMCAwIDMyIDE1cS0yMiA4LTQwIDMtMTUgMTQtMzkgMy0xOCA3LTI5IDEtMTMgMi0yNS0zWiIgZmlsbD0iI2ZmZiIvPgo8ZyBmaWxsPSIjZmZkZWFiIiBzdHJva2U9IiM4MzRmMzUiIHN0cm9rZS13aWR0aD0iMi43IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBkPSJNMzAgNzhjMy0xNCAyNC0xMiAyNCAxIDAgMTEtMjUgMTEtMjQtMVoiLz48cGF0aCBkPSJNODggODdjMy0xNCAyNS0xMSAyNCAxIDAgMTEtMjYgMTAtMjQtMVoiLz4KPHBhdGggZD0ibTM4IDg1IDEtNG01IDUgMS00bTUxIDExIDEtNG01IDUgMS00IiBzdHJva2Utd2lkdGg9IjEuOCIvPjwvZz48L3N2Zz4K" alt=""><h2 class="sdate">'+longDay(selected)+'</h2>'+
-   '<p class="ssub">'+info+(d.direct?' · 직수 '+d.directCount+'회 추정':'')+(d.approx?' · 날짜 추정':'')+'</p>'+
+   '<p class="ssub">'+info+(d.missingFormula?' · 분유량 미상 '+d.missingFormula+'회':'')+(d.direct?' · 직수 '+d.directCount+'회 추정':'')+(d.approx?' · 날짜 추정':'')+'</p>'+
    '<p class="big">'+amount(d)+'<small>mL</small></p>'+
    '<div class="split"><b class="f" style="flex:'+d.formula+'"></b><b class="m" style="flex:'+d.milk+'"></b></div>'+
-   '<p class="stat first"><span><i class="dot f"></i>분유</span><b>'+fmt(d.formula)+' mL</b></p>'+
+   '<p class="stat first"><span><i class="dot f"></i>분유</span><b>'+formulaAmount(d)+' mL</b></p>'+
    '<p class="stat second"><span><i class="dot m"></i>모유</span><b>'+(d.direct?'≈':'')+fmt(d.milk)+(d.unknown?'+':'')+' mL</b></p>'+
    '<p class="srow"><span>수유 횟수</span><b>'+d.rows.length+'회</b></p>'+
    '<div class="spacer"></div><button id="more" aria-haspopup="dialog">'+icon('clock')+'시간별 기록 보기</button>';
@@ -1555,11 +1563,11 @@ function mount(raw,choice='morning',ui={}){
   $('order').querySelector('span').textContent=descending?'최신순':'오래된순';
   $('order').setAttribute('aria-label',descending?'최신순, 오래된순으로 바꾸기':'오래된순, 최신순으로 바꾸기');
   $('days').innerHTML=(descending?shown.slice().reverse():shown).map(d=>{
-   const tags=d.status.map(v=>'<span class="tag '+(v.includes('시')||v.includes(':')?'partial':v.includes('모유')?'missing':'')+'">'+v+'</span>').join('')||'<span class="week">—</span>';
+   const tags=d.status.map(v=>'<span class="tag '+(v.includes('시')||v.includes(':')?'partial':v.includes('미상')?'missing':'')+'">'+v+'</span>').join('')||'<span class="week">—</span>';
    const hint=d.status.filter(x=>!x.includes('모유')&&!x.includes('직수')).join(' · ');
    return '<tr data-date="'+d.date+'" class="'+(d.date===selected?'current':'')+'">'+
     '<td><button class="datebtn" aria-haspopup="dialog" aria-label="'+longDay(d.date)+' 시간별 기록">'+shortDay(d.date)+' <span class="week">'+weekday(d.date)+'</span></button><span class="datehint">'+hint+'</span></td>'+
-    '<td>'+amount(d)+'</td><td>'+fmt(d.formula)+'</td><td>'+(d.direct?'≈':'')+fmt(d.milk)+(d.unknown?'+':'')+'</td><td>'+d.rows.length+'회</td>'+
+    '<td>'+amount(d)+'</td><td>'+formulaAmount(d)+'</td><td>'+(d.direct?'≈':'')+fmt(d.milk)+(d.unknown?'+':'')+'</td><td>'+d.rows.length+'회</td>'+
     '<td class="status">'+tags+'</td><td class="detail">'+icon('list')+'</td></tr>';
   }).join('');
   $('estimate').textContent=shown.some(d=>d.approx)?'날짜 추정은 요일과 일지 순서로 날짜를 맞춘 기록이에요.':'';
@@ -1570,12 +1578,13 @@ function mount(raw,choice='morning',ui={}){
   $('sub').textContent=period(d)+' · '+d.rows.length+'회 · 간격 중앙값 '+gapText(dayGaps(d).median);
   const tips=[];
   if(d.approx)tips.push('요일과 일지 순서로 날짜를 추정했어요.');
+  if(d.missingFormula)tips.push('분유량이 비어 있는 '+d.missingFormula+'회는 횟수와 간격에만 포함했어요.');
   if(d.unknown)tips.push('양을 재지 않은 직수 '+d.unknown+'회는 합계에서 뺐어요.');
   if(d.direct)tips.push('기록량 '+fmt(d.recorded)+' mL에 직수 '+d.directCount+'회 × '+nursingML+' mL를 더했어요. 모유 중 유축분은 '+fmt(d.expressed)+' mL예요.');
   if(d.part)tips.push('일부 시간만 기록된 날이에요.');
-  $('sheetBody').innerHTML='<div class="splitNumbers"><span><i class="dot f"></i>분유 '+fmt(d.formula)+' mL</span><span><i class="dot m"></i>모유 '+(d.direct?'≈':'')+fmt(d.milk)+(d.unknown?'+':'')+' mL</span></div>'+
+  $('sheetBody').innerHTML='<div class="splitNumbers"><span><i class="dot f"></i>분유 '+formulaAmount(d)+' mL</span><span><i class="dot m"></i>모유 '+(d.direct?'≈':'')+fmt(d.milk)+(d.unknown?'+':'')+' mL</span></div>'+
    (tips.length?'<p class="tips">'+tips.join(' ')+'</p>':'')+d.rows.map(r=>{
-    const f=r.formula?'<p><i class="dot f"></i>분유 '+r.formula+'</p>':'';
+    const f=r.formula===null?'<p><i class="dot f"></i>분유</p>':r.formula?'<p><i class="dot f"></i>분유 '+r.formula+'</p>':'';
     const m=r.milk?'<p><i class="dot m"></i>유축 모유 '+r.milk+'</p>':'';
     const extra=r.extra?'<p><i class="dot m"></i>직수 '+(r.direct?r.direct+' mL 추정':'양 미상')+'</p>':'';
     const prev=obs.previous.get(r);
@@ -1601,7 +1610,7 @@ function mount(raw,choice='morning',ui={}){
   document.title='수유일지 · '+$('periodTitle').textContent;
   $('explain').innerHTML=(cal?'날짜를 누르면 시간별 기록이 열려요.':'점을 누르면 그날의 수유량을 볼 수 있어요.')+
    (cal&&shown.some(d=>d.direct)?' <span><strong>≈</strong> 직수 추정 포함</span>':'')+
-   (cal&&shown.some(d=>d.unknown)?' <span><strong>+</strong> 모유량 일부 미상</span>':'')+
+   (cal&&shown.some(d=>d.unknown||d.missingFormula)?' <span><strong>+</strong> 수유량 일부 미상</span>':'')+
    (cal&&shown.some(d=>d.part)?' <span>'+(cal?'<i class="partialDot"></i>':'×')+' 일부 시간만 기록</span>':'');
   if(cal)renderCalendar();else renderGraph();
   renderTable();renderSummary();
